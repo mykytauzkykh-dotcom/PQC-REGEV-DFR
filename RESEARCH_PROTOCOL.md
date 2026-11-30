@@ -1,4 +1,4 @@
-# RESEARCH PROTOCOL — v0.1 (draft, pending approval)
+# RESEARCH PROTOCOL — v1.0 (frozen 2026-11-30, before any research experiment)
 
 Drafted with AI assistance, 2026-11-30. Once approved, this protocol is frozen as v1.0. Deviations are logged in `reports/PROTOCOL_DEVIATIONS.md` with a date and reason.
 
@@ -102,3 +102,22 @@ For equal-variance comparisons, variances are matched **exactly**, using the dis
 - The suggestions of an external researcher received in private correspondence are acknowledged without naming him until he gives explicit permission.
 - No claim of endorsement by any person or institution.
 - AI use is logged in `AI_CONTRIBUTION_LOG.md`.
+
+---
+
+## 11. Changes from v0.1 to v1.0 (made after Phase 3, before any research experiment)
+
+The author approved the recommended options on 2026-11-30 ("do everything to the end"). The following
+changes were made **before** running E1–E10, for the reasons stated:
+
+| # | Change | Reason |
+|---|---|---|
+| A1 | Decoder fixed exactly: Dec = 0 iff \|d\|_q < \|d−h\|_q, ties → 1 (Definition 3.2) | Phase 3 showed the "q/4" rule is only approximate and that regions are asymmetric for odd q |
+| A2 | Discrete/rounded Gaussian computed in float64 with the rigorous bounds of Lemmas 3.9–3.10 instead of 60-digit `decimal` | `decimal` convolution was too slow (≈10⁸ operations per configuration); the float bounds are proved and checked against the exact path |
+| A3 | Direct-MC cap lowered from 4·10⁸ to **2·10⁷ trials per configuration** (≈2 min) | Total compute budget on a 2-core machine. MC is therefore run only where the exact DFR ≥ ~2·10⁻⁵ (≥ 400 expected failures) |
+| A4 | E1 Gaussian grid: discrete Gaussian variance-matched to CBD(η), η = 1…8 | Makes E1 a paired comparison |
+| A5 | E2 "dimension": m(n) = ⌈1.1 (n+1) log₂ q⌉ (Regev-style rule); exact path for m ≤ 512, float path beyond | Theorem 3.4 (DFR depends on n only through m) |
+| A6 | E4 variances {2, 4, 10}: uniform a ∈ {2, 3, 5} and CBD η ∈ {4, 8, 20} match exactly; Gaussians solved to 10⁻¹⁰ | Only these variances are shared exactly by uniform and CBD |
+| A7 | Hypothesis tests with Holm correction apply to the stochastic tests only (MC/IS coverage, H6). H0–H5 are evaluated on deterministic exact values | H0–H5 involve no sampling error |
+
+No hypothesis in HYPOTHESES.md was changed.

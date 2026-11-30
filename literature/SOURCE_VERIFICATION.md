@@ -7,7 +7,7 @@ Verification carried out on 2026-11-29 by an AI assistant (Claude) using web sea
 
 | Level | Meaning | Count |
 |---|---|---|
-| **V2** | Title, authors, venue **and DOI** were seen in a publisher, index (dblp, Crossref, MaRDI, Scilit) or repository record during the session | 33 |
+| **V2** | Title, authors, venue **and DOI** were seen in a publisher, index (dblp, Crossref, MaRDI, Scilit) or repository record during the session | 34 |
 | **V1** | Title, authors and venue (or ePrint number) were seen; the DOI was **not** confirmed, so the DOI field is left empty | 15 |
 | **V1p** | Like V1, but the author list was seen only partially. **Must be completed before citing.** | 2 |
 
@@ -102,3 +102,4 @@ Including a researcher's work only means it is relevant. It does not imply any c
 | 48 | `Siegmund1976` | 1976 | 10.1214/aos/1176343541 | V2 | Project Euclid; Scilit |
 | 49 | `Sadowsky1996` | 1996 | — | V1 | Project Euclid PDF |
 | 50 | `AG2007` | 2007 | 10.1007/978-0-387-69033-9 | V2 | Springer link |
+| 51 | `LR1980` | 1980 | 10.2307/1426607 | V2 | Cambridge PDF footer (DOI); Scilit (added 2026-11-30) |

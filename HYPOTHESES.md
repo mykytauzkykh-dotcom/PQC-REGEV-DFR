@@ -1,6 +1,6 @@
 # HYPOTHESES — Phase 2 (pre-registration draft; pending approval)
 
-Status: written **before** any research experiment was run. After approval this file is frozen. Any later change must be recorded in a dated "Amendments" section with its reason and must not overwrite the original text (general rule 11 of the brief).
+Status: **FROZEN 2026-11-30** (approved by the author, unchanged). Written **before** any research experiment was run. After approval this file is frozen. Any later change must be recorded in a dated "Amendments" section with its reason and must not overwrite the original text (general rule 11 of the brief).
 
 Drafted with AI assistance. The moment calculations in §0 were checked with exact rational arithmetic on 2026-11-30; this was a one-off check, not an experiment.
 

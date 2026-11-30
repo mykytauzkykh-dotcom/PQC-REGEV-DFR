@@ -1,0 +1,155 @@
+"""Exact and error-bounded computation of decryption-failure probabilities (DFR).
+
+Key-averaged DFR of Regev's scheme (Theorem 3.6):
+    DFR = 1/2 P(S mod q not in C0) + 1/2 P((S+h) mod q in C0),  S = sum_i r_i e_i,
+with C0 = {-a0..b0} the decoding region of 0 (Lemma 3.3).  The distribution of S is the m-fold
+convolution of the per-term law X = r*e.
+
+Exact path: integer weights + Python big integers -> fractions.Fraction.
+Float path: float64 convolution of non-negative arrays (relative error <= (number of additions)*u,
+see Lemma 3.9), used for irrational (Gaussian) noise and for large m.
+
+Educational and research implementation. Not intended for production cryptographic use.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from typing import List, Sequence, Tuple
+
+import numpy as np
+
+from .lwe import correct_region_bounds
+from .modular_arithmetic import check_modulus
+from .noise_distributions import Distribution, per_term
+
+
+# --------------------------------------------------------------------------- failure weights
+def failure_weights_mod_q(q: int) -> List[Fraction]:
+    """w[x] for x in 0..q-1: probability (over mu uniform) that decryption fails when S = x mod q."""
+    a0, b0 = correct_region_bounds(q)
+    h = q // 2
+    C0 = {y % q for y in range(-a0, b0 + 1)}
+    w = []
+    for x in range(q):
+        f0 = 0 if x in C0 else 1            # mu = 0 fails iff x not in C0
+        f1 = 1 if (x + h) % q in C0 else 0  # mu = 1 fails iff x+h in C0
+        w.append(Fraction(f0 + f1, 2))
+    return w
+
+
+def failure_weight(s: int, q: int, _cache={}) -> Fraction:
+    if q not in _cache:
+        _cache[q] = failure_weights_mod_q(q)
+    return _cache[q][s % q]
+
+
+# --------------------------------------------------------------------------- exact convolution
+def _convolve_int(a: Sequence[int], b: Sequence[int]) -> List[int]:
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                if y:
+                    out[i + j] += x * y
+    return out
+
+
+def sum_distribution_exact(X: Distribution, m: int) -> Tuple[int, List[int], int]:
+    """Exact law of S = X_1+...+X_m: returns (lo, integer weights, denominator)."""
+    if not X.exact:
+        raise ValueError("exact path needs an exact distribution")
+    if m < 1:
+        raise ValueError("m must be >= 1")
+    # binary exponentiation of the generating polynomial
+    result, rlo = [1], 0
+    base, blo = list(X.weights), X.lo
+    k = m
+    while k:
+        if k & 1:
+            result, rlo = _convolve_int(result, base), rlo + blo
+        k >>= 1
+        if k:
+            base, blo = _convolve_int(base, base), 2 * blo
+    return rlo, result, X.denominator ** m
+
+
+def dfr_exact(e: Distribution, m: int, q: int) -> Fraction:
+    """Exact key-averaged DFR of Regev's scheme as a Fraction."""
+    check_modulus(q, 4)
+    lo, w, den = sum_distribution_exact(per_term(e), m)
+    fw = failure_weights_mod_q(q)
+    num2 = 0  # numerator over 2*den
+    for i, c in enumerate(w):
+        if c:
+            f = fw[(lo + i) % q]
+            num2 += c * int(f * 2)
+    return Fraction(num2, 2 * den)
+
+
+# --------------------------------------------------------------------------- float path
+def sum_distribution_float(X: Distribution, m: int) -> Tuple[int, np.ndarray]:
+    """float64 law of S by repeated squaring with np.convolve (non-negative arrays only)."""
+    p = X.pmf_float()
+    result, rlo = np.array([1.0]), 0
+    base, blo = p, X.lo
+    k = m
+    while k:
+        if k & 1:
+            result, rlo = np.convolve(result, base), rlo + blo
+        k >>= 1
+        if k:
+            base, blo = np.convolve(base, base), 2 * blo
+    return rlo, result
+
+
+def dfr_float(e: Distribution, m: int, q: int) -> Tuple[float, float]:
+    """(DFR estimate, rigorous additive error bound) using the float path.
+
+    The bound covers (i) truncation of an irrational distribution: |DFR - DFR_trunc| <= m * trunc_mass(e)
+    (total-variation of product measures, Lemma 3.8), and (ii) float64 rounding of non-negative sums:
+    relative error <= 2*ceil(log2 m)*len*u (Lemma 3.9), converted to an absolute bound."""
+    check_modulus(q, 4)
+    lo, p = sum_distribution_float(per_term(e), m)
+    fw = np.array([float(x) for x in failure_weights_mod_q(q)])
+    idx = (np.arange(len(p)) + lo) % q
+    val = float(np.sum(p * fw[idx]))
+    u = np.finfo(float).eps / 2
+    levels = 2 * int(np.ceil(np.log2(max(m, 2)))) + 1
+    round_rel = levels * len(p) * u * 2
+    err = m * e.trunc_mass + round_rel * max(val, 0.0) + 1e-300
+    return val, err
+
+
+# --------------------------------------------------------------------------- per-key DFR
+def dfr_fixed_key_float(e_vec: Sequence[int], q: int) -> float:
+    """DFR conditional on the key's error vector e (probability over r ~ U{0,1}^m and mu)."""
+    e_vec = [int(x) for x in e_vec]
+    lo = sum(x for x in e_vec if x < 0)
+    hi = sum(x for x in e_vec if x > 0)
+    p = np.zeros(hi - lo + 1)
+    p[-lo] = 1.0
+    for x in e_vec:
+        if x == 0:
+            continue
+        shifted = np.zeros_like(p)
+        if x > 0:
+            shifted[x:] = p[:-x]
+        else:
+            shifted[:x] = p[-x:]
+        p = 0.5 * (p + shifted)
+    fw = np.array([float(x) for x in failure_weights_mod_q(q)])
+    idx = (np.arange(len(p)) + lo) % q
+    return float(np.sum(p * fw[idx]))
+
+
+def dfr_fixed_key_exact(e_vec: Sequence[int], q: int) -> Fraction:
+    """Exact per-key DFR via integer subset-sum counts (count / 2^m)."""
+    e_vec = [int(x) for x in e_vec]
+    counts = {0: 1}
+    for x in e_vec:
+        new = dict(counts)
+        for s, c in counts.items():
+            new[s + x] = new.get(s + x, 0) + c
+        counts = new
+    num2 = sum(c * int(failure_weight(s, q) * 2) for s, c in counts.items())
+    return Fraction(num2, 2 * 2 ** len(e_vec))
