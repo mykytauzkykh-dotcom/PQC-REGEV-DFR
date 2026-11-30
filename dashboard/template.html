@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHCRYPT PQC Research Laboratory</title>
+<style>
+:root{--burgundy:#7a1f2b;--burgundy-2:#9c2f3e;--ink:#191919;--ink-2:#555;--line:#e3e0dd;--bg:#faf8f6;--card:#fff;--real:#1f5f3a;--demo:#7a5a1f;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0;font-weight:600}header h1 span{color:#e8b4bc;font-weight:400}
+.lang button,.btn{border:1px solid var(--burgundy);background:#fff;color:var(--burgundy);padding:5px 11px;border-radius:6px;cursor:pointer;font-size:13px}
+.lang button.on,.btn.primary{background:var(--burgundy);color:#fff}
+.warn{background:#fff4f4;border-left:4px solid var(--burgundy);padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:none;background:none;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+nav button.on{background:var(--burgundy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 6px;color:var(--burgundy)}h3{font-size:15px;margin:10px 0 6px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-bottom:8px}
+.badge.real{background:#e3f1e8;color:var(--real)}.badge.demo{background:#f6eedd;color:var(--demo)}
+label{font-size:13px;color:var(--ink-2);margin-right:10px;white-space:nowrap}input,select{font-size:13px;padding:3px 6px;border:1px solid #ccc;border-radius:5px;width:90px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+table{border-collapse:collapse;font-size:12.5px;width:100%;overflow-x:auto;display:block}th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}th{color:var(--ink-2);font-weight:600;background:#fbfaf9}td:first-child,th:first-child{text-align:left}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}.out{background:#f7f5f3;border-radius:8px;padding:10px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;overflow-x:auto}
+.formula{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:15px;background:#fbf7f7;padding:6px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+svg text{font-size:11px;fill:#555}.tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12px;padding:5px 8px;border-radius:5px;display:none;z-index:20}
+canvas{border:1px solid var(--line);border-radius:8px;max-width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:12px}.legend i{width:12px;height:3px;display:inline-block}
+footer{font-size:12px;color:var(--ink-2);text-align:center;padding:20px}
+@media print{nav,header .lang,.no-print{display:none}section{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<header><h1>MATHCRYPT PQC <span data-i="title">Дослідницька лабораторія</span></h1>
+<div class="lang"><button id="l-uk" class="on" onclick="setLang('uk')">UK</button> <button id="l-en" onclick="setLang('en')">EN</button>
+<button class="btn" onclick="window.print()" data-i="pdf">PDF-звіт</button></div></header>
+<div class="warn" data-i="warning">Навчальна та дослідницька реалізація. Не призначена для промислового криптографічного використання. Генератори випадкових чисел тут не є криптографічно стійкими.</div>
+<nav id="nav"></nav>
+<main>
+<section id="s-home" class="on"><div class="card"><h2 data-i="home_h">Про лабораторію</h2>
+<p data-i="home_p">Ця сторінка поєднує два різні види вмісту. Блоки з позначкою «Реальні результати» показують дані, отримані в експериментах E1–E10 проєкту (з точними значеннями й довірчими інтервалами). Блоки з позначкою «Інтерактивна демонстрація» обчислюються у вашому браузері для навчання; вони не є результатами дослідження.</p>
+<p><span class="badge real" data-i="b_real">Реальні результати</span> <span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span></p>
+<p class="mono" id="meta"></p>
+<p data-i="home_tel">Сторінка не надсилає жодних даних: немає телеметрії, аналітики чи зовнішніх запитів.</p></div>
+<div class="card"><span class="badge real" data-i="b_real">Реальні результати</span><h3 data-i="hyp_h">Перевірка гіпотез H0–H6</h3><div id="hyp"></div></div></section>
+
+<section id="s-lattice"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="lat_h">Візуалізатор решіток</h2>
+<p data-i="lat_p">Кожна точка площини забарвлюється кольором найближчого вузла решітки (області Вороного). Точки з шумом, що потрапили в чужу область, округлюються неправильно. Це геометрична ілюстрація, а не точна модель схеми.</p>
+<div class="row"><label data-i="basis">Базис</label><select id="lat-b"><option value="square">square</option><option value="hex">hexagonal</option><option value="skew">skewed</option></select>
+<label>σ</label><input id="lat-s" type="number" value="0.3" step="0.05" min="0.01"><button class="btn primary" onclick="latDraw()" data-i="run">Запустити</button></div>
+<canvas id="lat-c" width="520" height="520"></canvas><div class="out" id="lat-o"></div></div></section>
+
+<section id="s-eq"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="eq_h">Дослідник рівнянь LWE</h2>
+<p data-i="eq_p">Система b = A·s + e (mod q) з n = 2. Без шуму розв'язок єдиний і знаходиться перебором; з шумом точні рівняння вже не виконуються, і «ймовірні» секрети треба шукати за малими залишками.</p>
+<div class="row"><label>q</label><input id="eq-q" type="number" value="17"><label>m</label><input id="eq-m" type="number" value="6"><label data-i="noise">шум</label><select id="eq-n"><option value="0">e = 0</option><option value="1" selected>e ∈ {−1,0,1}</option></select><button class="btn primary" onclick="eqRun()" data-i="run">Запустити</button></div>
+<div class="out" id="eq-o"></div></div></section>
+
+<section id="s-enc"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="enc_h">Симулятор однобітового шифрування Регева</h2>
+<div class="formula">u = Aᵀr, v = ⟨b,r⟩ + μ·⌊q/2⌋, d = v − ⟨u,s⟩ ≡ ⟨r,e⟩ + μ⌊q/2⌋ (mod q)</div>
+<div class="row"><label>n</label><input id="en-n" type="number" value="8"><label>m</label><input id="en-m" type="number" value="64"><label>q</label><input id="en-q" type="number" value="61"><label>η (CBD)</label><input id="en-e" type="number" value="3"><label>μ</label><select id="en-mu"><option>0</option><option>1</option></select>
+<button class="btn primary" onclick="encRun()" data-i="run">Запустити</button></div><div class="out" id="en-o"></div></div></section>
+
+<section id="s-dist"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="dist_h">Лабораторія розподілів шуму</h2>
+<p data-i="dist_p">Дискретний гауссів розподіл D_{ℤ,σ} і округлений неперервний гауссів розподіл — це різні закони. Порівнюйте їх при однаковій дисперсії.</p>
+<div class="row"><label data-i="var">дисперсія</label><select id="di-v"><option>2</option><option selected>4</option><option>10</option></select><button class="btn primary" onclick="distRun()" data-i="run">Запустити</button></div>
+<div id="di-chart"></div><div id="di-t"></div></div></section>
+
+<section id="s-dfr"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="dfr_h">Калькулятор імовірності помилки дешифрування</h2>
+<div class="formula">DFR = ½·P[S mod q ∉ C₀] + ½·P[(S+⌊q/2⌋) mod q ∈ C₀],&nbsp; S = Σ rᵢeᵢ</div>
+<p data-i="dfr_p">Обчислення у браузері: згортка у float64 (у дослідженні — точна раціональна арифметика). Показано також поріг повної коректності M* = ⌊(q−2)/4⌋.</p>
+<div class="row"><label>m</label><input id="df-m" type="number" value="256"><label>q</label><input id="df-q" type="number" value="257"><label data-i="dist">розподіл</label><select id="df-d"><option value="cbd">CBD(η)</option><option value="unif">uniform{−a..a}</option></select><label>η / a</label><input id="df-p" type="number" value="4">
+<button class="btn primary" onclick="dfrRun()" data-i="run">Запустити</button></div><div class="out" id="df-o"></div><div id="df-chart"></div></div>
+<div class="card"><span class="badge real" data-i="b_real">Реальні результати</span><h3>E1 · E2 · E3</h3><div id="real-e123"></div></div></section>
+
+<section id="s-mc"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="mc_h">Лабораторія Монте-Карло</h2>
+<p data-i="mc_p">Кожне випробування: новий ключ (новий e), нове r і випадковий біт. Інтервал Вільсона 95 %. Нуль помилок не означає нульову ймовірність: показано верхню межу 1−0.05^{1/N}.</p>
+<div class="row"><label>m</label><input id="mc-m" type="number" value="256"><label>q</label><input id="mc-q" type="number" value="257"><label>η</label><input id="mc-e" type="number" value="8"><label>N</label><input id="mc-n" type="number" value="20000">
+<button class="btn primary" onclick="mcRun()" data-i="run">Запустити</button></div><div class="out" id="mc-o"></div></div></section>
+
+<section id="s-rare"><div class="card"><span class="badge real" data-i="b_real">Реальні результати</span><h2 data-i="rare_h">Рідкісні події: importance sampling</h2>
+<p data-i="rare_p">Змішане експоненційне нахилення (+θ та −θ), 50 повторів × 10⁵ вибірок на конфігурацію, порівняння з точними значеннями (експеримент E6).</p><div id="real-is"></div></div></section>
+
+<section id="s-poly"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="poly_h">Поліноміальна арифметика та NTT</h2>
+<p data-i="poly_p">Множення в ℤ_q[X]/(Xⁿ+1) «у стовпчик» та через NTT з ψ-скручуванням. Показано всі етапи «метелика» для малого n.</p>
+<div class="row"><label>n</label><select id="nt-n"><option>4</option><option selected>8</option></select><label>q</label><input id="nt-q" type="number" value="17"><button class="btn primary" onclick="nttRun()" data-i="run">Запустити</button></div><div class="out" id="nt-o"></div></div></section>
+
+<section id="s-mlwe"><div class="card"><span class="badge demo" data-i="b_demo">Навчальний текст</span><h2 data-i="mlwe_h">Від LWE до Module-LWE та ML-KEM</h2><div id="mlwe-t"></div></div></section>
+
+<section id="s-bench"><div class="card"><span class="badge demo" data-i="b_demo">Інтерактивна демонстрація</span><h2 data-i="bench_h">Порівняння алгоритмів</h2>
+<p data-i="bench_p">Час множення у вашому браузері (JavaScript). Абсолютні значення залежать від пристрою; важливе масштабування O(n²) проти O(n log n).</p>
+<button class="btn primary" onclick="benchRun()" data-i="run">Запустити</button><div id="be-chart"></div></div>
+<div class="card"><span class="badge real" data-i="b_real">Реальні результати</span><h3>E8 (Python)</h3><div id="real-e8"></div></div></section>
+
+<section id="s-hist"><div class="card"><h2 data-i="hist_h">Історія та експорт даних</h2>
+<p data-i="hist_p">Ваші запуски в цій сесії (зберігаються лише у вашому браузері). Можна завантажити параметри з JSON-файлу та експортувати дані.</p>
+<div class="row no-print"><button class="btn" onclick="exportJSON()">JSON</button><button class="btn" onclick="exportCSV()">CSV</button><button class="btn" onclick="exportReal()" data-i="exp_real">Реальні дані (JSON)</button>
+<label class="btn"><span data-i="load">Завантажити параметри</span><input type="file" accept=".json" style="display:none" onchange="loadParams(this)"></label></div><div id="hist-t"></div></div></section>
+</main>
+<footer>MATHCRYPT_PQC_RESEARCH · Mykyta Uzkykh · ORCID 0009-0001-7704-8083 · <span data-i="foot">Створено за допомогою ШІ; потребує перевірки автором.</span></footer>
+<div class="tip" id="tip"></div>
+<script>
+const REAL = /*__DATA__*/null;
+const T = {
+ uk:{},
+ en:{title:"Research laboratory",pdf:"PDF report",warning:"Educational and research implementation. Not intended for production cryptographic use. Random generators here are not cryptographically secure.",
+ home_h:"About the laboratory",home_p:"This page combines two different kinds of content. Blocks labelled “Real results” show data from the project’s experiments E1–E10 (with exact values and confidence intervals). Blocks labelled “Interactive demonstration” are computed in your browser for learning; they are not research results.",
+ b_real:"Real results",b_demo:"Interactive demonstration",home_tel:"This page sends no data: no telemetry, no analytics, no external requests.",hyp_h:"Hypothesis tests H0–H6",
+ lat_h:"Lattice visualizer",lat_p:"Every point of the plane is coloured by its nearest lattice point (Voronoi cells). Noisy points that land in another cell are rounded incorrectly. This is a geometric illustration, not an exact model of the scheme.",
+ basis:"Basis",run:"Run",eq_h:"LWE equation explorer",eq_p:"The system b = A·s + e (mod q) with n = 2. Without noise the solution is unique and found by brute force; with noise the exact equations no longer hold, and plausible secrets must be found through small residuals.",
+ noise:"noise",enc_h:"Regev one-bit encryption simulator",dist_h:"Noise distribution laboratory",dist_p:"The discrete Gaussian D_{ℤ,σ} and the rounded continuous Gaussian are different laws. Compare them at equal variance.",
+ var:"variance",dfr_h:"Decryption failure probability calculator",dfr_p:"Computed in the browser with float64 convolution (the study itself uses exact rational arithmetic). The perfect-correctness threshold M* = ⌊(q−2)/4⌋ is shown too.",
+ dist:"distribution",mc_h:"Monte Carlo laboratory",mc_p:"Each trial: a fresh key (fresh e), fresh r and a random bit. 95% Wilson interval. Zero failures do not mean zero probability: the upper bound 1−0.05^{1/N} is shown.",
+ rare_h:"Rare events: importance sampling",rare_p:"Mixture exponential tilting (+θ and −θ), 50 replicates × 10⁵ samples per configuration, compared with exact values (experiment E6).",
+ poly_h:"Polynomial arithmetic and NTT",poly_p:"Multiplication in ℤ_q[X]/(Xⁿ+1) by the schoolbook method and by the NTT with a ψ-twist. All butterfly stages are shown for small n.",
+ mlwe_h:"From LWE to Module-LWE and ML-KEM",bench_h:"Algorithm benchmark",bench_p:"Multiplication time in your browser (JavaScript). Absolute values depend on the device; what matters is the O(n²) vs O(n log n) scaling.",
+ hist_h:"History and data export",hist_p:"Your runs in this session (kept only in your browser). You can load parameters from a JSON file and export data.",exp_real:"Real data (JSON)",load:"Load parameters",foot:"Created with AI assistance; requires verification by the author."}
+};
+const NAV=[["home","Огляд","Overview"],["lattice","Решітки","Lattices"],["eq","Рівняння LWE","LWE equations"],["enc","Шифрування","Encryption"],["dist","Розподіли","Distributions"],["dfr","Імовірність помилки","Failure probability"],["mc","Монте-Карло","Monte Carlo"],["rare","Рідкісні події","Rare events"],["poly","Поліноми та NTT","Polynomials & NTT"],["mlwe","Module-LWE / ML-KEM","Module-LWE / ML-KEM"],["bench","Бенчмарк","Benchmark"],["hist","Історія й експорт","History & export"]];
+let LANG="uk";
+document.querySelectorAll("[data-i]").forEach(e=>{T.uk[e.dataset.i]=e.innerHTML});
+function setLang(l){LANG=l;document.documentElement.lang=l;document.getElementById("l-uk").classList.toggle("on",l==="uk");document.getElementById("l-en").classList.toggle("on",l==="en");
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v)e.innerHTML=v});buildNav();renderMLWE();renderReal();}
+function L(uk,en){return LANG==="uk"?uk:en}
+let CUR="home";
+function buildNav(){const n=document.getElementById("nav");n.innerHTML="";NAV.forEach(([id,uk,en])=>{const b=document.createElement("button");b.textContent=LANG==="uk"?uk:en;b.className=id===CUR?"on":"";b.onclick=()=>show(id);n.appendChild(b)})}
+function show(id){CUR=id;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));buildNav()}
+// ---------- utilities
+const HIST=[];function rec(kind,params,result){HIST.push({time:new Date().toISOString(),kind,params,result});try{localStorage.setItem("mcpqc_hist",JSON.stringify(HIST.slice(-200)))}catch(e){}renderHist()}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let RNG=mulberry(20261130);
+function ri(k){return Math.floor(RNG()*k)}function cbd(eta){let s=0;for(let i=0;i<eta;i++)s+=ri(2)-ri(2);return s}
+function mod(a,q){return((a%q)+q)%q}function cd(x,q){const r=mod(x,q);return Math.min(r,q-r)}
+function dec(d,q){const h=Math.floor(q/2);return cd(d,q)<cd(d-h,q)?0:1}
+function wilson(k,n){const z=1.959964,p=k/n,den=1+z*z/n,c=(p+z*z/(2*n))/den,hw=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den;return[Math.max(0,c-hw),Math.min(1,c+hw)]}
+function fmt(x){if(x===0)return"0";if(Number.isInteger(x)&&Math.abs(x)<1e10)return String(x);if(!isFinite(x))return String(x);const a=Math.abs(x);return(a<1e-3||a>=1e5)?x.toExponential(3):x.toPrecision(4)}
+function table(cols,rows){return"<table><tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(v=>"<td>"+(typeof v==="number"?fmt(v):v)+"</td>").join("")+"</tr>").join("")+"</table>"}
+const tip=document.getElementById("tip");
+function lineChart(el,series,opt){ // series: [{name,color,pts:[[x,y]]}]
+ const W=Math.min(760,el.clientWidth||760),H=300,P={l:56,r:12,t:14,b:38};let xs=[],ys=[];series.forEach(s=>s.pts.forEach(p=>{if(isFinite(p[1])){xs.push(p[0]);ys.push(p[1])}}));
+ if(!xs.length){el.innerHTML="";return}let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(y0===y1){y0-=1;y1+=1}if(x0===x1){x0-=1;x1+=1}
+ const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);
+ let s=`<svg width="${W}" height="${H}" role="img">`;for(let i=0;i<=4;i++){const y=y0+(y1-y0)*i/4;s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#eee"/><text x="${P.l-6}" y="${Y(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+ for(let i=0;i<=5;i++){const x=x0+(x1-x0)*i/5;s+=`<text x="${X(x)}" y="${H-P.b+16}" text-anchor="middle">${fmt(x)}</text>`}
+ s+=`<text x="${(W+P.l)/2}" y="${H-4}" text-anchor="middle">${opt.xl||""}</text><text transform="rotate(-90)" x="${-(H-P.b+P.t)/2}" y="13" text-anchor="middle">${opt.yl||""}</text>`;
+ series.forEach((se,k)=>{const pts=se.pts.filter(p=>isFinite(p[1]));s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+  pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${se.color}" stroke="#fff" stroke-width="1.5" data-t="${se.name}: x=${fmt(p[0])}, y=${fmt(p[1])}"/>`})});
+ s+="</svg>";el.innerHTML='<div class="legend">'+series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join("")+"</div>"+s;
+ el.querySelectorAll("circle").forEach(c=>{c.onmousemove=e=>{tip.style.display="block";tip.textContent=c.dataset.t;tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px"};c.onmouseleave=()=>tip.style.display="none"})}
+// ---------- lattice
+function latDraw(){const B={square:[[1,0],[0,1]],hex:[[1,0],[.5,Math.sqrt(3)/2]],skew:[[1,0],[.9,.35]]}[document.getElementById("lat-b").value];
+ const sg=+document.getElementById("lat-s").value,c=document.getElementById("lat-c"),g=c.getContext("2d"),S=c.width,sc=S/5.2;
+ const toP=(x,y)=>[S/2+x*sc,S/2-y*sc],pts=[];for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++)pts.push([a*B[0][0]+b*B[1][0],a*B[0][1]+b*B[1][1],a,b]);
+ const near=(x,y)=>{let best=0,bd=1e9;pts.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=i}});return best};
+ const img=g.createImageData(S,S);for(let py=0;py<S;py+=2)for(let px=0;px<S;px+=2){const x=(px-S/2)/sc,y=(S/2-py)/sc,k=near(x,y),p=pts[k],sh=((p[2]+2*p[3])%3+3)%3,col=[[250,240,241],[243,236,226],[236,240,246]][sh];
+  for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const o=4*((py+dy)*S+px+dx);img.data[o]=col[0];img.data[o+1]=col[1];img.data[o+2]=col[2];img.data[o+3]=255}}
+ g.putImageData(img,0,0);g.fillStyle="#191919";pts.forEach(p=>{const[a,b]=toP(p[0],p[1]);g.beginPath();g.arc(a,b,3,0,7);g.fill()});
+ let ok=0,N=200;for(let i=0;i<N;i++){const p=pts[ri(pts.length)];if(Math.abs(p[0])>2||Math.abs(p[1])>2){i--;continue}
+  const u1=RNG()||1e-12,u2=RNG(),r=Math.sqrt(-2*Math.log(u1))*sg,x=p[0]+r*Math.cos(2*Math.PI*u2),y=p[1]+r*Math.sin(2*Math.PI*u2),k=near(x,y),good=pts[k]===p;ok+=good;
+  const[a,b]=toP(x,y);g.fillStyle=good?"#257de0":"#f47230";g.beginPath();good?g.arc(a,b,2.5,0,7):g.rect(a-3,b-3,6,6);g.fill()}
+ g.strokeStyle="#7a1f2b";g.lineWidth=2;B.forEach(v=>{const[a,b]=toP(v[0],v[1]);g.beginPath();g.moveTo(S/2,S/2);g.lineTo(a,b);g.stroke()});
+ const msg=L(`Правильно округлено: ${ok}/${N} (● синій — правильно, ■ помаранчевий — неправильно)`,`Rounded correctly: ${ok}/${N} (● blue — correct, ■ orange — wrong)`);document.getElementById("lat-o").textContent=msg;rec("lattice",{basis:document.getElementById("lat-b").value,sigma:sg},{correct:ok,total:N})}
+// ---------- LWE equations
+function eqRun(){const q=+document.getElementById("eq-q").value,m=+document.getElementById("eq-m").value,nz=+document.getElementById("eq-n").value;if(q<3||q>101||m<1||m>20){document.getElementById("eq-o").textContent=L("Обмеження: 3 ≤ q ≤ 101, 1 ≤ m ≤ 20","Limits: 3 ≤ q ≤ 101, 1 ≤ m ≤ 20");return}
+ const s=[ri(q),ri(q)],A=[],b=[],e=[];for(let i=0;i<m;i++){const a=[ri(q),ri(q)],ei=nz?ri(3)-1:0;A.push(a);e.push(ei);b.push(mod(a[0]*s[0]+a[1]*s[1]+ei,q))}
+ let exact=[],scored=[];for(let x=0;x<q;x++)for(let y=0;y<q;y++){let ok=true,cost=0;for(let i=0;i<m;i++){const r=mod(b[i]-A[i][0]*x-A[i][1]*y,q),c=Math.min(r,q-r);if(c)ok=false;cost+=c*c}if(ok)exact.push([x,y]);scored.push([cost,x,y])}
+ scored.sort((u,v)=>u[0]-v[0]);let out=A.map((a,i)=>`${String(b[i]).padStart(3)} ≡ ${a[0]}·s₁ + ${a[1]}·s₂ + e${i+1}  (mod ${q})`).join("\n");
+ out+="\n\n"+L("Справжній секрет","True secret")+`: s = (${s})  e = (${e})\n`+L("Точних розв'язків (e = 0)","Exact solutions (assuming e = 0)")+`: ${exact.length}`+(exact.length?"  "+exact.slice(0,5).map(v=>"("+v+")").join(" "):"")+
+ "\n"+L("Найменша сума квадратів залишків","Smallest sum of squared residuals")+": "+scored.slice(0,3).map(v=>`(${v[1]},${v[2]}) → ${v[0]}`).join(";  ");
+ document.getElementById("eq-o").textContent=out;rec("lwe_equations",{q,m,noise:nz},{exact_solutions:exact.length})}
+// ---------- encryption
+function encRun(){const n=+document.getElementById("en-n").value,m=+document.getElementById("en-m").value,q=+document.getElementById("en-q").value,eta=+document.getElementById("en-e").value,mu=+document.getElementById("en-mu").value;
+ if(n<1||m<1||q<4||q>65536||eta<0||m>4096){document.getElementById("en-o").textContent="invalid";return}
+ const A=[...Array(m)].map(()=>[...Array(n)].map(()=>ri(q))),s=[...Array(n)].map(()=>ri(q)),e=[...Array(m)].map(()=>cbd(eta)),b=A.map((a,i)=>mod(a.reduce((t,v,j)=>t+v*s[j],0)+e[i],q));
+ const r=[...Array(m)].map(()=>ri(2)),u=[...Array(n)].map((_,j)=>mod(A.reduce((t,a,i)=>t+r[i]*a[j],0),q)),v=mod(b.reduce((t,x,i)=>t+r[i]*x,0)+mu*Math.floor(q/2),q);
+ const d=mod(v-u.reduce((t,x,j)=>t+x*s[j],0),q),S=e.reduce((t,x,i)=>t+r[i]*x,0),out=dec(d,q),M=Math.floor((q-2)/4);
+ const txt=`s = (${s.slice(0,8).join(", ")}${n>8?", …":""})\nr: ${r.filter(x=>x).length}/${m} ${L("рядків вибрано","rows selected")}\nu = (${u.slice(0,8).join(", ")}${n>8?", …":""}),  v = ${v}\nd = v − ⟨u,s⟩ = ${d}\n${L("накопичений шум","accumulated noise")} S = ⟨r,e⟩ = ${S}   (${L("перевірка","check")}: d − μ⌊q/2⌋ ≡ ${mod(d-mu*Math.floor(q/2),q)} ≡ ${mod(S,q)})\n${L("розшифровано","decrypted")}: ${out}  ${out===mu?"✓":"✗ "+L("ПОМИЛКА ДЕШИФРУВАННЯ","DECRYPTION FAILURE")}\nM* = ${M}, m·η = ${m*eta} ${m*eta<=M?L("≤ M*: помилка неможлива","≤ M*: failure impossible"):L("> M*: помилка можлива","> M*: failure possible")}`;
+ document.getElementById("en-o").textContent=txt;rec("encryption",{n,m,q,eta,mu},{noise:S,decrypted:out})}
+// ---------- distributions
+function pmf(kind,v){const out={};if(kind==="unif"){const a={2:2,4:3,10:5}[v];for(let x=-a;x<=a;x++)out[x]=1/(2*a+1)}
+ else if(kind==="cbd"){const eta=2*v;let c=1;for(let k=0;k<=2*eta;k++){out[k-eta]=c/Math.pow(4,eta);c=c*(2*eta-k)/(k+1)}}
+ else{const w=solveW(kind,v),tau=Math.ceil(w*13)+2;let z=0;for(let x=-tau;x<=tau;x++){const p=kind==="dg"?Math.exp(-x*x/(2*w*w)):(Phi((x+.5)/w)-Phi((x-.5)/w));out[x]=p;z+=p}for(const x in out)out[x]/=z}return out}
+function Phi(x){const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+function varOf(d){let s=0;for(const x in d)s+=d[x]*x*x;return s}function kurtOf(d){let s=0;for(const x in d)s+=d[x]*x**4;return s/varOf(d)**2}
+function solveW(kind,v){let lo=0.1,hi=20;for(let i=0;i<60;i++){const mid=(lo+hi)/2,tau=Math.ceil(mid*13)+2;let z=0,s=0;for(let x=-tau;x<=tau;x++){const p=kind==="dg"?Math.exp(-x*x/(2*mid*mid)):(Phi((x+.5)/mid)-Phi((x-.5)/mid));z+=p;s+=p*x*x}(s/z<v)?lo=mid:hi=mid}return(lo+hi)/2}
+function distRun(){const v=+document.getElementById("di-v").value,ks=[["unif","uniform","#257de0"],["cbd","CBD","#f47230"],["dg","discrete Gaussian","#00b894"],["rg","rounded Gaussian","#f2a600"]];
+ const ser=ks.map(([k,n,c])=>{const d=pmf(k,v);return{name:n,color:c,pts:Object.keys(d).map(Number).filter(x=>Math.abs(x)<=10).sort((a,b)=>a-b).map(x=>[x,d[x]]),d}});
+ lineChart(document.getElementById("di-chart"),ser,{xl:"e",yl:"P(e)"});document.getElementById("di-t").innerHTML=table([L("закон","law"),"Var","kurtosis","kurt(r·e)"],ser.map(s=>[s.name,varOf(s.d),kurtOf(s.d),2*kurtOf(s.d)]));rec("distributions",{variance:v},{})}
+// ---------- DFR calculator
+function conv(a,b){const o=new Float64Array(a.length+b.length-1);for(let i=0;i<a.length;i++)if(a[i])for(let j=0;j<b.length;j++)o[i+j]+=a[i]*b[j];return o}
+function dfrCalc(m,q,kind,par){let lo,p;if(kind==="cbd"){lo=-par;p=[];let c=1;for(let k=0;k<=2*par;k++){p.push(c/Math.pow(4,par));c=c*(2*par-k)/(k+1)}}else{lo=-par;p=Array(2*par+1).fill(1/(2*par+1))}
+ const X=p.map(v=>v/2);X[-lo]+=0.5;let res=Float64Array.from([1]),rlo=0,base=Float64Array.from(X),blo=lo,k=m;while(k){if(k&1){res=conv(res,base);rlo+=blo}k>>=1;if(k){base=conv(base,base);blo*=2}}
+ const h=Math.floor(q/2);let tot=0;for(let i=0;i<res.length;i++){const S=rlo+i;const w=(dec(S,q)!==0?0.5:0)+(dec(S+h,q)!==1?0.5:0);tot+=res[i]*w}return{dfr:tot,dist:res,lo:rlo}}
+function dfrRun(){const m=+document.getElementById("df-m").value,q=+document.getElementById("df-q").value,kind=document.getElementById("df-d").value,par=+document.getElementById("df-p").value;
+ if(m<1||m>2048||q<4||q>100000||par<1||par>40){document.getElementById("df-o").textContent=L("Обмеження: 1≤m≤2048, 4≤q≤100000, 1≤η≤40","Limits: 1≤m≤2048, 4≤q≤100000, 1≤η≤40");return}
+ const r=dfrCalc(m,q,kind,par),M=Math.floor((q-2)/4),h=Math.floor(q/2),c=q-h,a0=Math.ceil(c/2)-1,b0=Math.ceil(h/2)-1;
+ document.getElementById("df-o").textContent=`DFR ≈ ${fmt(r.dfr)} (float64)\nC₀ = {−${a0}, …, ${b0}}   M* = ${M}   m·B = ${m*par}  ${m*par<=M?L("→ DFR = 0 точно (теорема 3.5)","→ DFR = 0 exactly (Theorem 3.5)"):""}\n${L("Числа, менші за ~1e-300, у float64 стають нулем; точні значення див. у розділі «Реальні результати».","Values below ~1e-300 underflow to 0 in float64; for exact values see the Real results.")}`;
+ const pts=[];for(let i=0;i<r.dist.length;i+=Math.max(1,Math.floor(r.dist.length/400)))if(r.dist[i]>0)pts.push([r.lo+i,Math.log10(r.dist[i])]);
+ lineChart(document.getElementById("df-chart"),[{name:"log10 P(S = s)",color:"#257de0",pts}],{xl:"s",yl:"log10 P"});rec("dfr",{m,q,kind,par},{dfr:r.dfr})}
+// ---------- MC
+function mcRun(){const m=+document.getElementById("mc-m").value,q=+document.getElementById("mc-q").value,eta=+document.getElementById("mc-e").value,N=+document.getElementById("mc-n").value;
+ if(N<1||N>2e6||m<1||m>2048||q<4||eta<1||eta>40){document.getElementById("mc-o").textContent="invalid";return}const h=Math.floor(q/2);let f=0;
+ for(let t=0;t<N;t++){let S=0;for(let i=0;i<m;i++)if(ri(2))S+=cbd(eta);const mu=ri(2);if(dec(S+mu*h,q)!==mu)f++}
+ const ex=dfrCalc(m,q,"cbd",eta).dfr,w=wilson(f,N);
+ document.getElementById("mc-o").textContent=`${L("помилок","failures")}: ${f}/${N}  ${L("оцінка","estimate")} ${fmt(f/N)}\nWilson 95%: [${fmt(w[0])}, ${fmt(w[1])}]   ${L("обчислене значення","computed value")} ${fmt(ex)}  ${ex>=w[0]&&ex<=w[1]?"✓":"✗"}`+(f===0?`\n${L("Нуль помилок → лише верхня межа","Zero failures → only an upper bound")} ${fmt(1-Math.pow(0.05,1/N))}`:"");rec("monte_carlo",{m,q,eta,N},{failures:f})}
+// ---------- NTT
+function findPsi(n,q){for(let g=2;g<q;g++){if((q-1)%(2*n))return null;const p=pw(g,(q-1)/(2*n),q);if(pw(p,n,q)===q-1)return p}return null}
+function pw(b,e,q){let r=1;b%=q;while(e>0){if(e&1)r=r*b%q;b=b*b%q;e=Math.floor(e/2)}return r}
+function nttTrace(a,q,w){const n=a.length,bits=Math.log2(n),A=a.map((_,i)=>a[parseInt(i.toString(2).padStart(bits,"0").split("").reverse().join(""),2)]),st=[A.slice()];
+ for(let len=2;len<=n;len*=2){const wl=pw(w,n/len,q);for(let s=0;s<n;s+=len){let x=1;for(let k=s;k<s+len/2;k++){const u=A[k],v=A[k+len/2]*x%q;A[k]=(u+v)%q;A[k+len/2]=mod(u-v,q);x=x*wl%q}}st.push(A.slice())}return st}
+function nttRun(){const n=+document.getElementById("nt-n").value,q=+document.getElementById("nt-q").value,psi=findPsi(n,q);
+ if(!psi){document.getElementById("nt-o").textContent=L(`Немає первісного кореня степеня ${2*n} за модулем ${q}: потрібно ${2*n} | q−1 і q просте.`,`No primitive ${2*n}-th root of unity mod ${q}: need ${2*n} | q−1 and q prime.`);return}
+ const a=[...Array(n)].map(()=>ri(q)),b=[...Array(n)].map(()=>ri(q)),w=psi*psi%q;
+ const sb=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=i+j;k<n?sb[k]+=a[i]*b[j]:sb[k-n]-=a[i]*b[j]}const school=sb.map(x=>mod(x,q));
+ const ta=a.map((x,j)=>x*pw(psi,j,q)%q),tb=b.map((x,j)=>x*pw(psi,j,q)%q),sa=nttTrace(ta,q,w),sbb=nttTrace(tb,q,w),A=sa[sa.length-1],B=sbb[sbb.length-1];
+ const C=A.map((x,i)=>x*B[i]%q),inv=nttTrace(C,q,pw(w,q-2,q)),ni=pw(n,q-2,q),pinv=pw(psi,q-2,q),c=inv[inv.length-1].map((x,j)=>x*ni%q*pw(pinv,j,q)%q);
+ let t=`a = [${a}]\nb = [${b}]\nψ = ${psi} (${L("порядок","order")} ${2*n}), ω = ψ² = ${w}\n\nNTT(ψ-twisted a) ${L("по етапах","by stage")}:\n`+sa.map((s,i)=>`  ${i===0?"bit-rev":"stage "+i}: [${s}]`).join("\n");
+ t+=`\n\n${L("Покоординатний добуток","Pointwise product")}: [${C}]\n${L("Результат NTT","NTT result")}:      [${c}]\n${L("«У стовпчик»","Schoolbook")}:      [${school}]  ${c.join()===school.join()?"✓ "+L("збігається","match"):"✗"}`;
+ document.getElementById("nt-o").textContent=t;rec("ntt",{n,q},{match:c.join()===school.join()})}
+// ---------- benchmark
+function benchRun(){const q=12289,rows=[],s1=[],s2=[];for(const n of [16,32,64,128,256,512,1024]){const psi=findPsi(n,q),w=psi*psi%q,a=[...Array(n)].map(()=>ri(q)),b=[...Array(n)].map(()=>ri(q));
+ let t=performance.now();for(let rep=0;rep<3;rep++){const c=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=i+j;k<n?c[k]+=a[i]*b[j]%q:c[k-n]-=a[i]*b[j]%q}}const ts=(performance.now()-t)/3;
+ t=performance.now();for(let rep=0;rep<3;rep++){const ta=a.map((x,j)=>x*pw(psi,j,q)%q),tb=b.map((x,j)=>x*pw(psi,j,q)%q),A=nttTrace(ta,q,w).pop(),B=nttTrace(tb,q,w).pop();nttTrace(A.map((x,i)=>x*B[i]%q),q,pw(w,q-2,q))}const tn=(performance.now()-t)/3;
+ rows.push([n,ts,tn,ts/tn]);s1.push([Math.log2(n),Math.log10(ts)]);s2.push([Math.log2(n),Math.log10(tn)])}
+ lineChart(document.getElementById("be-chart"),[{name:"schoolbook",color:"#257de0",pts:s1},{name:"NTT",color:"#f47230",pts:s2}],{xl:"log2 n",yl:"log10 ms"});
+ document.getElementById("be-chart").insertAdjacentHTML("beforeend",table(["n","schoolbook ms","NTT ms","speed-up"],rows));rec("benchmark",{q},{rows})}
+// ---------- Module-LWE text
+function renderMLWE(){document.getElementById("mlwe-t").innerHTML=L(`<p><b>LWE.</b> Скаляри в ℤ_q; шифротекст Регева містить n+1 чисел на один біт. Шум дешифрування — сума підмножини ⟨r,e⟩.</p>
+<p><b>Ring-LWE.</b> Замінюємо ℤ_q кільцем R_q = ℤ_q[X]/(Xᴺ+1); одна поліноміальна вибірка (a, a·s+e) замінює N скалярних. Множення в R_q — негациклічна згортка, яку прискорює NTT.</p>
+<p><b>Module-LWE.</b> Вектори з k поліномів і матриця k×k над R_q: гнучкий компроміс між LWE і Ring-LWE.</p>
+<p><b>ML-KEM (FIPS 203).</b> Стандарт NIST на основі Module-LWE з q = 3329, N = 256, k ∈ {2,3,4}, шум — центрований біноміальний, плюс стиснення шифротексту і перетворення Фудзісакі–Окамото. Оскільки 512 ∤ 3328, повного негациклічного NTT довжини 256 не існує; перетворення зупиняється на 128 квадратичних множниках (17 має порядок 256 за модулем 3329). Ця лабораторія НЕ реалізує ML-KEM і не заявляє відповідності FIPS 203; іграшкові результати не переносяться на реальні параметри ML-KEM.</p>`,
+`<p><b>LWE.</b> Scalars in ℤ_q; Regev's ciphertext has n+1 numbers per bit. The decryption noise is a subset sum ⟨r,e⟩.</p>
+<p><b>Ring-LWE.</b> Replace ℤ_q by R_q = ℤ_q[X]/(Xᴺ+1); one polynomial sample (a, a·s+e) replaces N scalar samples. Multiplication in R_q is a negacyclic convolution, accelerated by the NTT.</p>
+<p><b>Module-LWE.</b> Vectors of k polynomials and a k×k matrix over R_q: a flexible compromise between LWE and Ring-LWE.</p>
+<p><b>ML-KEM (FIPS 203).</b> The NIST standard based on Module-LWE with q = 3329, N = 256, k ∈ {2,3,4}, centred binomial noise, plus ciphertext compression and the Fujisaki–Okamoto transform. Since 512 ∤ 3328, a full negacyclic NTT of length 256 does not exist; the transform stops at 128 quadratic factors (17 has order 256 mod 3329). This laboratory does NOT implement ML-KEM and makes no claim of FIPS 203 conformance; toy results do not transfer to real ML-KEM parameters.</p>`)}
+// ---------- real data
+function renderReal(){if(!REAL)return;document.getElementById("meta").textContent=`data: git ${REAL.meta.commit.slice(0,10)} · ${REAL.meta.generated}`;
+ document.getElementById("hyp").innerHTML=table(["ID",L("вердикт","verdict")],REAL.hyp.map(h=>[h[0],h[1]]));
+ document.getElementById("real-e123").innerHTML="<h3>E1 (q = 257, m = 256)</h3>"+table([L("розподіл","law"),"Var(e)",L("точний DFR","exact DFR"),"MC N",L("помилок","failures")],REAL.e1)+
+  "<h3>E2 (CBD(2), q = 257)</h3>"+table(["m","n","log10 DFR"],REAL.e2)+"<h3>E3a (CBD(4), m = 256)</h3>"+table(["q","log10 DFR"],REAL.e3a);
+ document.getElementById("real-is").innerHTML=table(["η","m","q",L("точний","exact"),L("покриття","coverage"),L("зменшення дисперсії","variance reduction")],REAL.is);
+ document.getElementById("real-e8").innerHTML=table(["n","method","median s"],REAL.e8)}
+function renderHist(){document.getElementById("hist-t").innerHTML=table([L("час","time"),L("модуль","module"),L("параметри","parameters")],HIST.slice(-30).reverse().map(h=>[h.time.slice(11,19),h.kind,JSON.stringify(h.params)]))}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportJSON(){dl("mathcrypt_lab_history.json",JSON.stringify(HIST,null,1),"application/json")}
+function exportCSV(){dl("mathcrypt_lab_history.csv","time,module,params,result\n"+HIST.map(h=>[h.time,h.kind,JSON.stringify(h.params).replace(/"/g,'""'),JSON.stringify(h.result).replace(/"/g,'""')].map(x=>`"${x}"`).join(",")).join("\n"),"text/csv")}
+function exportReal(){dl("mathcrypt_real_results.json",JSON.stringify(REAL,null,1),"application/json")}
+function loadParams(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const p=JSON.parse(t);const map={m:["df-m","mc-m","en-m"],q:["df-q","mc-q","en-q"],eta:["mc-e","en-e"],n:["en-n"]};
+ for(const k in map)if(p[k]!==undefined)map[k].forEach(id=>document.getElementById(id).value=p[k]);alert(L("Параметри завантажено","Parameters loaded"))}catch(e){alert("JSON error")}})}
+try{const h=JSON.parse(localStorage.getItem("mcpqc_hist")||"[]");h.forEach(x=>HIST.push(x))}catch(e){}
+buildNav();renderMLWE();renderReal();renderHist();
+</script>
+</body></html>
