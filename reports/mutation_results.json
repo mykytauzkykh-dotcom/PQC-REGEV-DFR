@@ -1,0 +1,112 @@
+{
+  "mutants": [
+    {
+      "file": "lwe.py",
+      "description": "tie rule flipped",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "vectorised tie rule flipped",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "region bound off by one",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "threshold formula wrong",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "wrong encoding of bit 1",
+      "killed": true
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "per-term law: wrong mass at 0",
+      "killed": true
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "EQUIVALENT mutant (control)",
+      "killed": false
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "CBD denominator wrong",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "mu=1 failure set shifted the wrong way",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "missing factor 1/2 over mu",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "per-key DP drift",
+      "killed": true
+    },
+    {
+      "file": "analytical_bounds.py",
+      "description": "Hoeffding constant wrong (bound invalid)",
+      "killed": true
+    },
+    {
+      "file": "analytical_bounds.py",
+      "description": "continuity correction sign",
+      "killed": true
+    },
+    {
+      "file": "rare_event.py",
+      "description": "IS weight biased by 5%",
+      "killed": true
+    },
+    {
+      "file": "statistics.py",
+      "description": "Clopper-Pearson upper quantile wrong",
+      "killed": true
+    },
+    {
+      "file": "statistics.py",
+      "description": "zero-failure bound wrong",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "butterfly sign",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "negacyclic untwist wrong",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "base multiplication gamma sign",
+      "killed": true
+    },
+    {
+      "file": "polynomial_arithmetic.py",
+      "description": "negacyclic -> cyclic",
+      "killed": true
+    },
+    {
+      "file": "modular_arithmetic.py",
+      "description": "centred representative boundary",
+      "killed": true
+    }
+  ],
+  "non_equivalent": 20,
+  "killed_non_equivalent": 20,
+  "mutation_score": 1.0
+}

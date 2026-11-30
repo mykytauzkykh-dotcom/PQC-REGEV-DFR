@@ -1,0 +1,118 @@
+{
+  "pytest_exit_code": 0,
+  "total_statements": 607,
+  "total_covered": 586,
+  "total_percent": 96.5,
+  "files": [
+    {
+      "file": "src/__init__.py",
+      "statements": 2,
+      "covered": 2,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/analytical_bounds.py",
+      "statements": 82,
+      "covered": 74,
+      "percent": 90.2,
+      "missing": [
+        62,
+        65,
+        71,
+        89,
+        99,
+        101,
+        106,
+        140
+      ]
+    },
+    {
+      "file": "src/exact_probability.py",
+      "statements": 115,
+      "covered": 115,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/lattice_geometry.py",
+      "statements": 16,
+      "covered": 16,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/lwe.py",
+      "statements": 67,
+      "covered": 65,
+      "percent": 97.0,
+      "missing": [
+        70,
+        84
+      ]
+    },
+    {
+      "file": "src/modular_arithmetic.py",
+      "statements": 43,
+      "covered": 39,
+      "percent": 90.7,
+      "missing": [
+        41,
+        47,
+        53,
+        62
+      ]
+    },
+    {
+      "file": "src/monte_carlo.py",
+      "statements": 31,
+      "covered": 31,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/noise_distributions.py",
+      "statements": 73,
+      "covered": 68,
+      "percent": 93.2,
+      "missing": [
+        48,
+        74,
+        93,
+        133,
+        160
+      ]
+    },
+    {
+      "file": "src/ntt.py",
+      "statements": 80,
+      "covered": 78,
+      "percent": 97.5,
+      "missing": [
+        31,
+        92
+      ]
+    },
+    {
+      "file": "src/polynomial_arithmetic.py",
+      "statements": 32,
+      "covered": 32,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/rare_event.py",
+      "statements": 39,
+      "covered": 39,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/statistics.py",
+      "statements": 27,
+      "covered": 27,
+      "percent": 100.0,
+      "missing": []
+    }
+  ]
+}

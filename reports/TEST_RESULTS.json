@@ -1,0 +1,394 @@
+{
+ "generated_utc": "2026-11-30T11:42:02+00:00",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "total": 76,
+ "passed": 76,
+ "failed": 0,
+ "skipped": 0,
+ "coverage_percent": 96.5,
+ "mutation_score_round1": 0.8,
+ "mutation_score_final": 1.0,
+ "cases": [
+  {
+   "test": "tests.test_bounds_mc_is::test_bounds_are_upper_bounds[1-256-257]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_bounds_are_upper_bounds[2-256-257]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_bounds_are_upper_bounds[4-256-257]",
+   "seconds": 0.003,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_bounds_are_upper_bounds[2-128-257]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_bounds_are_upper_bounds[3-300-1031]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_chernoff_tighter_than_hoeffding",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_approximations_reasonable_in_bulk",
+   "seconds": 0.016,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_mc_consistent_with_exact",
+   "seconds": 3.815,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_end_to_end_mc_consistent",
+   "seconds": 0.152,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_is_unbiased_against_exact",
+   "seconds": 0.263,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_bounds_mc_is::test_reproducibility_same_seed",
+   "seconds": 0.193,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_cbd_exact_moments[1]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_cbd_exact_moments[2]",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_cbd_exact_moments[3]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_cbd_exact_moments[5]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_cbd_exact_moments[8]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_uniform_moments[0]",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_uniform_moments[1]",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_uniform_moments[2]",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_uniform_moments[5]",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_gaussians_normalised_and_symmetric",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_variance_solver",
+   "seconds": 0.004,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_sampling_matches_pmf",
+   "seconds": 0.021,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_distributions::test_invalid",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist0-4-7]",
+   "seconds": 0.006,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist1-3-9]",
+   "seconds": 0.005,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist2-5-8]",
+   "seconds": 0.036,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist3-3-13]",
+   "seconds": 0.005,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist4-2-10]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_exact_equals_brute_force[dist5-6-5]",
+   "seconds": 0.26,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_float_path_within_bound[1-64-61]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_float_path_within_bound[2-40-101]",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_float_path_within_bound[3-100-257]",
+   "seconds": 0.023,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_float_path_within_bound[2-256-257]",
+   "seconds": 0.104,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_threshold_zero_and_first_positive",
+   "seconds": 0.103,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_fixed_key_exact_vs_float_and_average",
+   "seconds": 0.008,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_average_of_per_key_equals_key_averaged_exactly_tiny",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_exact::test_failure_weights_symmetry_and_range",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_extra_paths::test_fixed_key_mc_matches_exact_per_key",
+   "seconds": 0.264,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_extra_paths::test_fft_path_agrees_with_direct_path",
+   "seconds": 0.109,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_extra_paths::test_poly_add_sub_full_product",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_extra_paths::test_statistics_helpers",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_extra_paths::test_exact_path_rejects_inexact_and_bad_m",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_geometry::test_nearest_point_is_nearest",
+   "seconds": 0.154,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_geometry::test_babai_can_fail_on_skewed_basis",
+   "seconds": 0.132,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_geometry::test_packing_radius",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_decoder_matches_reference_exhaustively",
+   "seconds": 0.149,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_region_lemma_exhaustive",
+   "seconds": 0.313,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_perfect_correctness_threshold_exhaustive",
+   "seconds": 0.361,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_noise_free_correctness",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_decryption_noise_identity",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_pure_reference_agrees_noise_free",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_toy_module_lwe_small_noise",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_lwe::test_invalid_parameters",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_modular::test_centered_and_cdist_properties",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_modular::test_primes_and_roots",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_modular::test_bad_modulus",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mutation_gaps::test_vectorised_decoder_equals_scalar_exhaustively",
+   "seconds": 0.168,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mutation_gaps::test_centered_boundaries",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mutation_gaps::test_hoeffding_exact_formula",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mutation_gaps::test_normal_cc_exact_formula",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_negacyclic_ntt_vs_schoolbook_and_reference[17-8]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_negacyclic_ntt_vs_schoolbook_and_reference[97-16]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_negacyclic_ntt_vs_schoolbook_and_reference[7681-256]",
+   "seconds": 0.112,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_negacyclic_ntt_vs_schoolbook_and_reference[12289-1024]",
+   "seconds": 0.291,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_cyclic_ntt_and_inverse[17-16]",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_cyclic_ntt_and_inverse[257-256]",
+   "seconds": 0.007,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_cyclic_ntt_and_inverse[3329-256]",
+   "seconds": 0.007,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_cyclic_ntt_and_inverse[7681-512]",
+   "seconds": 0.029,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_exhaustive_tiny_ring",
+   "seconds": 0.004,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_incomplete_ntt_3329",
+   "seconds": 0.03,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_ntt::test_invalid_length",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_statistics::test_known_values",
+   "seconds": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_statistics::test_cp_contains_wilson_mostly_and_coverage",
+   "seconds": 0.342,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_statistics::test_holm",
+   "seconds": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_statistics::test_invalid",
+   "seconds": 0.0,
+   "outcome": "passed"
+  }
+ ]
+}
