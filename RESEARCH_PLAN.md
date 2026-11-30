@@ -21,21 +21,21 @@ Classification: **methodological and replication study with educational componen
 
 ## 3. Phases and status
 
-| Phase | Content | Status |
+| Phase | Content | Status (2026-11-30) |
 |---|---|---|
-| 0 | Feasibility, environment, plan, protocol | ✅ drafts complete |
-| 1 | Literature review: 50 sources, verification, gap analysis | ✅ drafts complete; author check pending |
-| 2 | Novelty, research questions, hypotheses, prior-art table | ✅ drafts complete; **approval pending** |
-| 3 | Mathematical foundations and proofs (RQ0, H0, independence from n, moments) | ⏸ waits for approval |
-| 4 | Software (modules in `src/`, reference implementations, CLI) | ⏸ |
-| 5 | Experiments E1–E10 | ⏸ |
-| 6 | Statistical analysis and figures | ⏸ |
-| 7 | Verification (unit, property-based, differential, exhaustive, mutation testing) | ⏸ |
-| 8 | Interactive laboratory (UK/EN) | ⏸ low priority |
-| 9 | Manuscript | ⏸ |
-| 10 | Reproducibility package | ⏸ |
-| 11 | Independent audit | ⏸ |
-| 12 | Author-understanding package; AI log | ⏸ (log started) |
+| 0 | Feasibility, environment, plan, protocol | ✅ (protocol frozen v1.0) |
+| 1 | Literature review (51 sources) | ✅ draft; author check pending |
+| 2 | Novelty, questions, hypotheses | ✅ approved; hypotheses frozen |
+| 3 | Mathematical foundations and proofs | ✅ (machine-checked; human check pending) |
+| 4 | Software | ✅ |
+| 5 | Experiments E1–E10 (+ diagnostic D1) | ✅ |
+| 6 | Statistical analysis and figures | ✅ |
+| 7 | Verification | ✅ (76 tests, 96.5 % coverage, mutation 1.00); no formal verification |
+| 8 | Interactive laboratory (UK/EN) | ✅ (12 of the 15 suggested modules; IS explorer shows real results only) |
+| 9 | Manuscript (LaTeX/PDF/DOCX/MD) | ✅ draft — not peer reviewed |
+| 10 | Reproducibility package | ✅ (no deposit made — needs the author's permission) |
+| 11 | Audit | ✅ self-audit; verdict NOT READY (2 critical items) |
+| 12 | Author package + AI log | ✅ (author verification not yet done) |
 
 ## 4. Order of work after approval
 
