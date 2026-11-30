@@ -70,3 +70,14 @@ Two-sided mixture exponential tilting gives 95 % intervals that contain the exac
 - The NTT is asymptotically faster.
 
 These are checked by tests, not claimed as findings.
+
+---
+
+## Amendments (post hoc, documented; the text above is unchanged)
+
+**H-A1 (2026-11-30, after the E5 results).** The refutation sentence of H4 ("Refuted if: the coefficient of
+variation is non-increasing in DFR_avg") contradicts the hypothesis statement itself (which *predicts* a CV that
+decreases as DFR_avg increases). This was a drafting error by the AI assistant before any data existed. H4 was
+evaluated against its main statement; the intended refutation criterion would have been "CV non-decreasing in
+DFR_avg". This amendment does not change any verdict in a favourable direction: H4 is reported as supported only
+as a trend and not as strictly monotone.

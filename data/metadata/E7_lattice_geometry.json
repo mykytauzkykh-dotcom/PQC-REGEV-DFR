@@ -1,0 +1,18 @@
+{
+  "experiment": "E7",
+  "description": "2-D illustration (not an exact model of the scheme)",
+  "file": "data/raw/E7_lattice_geometry.csv",
+  "sha256": "10621c8d69e8321060dcdbbb2c3117adc8619e776b80a9270bd6abb6c810fea7",
+  "rows": 2700,
+  "root_seed": 20261130,
+  "git_commit": "3052a9d2f48c395b79a9510aa7f569544ad2f6a6",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "written_utc": "2026-11-30T11:25:38+00:00"
+}

@@ -1,0 +1,480 @@
+{
+  "mc": {
+    "intervals_total": 89,
+    "main_runs": 27,
+    "wilson_coverage_all": 0.9662921348314607,
+    "cp_coverage_all": 0.9662921348314607,
+    "holm_rejections": 1,
+    "pilot_zero_failures_with_positive_exact": 30
+  },
+  "hypotheses": {
+    "H0": {
+      "zero_dfr_below_threshold": true,
+      "n_below": 6,
+      "positive_above_threshold": true,
+      "normal_positive_where_exact_zero": true,
+      "saddlepoint_where_exact_zero": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "verdict": "supported (theorem; numerically confirmed)"
+    },
+    "H1": {
+      "cbd2_m_grid": [
+        {
+          "m": 32,
+          "log10_ratio_normal": -9.007585839896628,
+          "log10_ratio_normal_cc": -8.138326088099731
+        },
+        {
+          "m": 33,
+          "log10_ratio_normal": -9.795507083206232,
+          "log10_ratio_normal_cc": -8.952406075780182
+        },
+        {
+          "m": 34,
+          "log10_ratio_normal": -10.019134769578017,
+          "log10_ratio_normal_cc": -9.200650286450546
+        },
+        {
+          "m": 36,
+          "log10_ratio_normal": -9.91374710753454,
+          "log10_ratio_normal_cc": -9.140384339283777
+        },
+        {
+          "m": 40,
+          "log10_ratio_normal": -9.032988308529326,
+          "log10_ratio_normal_cc": -8.33630944235857
+        },
+        {
+          "m": 48,
+          "log10_ratio_normal": -7.047590506415318,
+          "log10_ratio_normal_cc": -6.465906918598421
+        },
+        {
+          "m": 64,
+          "log10_ratio_normal": -4.315417930325587,
+          "log10_ratio_normal_cc": -3.8775521690482044
+        },
+        {
+          "m": 96,
+          "log10_ratio_normal": -1.926616791717695,
+          "log10_ratio_normal_cc": -1.6329345148983734
+        },
+        {
+          "m": 128,
+          "log10_ratio_normal": -1.034284943739328,
+          "log10_ratio_normal_cc": -0.8129405321981054
+        },
+        {
+          "m": 192,
+          "log10_ratio_normal": -0.42433403207444265,
+          "log10_ratio_normal_cc": -0.2755390126678474
+        },
+        {
+          "m": 256,
+          "log10_ratio_normal": -0.23325018205030634,
+          "log10_ratio_normal_cc": -0.12082173376814076
+        },
+        {
+          "m": 384,
+          "log10_ratio_normal": -0.11147157544188868,
+          "log10_ratio_normal_cc": -0.03549052945296971
+        },
+        {
+          "m": 512,
+          "log10_ratio_normal": -0.07198115437183628,
+          "log10_ratio_normal_cc": -0.014270715191290861
+        }
+      ],
+      "moderate_tail_frac_underestimate_normal": 1.0,
+      "moderate_tail_n": 95,
+      "near_support_frac_overestimate_normal": 0.0,
+      "near_support_n": 4,
+      "sign_changes_full_grid_incl_zero_dfr": 1,
+      "sign_changes_among_positive_dfr": 0,
+      "verdict": "PARTIALLY SUPPORTED: underestimation in the moderate tail confirmed at all points; the predicted overestimation close to the support bound was NOT observed for DFR > 0 (the normal approximation underestimates by up to ~10 orders of magnitude just above the threshold); the only sign change is at the threshold itself, where the exact DFR is 0. The literal refutation criterion is not met because of that trivial sign change."
+    },
+    "H2": {
+      "hoeffding_slope_per_t2m": 0.1504810576671118,
+      "hoeffding_r2": 0.9504622166324378,
+      "n_hoeffding": 29,
+      "chernoff_slope_per_t2m": 0.0008372849159632756,
+      "chernoff_r2_linear_in_t2m": 0.2822224111410302,
+      "chernoff_slope_per_log10_t_over_sd": 0.39400681181442526,
+      "chernoff_r2_loglog": 0.23390359089281954,
+      "n_chernoff": 61,
+      "chernoff_log10ratio_range": [
+        7.721752126599313e-10,
+        1.6051623756119398
+      ],
+      "hoeffding_log10ratio_range": [
+        4.066466306990883,
+        158.25293503091598
+      ],
+      "verdict_a": "supported",
+      "verdict_b": "SUPPORTED by the pre-registered criterion (Chernoff slope per t^2/m is 0.0008 vs Hoeffding 0.150, i.e. not comparable); the exact growth law (polynomial) is INCONCLUSIVE: neither a linear-in-t^2/m nor a log-log fit explains the Chernoff ratio well (R^2 < 0.3); the Chernoff bound stays within a factor 10^1.61 of the exact DFR at all points"
+    },
+    "H3": {
+      "n_points_far": 127,
+      "max_abs_relerr_far": 0.6079149937039894,
+      "frac_below_10pct": 0.9606299212598425,
+      "worst_point": {
+        "label": "CBD(2)",
+        "m": 34,
+        "q": 257,
+        "dfr": 6.831488374892556e-45,
+        "relerr": 0.6079149937039894
+      },
+      "near_support_points": 2,
+      "points_ge_10pct": [
+        {
+          "label": "CBD(2)",
+          "m": 34,
+          "q": 257,
+          "dfr": 6.831488374892556e-45,
+          "relerr_saddlepoint": 0.6079149937039894,
+          "dist_to_support": 4
+        },
+        {
+          "label": "CBD(2)",
+          "m": 36,
+          "q": 257,
+          "dfr": 4.512245226925683e-42,
+          "relerr_saddlepoint": 0.4312865149365326,
+          "dist_to_support": 8
+        },
+        {
+          "label": "CBD(2)",
+          "m": 40,
+          "q": 257,
+          "dfr": 5.643923142304614e-38,
+          "relerr_saddlepoint": 0.2919840482281191,
+          "dist_to_support": 16
+        },
+        {
+          "label": "CBD(2)",
+          "m": 48,
+          "q": 257,
+          "dfr": 1.7727679181662743e-32,
+          "relerr_saddlepoint": 0.18643781565926676,
+          "dist_to_support": 32
+        },
+        {
+          "label": "CBD(2)",
+          "m": 64,
+          "q": 257,
+          "dfr": 8.084842341884552e-26,
+          "relerr_saddlepoint": 0.10925886056649081,
+          "dist_to_support": 64
+        }
+      ],
+      "verdict": "REFUTED: 5 of 127 points more than 3 units from the support bound have |relative error| >= 10% (max 61%), all of them on the CBD(2), q = 257 threshold-crossing grid with m <= 64 (exact DFR <= 1e-25); 96% of points are within 10%."
+    },
+    "H4": {
+      "table": [
+        {
+          "eta": 1,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "q99": 0.0,
+          "max": 0.0,
+          "cv": 22.430412,
+          "cv_lo": 13.438584,
+          "cv_hi": 31.402786,
+          "dfr_avg_exact": 0.0,
+          "mean_over_exact": 0.000836
+        },
+        {
+          "eta": 2,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "q99": 0.0,
+          "max": 2e-06,
+          "cv": 16.156711,
+          "cv_lo": 10.241733,
+          "cv_hi": 21.537738,
+          "dfr_avg_exact": 0.0,
+          "mean_over_exact": 0.208598
+        },
+        {
+          "eta": 3,
+          "mean": 5e-06,
+          "std": 7.7e-05,
+          "median": 0.0,
+          "q99": 5.4e-05,
+          "max": 0.002253,
+          "cv": 15.60121,
+          "cv_lo": 8.982117,
+          "cv_hi": 20.047192,
+          "dfr_avg_exact": 4e-06,
+          "mean_over_exact": 1.194649
+        },
+        {
+          "eta": 4,
+          "mean": 5e-05,
+          "std": 0.000349,
+          "median": 0.0,
+          "q99": 0.001433,
+          "max": 0.005541,
+          "cv": 7.042629,
+          "cv_lo": 5.745975,
+          "cv_hi": 8.166957,
+          "dfr_avg_exact": 6.5e-05,
+          "mean_over_exact": 0.76373
+        },
+        {
+          "eta": 5,
+          "mean": 0.000317,
+          "std": 0.003181,
+          "median": 5e-06,
+          "q99": 0.006001,
+          "max": 0.094059,
+          "cv": 10.026662,
+          "cv_lo": 4.342098,
+          "cv_hi": 11.940803,
+          "dfr_avg_exact": 0.000348,
+          "mean_over_exact": 0.910994
+        },
+        {
+          "eta": 6,
+          "mean": 0.000978,
+          "std": 0.00563,
+          "median": 3.3e-05,
+          "q99": 0.020227,
+          "max": 0.129922,
+          "cv": 5.755661,
+          "cv_lo": 4.085229,
+          "cv_hi": 7.146737,
+          "dfr_avg_exact": 0.001085,
+          "mean_over_exact": 0.901503
+        },
+        {
+          "eta": 7,
+          "mean": 0.002602,
+          "std": 0.010577,
+          "median": 0.000129,
+          "q99": 0.043906,
+          "max": 0.170432,
+          "cv": 4.064151,
+          "cv_lo": 3.193715,
+          "cv_hi": 4.665338,
+          "dfr_avg_exact": 0.00247,
+          "mean_over_exact": 1.053591
+        },
+        {
+          "eta": 8,
+          "mean": 0.004114,
+          "std": 0.014886,
+          "median": 0.00032,
+          "q99": 0.068833,
+          "max": 0.186342,
+          "cv": 3.618392,
+          "cv_lo": 3.120177,
+          "cv_hi": 4.00398,
+          "dfr_avg_exact": 0.004614,
+          "mean_over_exact": 0.89168
+        }
+      ],
+      "spearman_rho_cv_vs_dfr": -0.9761904761904763,
+      "cv_strictly_decreasing_in_dfr": false,
+      "verdict": "SUPPORTED as a trend (Spearman rho = -0.98; CV falls from ~22 to ~3.6 as DFR_avg rises) but NOT strictly monotone: CV(eta=5) > CV(eta=4); bootstrap intervals of the heavy-tailed per-key DFR are wide (see table). Note: the pre-registered refutation sentence contains an error (see Amendment H-A1).",
+      "per_key_float_vs_exact_max_reldiff": 3.6406908256590783e-16
+    },
+    "H5": {
+      "n_points": 30,
+      "ordering_holds_all": false,
+      "ordering_violations": [
+        {
+          "var_target": 4,
+          "q": 97
+        },
+        {
+          "var_target": 10,
+          "q": 157
+        }
+      ],
+      "max_abs_log10_DG_vs_RG": 0.0021402174338192026,
+      "log10_DG_vs_RG_by_var": {
+        "2": [
+          2.3582095909358003e-06,
+          0.0021402174338192026
+        ],
+        "4": [
+          -2.9808322887792116e-07,
+          0.0005153238174244734
+        ],
+        "10": [
+          -4.144932042038363e-08,
+          8.389661203977994e-05
+        ]
+      },
+      "max_float_error_bound": 5.5532832484412006e-12,
+      "violations_t_over_sd": [
+        1.5,
+        1.541610359332085
+      ],
+      "min_t_over_sd_grid": 1.5,
+      "verdict": "REFUTED as literally pre-registered: the ordering uniform < CBD < discrete Gaussian fails at 2 of 30 points (those with the smallest margin/sd, i.e. DFR ~ 0.1, the bulk rather than the tail) and holds at all others; 'moderate tail' was not defined numerically in advance. Discrete vs rounded Gaussian differ measurably but slightly (|log10 ratio| <= 0.0021)."
+    },
+    "H6": {
+      "coverage": 0.9475,
+      "intervals": 400,
+      "binom_p_vs_095": 0.817954991795223,
+      "min_variance_reduction_at_dfr_le_1e-8": 79357340.37697199,
+      "per_config": [
+        {
+          "config": 0,
+          "eta": 2,
+          "m": 256,
+          "q": 257,
+          "exact": 2e-08,
+          "coverage": 0.9,
+          "mean_est": 2e-08,
+          "sd_est": 0.0,
+          "mean_relerr": 0.0075683,
+          "var_is": 0.0,
+          "var_direct": 2e-08,
+          "ess": 14863.98214776,
+          "sec": 0.48252687,
+          "variance_reduction": 9469809.21459236,
+          "bias_z": 1.40835824,
+          "direct_trials_for_10pct": 20907490871
+        },
+        {
+          "config": 1,
+          "eta": 3,
+          "m": 256,
+          "q": 257,
+          "exact": 4.13e-06,
+          "coverage": 0.96,
+          "mean_est": 4.12e-06,
+          "sd_est": 3e-08,
+          "mean_relerr": 0.00696467,
+          "var_is": 0.0,
+          "var_direct": 4.13e-06,
+          "ess": 17092.58403824,
+          "sec": 0.5663029,
+          "variance_reduction": 50050.23047775,
+          "bias_z": -1.46202191,
+          "direct_trials_for_10pct": 92995795
+        },
+        {
+          "config": 2,
+          "eta": 4,
+          "m": 256,
+          "q": 257,
+          "exact": 6.492e-05,
+          "coverage": 0.96,
+          "mean_est": 6.489e-05,
+          "sd_est": 4.4e-07,
+          "mean_relerr": 0.00653163,
+          "var_is": 2e-08,
+          "var_direct": 6.492e-05,
+          "ess": 18989.48282525,
+          "sec": 0.62068528,
+          "variance_reduction": 3614.19143664,
+          "bias_z": -0.55880033,
+          "direct_trials_for_10pct": 5916729
+        },
+        {
+          "config": 3,
+          "eta": 2,
+          "m": 192,
+          "q": 257,
+          "exact": 0.0,
+          "coverage": 0.96,
+          "mean_est": 0.0,
+          "sd_est": 0.0,
+          "mean_relerr": 0.00805542,
+          "var_is": 0.0,
+          "var_direct": 0.0,
+          "ess": 13353.36151552,
+          "sec": 0.35800847,
+          "variance_reduction": 1420588414.1222146,
+          "bias_z": 1.30824649,
+          "direct_trials_for_10pct": 3550618422052
+        },
+        {
+          "config": 4,
+          "eta": 2,
+          "m": 384,
+          "q": 257,
+          "exact": 3.88e-06,
+          "coverage": 0.92,
+          "mean_est": 3.89e-06,
+          "sd_est": 3e-08,
+          "mean_relerr": 0.00692507,
+          "var_is": 0.0,
+          "var_direct": 3.88e-06,
+          "ess": 17254.81298461,
+          "sec": 0.74901984,
+          "variance_reduction": 53563.34981333,
+          "bias_z": 1.17197725,
+          "direct_trials_for_10pct": 98920919
+        },
+        {
+          "config": 5,
+          "eta": 4,
+          "m": 256,
+          "q": 389,
+          "exact": 0.0,
+          "coverage": 0.96,
+          "mean_est": 0.0,
+          "sd_est": 0.0,
+          "mean_relerr": 0.00802018,
+          "var_is": 0.0,
+          "var_direct": 0.0,
+          "ess": 13455.19908987,
+          "sec": 0.629604,
+          "variance_reduction": 79357340.37697199,
+          "bias_z": -0.35729491,
+          "direct_trials_for_10pct": 195936102368
+        },
+        {
+          "config": 6,
+          "eta": 4,
+          "m": 256,
+          "q": 521,
+          "exact": 0.0,
+          "coverage": 0.94,
+          "mean_est": 0.0,
+          "sd_est": 0.0,
+          "mean_relerr": 0.00927899,
+          "var_is": 0.0,
+          "var_direct": 0.0,
+          "ess": 10406.42742517,
+          "sec": 0.63270382,
+          "variance_reduction": 69621786994599.766,
+          "bias_z": -0.5637859,
+          "direct_trials_for_10pct": 229930152571785217
+        },
+        {
+          "config": 7,
+          "eta": 1,
+          "m": 256,
+          "q": 257,
+          "exact": 0.0,
+          "coverage": 0.98,
+          "mean_est": 0.0,
+          "sd_est": 0.0,
+          "mean_relerr": 0.00865604,
+          "var_is": 0.0,
+          "var_direct": 0.0,
+          "ess": 11775.32006581,
+          "sec": 0.35550991,
+          "variance_reduction": 74417329132491.39,
+          "bias_z": 1.36491182,
+          "direct_trials_for_10pct": 214827761319314433
+        }
+      ],
+      "holm_family": "H6 coverage test (single stochastic hypothesis test; MC agreement tests are Holm-corrected separately in mc_vs_exact.csv)",
+      "verdict": "supported"
+    }
+  }
+}

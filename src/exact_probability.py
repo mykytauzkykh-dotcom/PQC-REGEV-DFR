@@ -54,8 +54,20 @@ def _convolve_int(a: Sequence[int], b: Sequence[int]) -> List[int]:
     return out
 
 
+_EXACT_CACHE: dict = {}
+
+
 def sum_distribution_exact(X: Distribution, m: int) -> Tuple[int, List[int], int]:
-    """Exact law of S = X_1+...+X_m: returns (lo, integer weights, denominator)."""
+    """Exact law of S = X_1+...+X_m: returns (lo, integer weights, denominator).  Results are cached
+    by (support, weights, denominator, m) because the law of S does not depend on q."""
+    key = (X.lo, tuple(X.weights), X.denominator, m)
+    if key in _EXACT_CACHE:
+        return _EXACT_CACHE[key]
+    _EXACT_CACHE[key] = _sum_distribution_exact(X, m)
+    return _EXACT_CACHE[key]
+
+
+def _sum_distribution_exact(X: Distribution, m: int) -> Tuple[int, List[int], int]:
     if not X.exact:
         raise ValueError("exact path needs an exact distribution")
     if m < 1:
@@ -153,3 +165,33 @@ def dfr_fixed_key_exact(e_vec: Sequence[int], q: int) -> Fraction:
         counts = new
     num2 = sum(c * int(failure_weight(s, q) * 2) for s, c in counts.items())
     return Fraction(num2, 2 * 2 ** len(e_vec))
+
+
+def dfr_float_fft(e: Distribution, m: int, q: int) -> Tuple[float, float]:
+    """FFT-based float path for wide Gaussian noise (E3b).  Returns (value, heuristic error estimate).
+
+    FFT convolution has ABSOLUTE (not relative) rounding error of order len * u * max(p).  The returned
+    error estimate is that heuristic quantity, NOT a rigorous bound; it is only used where the DFR is
+    many orders of magnitude larger (cross-checked against the direct path at smaller q, see E3b)."""
+    from scipy.signal import fftconvolve
+    check_modulus(q, 4)
+    X = per_term(e)
+    p = X.pmf_float()
+    result, rlo = np.array([1.0]), 0
+    base, blo = p, X.lo
+    k, levels = m, 0
+    while k:
+        if k & 1:
+            result, rlo = np.clip(fftconvolve(result, base), 0, None), rlo + blo
+            levels += 1
+        k >>= 1
+        if k:
+            base, blo = np.clip(fftconvolve(base, base), 0, None), 2 * blo
+            levels += 1
+    result /= result.sum()
+    fw = np.array([float(x) for x in failure_weights_mod_q(q)])
+    idx = (np.arange(len(result)) + rlo) % q
+    val = float(np.sum(result * fw[idx]))
+    u = np.finfo(float).eps
+    err = m * e.trunc_mass + levels * len(result) * u * float(result.max()) * 10
+    return val, err
