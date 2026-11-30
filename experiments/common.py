@@ -16,10 +16,12 @@ from pathlib import Path
 
 import numpy as np
 
+import os
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-PROC = ROOT / "data" / "processed"
-META = ROOT / "data" / "metadata"
+DATA = Path(os.environ.get("MCPQC_DATA_DIR", ROOT / "data"))   # override to reproduce into a fresh directory
+RAW = DATA / "raw"
+PROC = DATA / "processed"
+META = DATA / "metadata"
 ROOT_SEED = 20261130
 EXPERIMENT_IDS = {f"E{i}": i for i in range(1, 11)}
 

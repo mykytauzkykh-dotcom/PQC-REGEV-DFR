@@ -4,7 +4,12 @@ import csv, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from sources import S
 
+def esc(x):
+    return str(x).replace("&", r"\&").replace("_", r"\_").replace("^", r"\^{}")
+
+
 def bib_entry(s):
+    s = dict(s, title=esc(s["title"]), venue=esc(s["venue"]))
     t = s["type"]; f = [f"  author = {{{s['authors']}}}", f"  title = {{{{{s['title']}}}}}", f"  year = {{{s['year']}}}"]
     venue_field = {"article": "journal", "inproceedings": "booktitle", "techreport": "institution",
                    "misc": "howpublished", "book": "publisher"}[t]

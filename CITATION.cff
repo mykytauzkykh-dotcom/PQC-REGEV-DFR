@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below. Preprint draft, not peer reviewed."
+title: "MATHCRYPT PQC Research: Exact ground truth for decryption failures in Regev's LWE encryption at small parameters"
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT
+type: software
+authors:
+  - family-names: Uzkykh
+    given-names: Mykyta
+    orcid: "https://orcid.org/0009-0001-7704-8083"
+    affiliation: "Kharkiv Private Lyceum \"Kharkiv Collegium\", Kharkiv, Ukraine"
+keywords: [learning with errors, decryption failure rate, post-quantum cryptography, saddlepoint approximation, importance sampling, reproducibility]
+abstract: "Educational and research implementation (not for production cryptographic use) that computes the decryption-failure probability of Regev's one-bit LWE encryption exactly at small parameters and compares normal, saddlepoint, Hoeffding, Chernoff, Monte Carlo and importance-sampling estimates against it. Prepared with substantial AI assistance."
+references:
+  - type: software
+    title: "MATHCRYPT 6.0.0"
+    authors:
+      - family-names: Uzkykh
+        given-names: Mykyta
+    doi: 10.5281/zenodo.24540765

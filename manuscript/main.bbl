@@ -1,0 +1,258 @@
+\begin{thebibliography}{10}
+
+\bibitem{ADPS2016}
+Erdem Alkim, L{\'e}o Ducas, Thomas P{\"o}ppelmann, and Peter Schwabe.
+\newblock {Post-quantum Key Exchange - A New Hope}.
+\newblock In {\em 25th USENIX Security Symposium, pp. 327-343}, 2016.
+
+\bibitem{AG2007}
+S{\o}ren Asmussen and Peter~W. Glynn.
+\newblock {\em {Stochastic Simulation: Algorithms and Analysis}}.
+\newblock Springer, Stochastic Modelling and Applied Probability 57, 2007.
+
+\bibitem{Kyber2021spec}
+Roberto Avanzi, Joppe Bos, L{\'e}o Ducas, Eike Kiltz, Tancr{\`e}de Lepoint,
+  Vadim Lyubashevsky, John~M. Schanck, Peter Schwabe, Gregor Seiler, and Damien
+  Stehl{\'e}.
+\newblock {CRYSTALS-Kyber: Algorithm Specifications and Supporting
+  Documentation (version 3.01)}.
+\newblock Technical report, NIST PQC Round 3 submission, 2021.
+
+\bibitem{BLLSSS2018}
+Shi Bai, Tancr{\`e}de Lepoint, Adeline Roux-Langlois, Amin Sakzad, Damien
+  Stehl{\'e}, and Ron Steinfeld.
+\newblock {Improved Security Proofs in Lattice-Based Cryptography: Using the
+  R{\'e}nyi Divergence Rather than the Statistical Distance}.
+\newblock {\em Journal of Cryptology 31(2):610-640}, 2018.
+
+\bibitem{Banaszczyk1993}
+Wojciech Banaszczyk.
+\newblock {New bounds in some transference theorems in the geometry of
+  numbers}.
+\newblock {\em Mathematische Annalen 296(4):625-635}, 1993.
+
+\bibitem{BKLSS2025}
+Manuel Barbosa, Matthias~J. Kannwischer, Thing han Lim, Peter Schwabe, and
+  Pierre-Yves Strub.
+\newblock {Formally Verified Correctness Bounds for Lattice-Based
+  Cryptography}.
+\newblock In {\em ACM CCS 2025, pp. 156-169}, 2025.
+
+\bibitem{BGPT2019}
+Sauvik Bhattacharya, Oscar Garcia-Morchon, Rachel Player, and Ludo Tolhuizen.
+\newblock {Achieving secure and efficient lattice-based public-key encryption:
+  the impact of the secret-key distribution}.
+\newblock Cryptology ePrint Archive, Paper 2019/389, 2019.
+
+\bibitem{BS2020}
+Nina Bindel and John~M. Schanck.
+\newblock {Decryption Failure Is More Likely After Success}.
+\newblock In {\em PQCrypto 2020, LNCS 12100, pp. 206-225}, 2020.
+
+\bibitem{Kyber2018}
+Joppe Bos, L{\'e}o Ducas, Eike Kiltz, Tancr{\`e}de Lepoint, Vadim Lyubashevsky,
+  John~M. Schanck, Peter Schwabe, Gregor Seiler, and Damien Stehl{\'e}.
+\newblock {CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM}.
+\newblock In {\em IEEE EuroS\&P 2018}, 2018.
+
+\bibitem{BCD2001}
+Lawrence~D. Brown, T.~Tony Cai, and Anirban DasGupta.
+\newblock {Interval Estimation for a Binomial Proportion}.
+\newblock {\em Statistical Science 16(2):101-133}, 2001.
+
+\bibitem{Cam2026}
+Julien Cam.
+\newblock {An efficient Failure Probability Estimator for LWE-based encryption,
+  and application to IBE}.
+\newblock Cryptology ePrint Archive, Paper 2026/2751 (ISC 2026), 2026.
+
+\bibitem{CK2026}
+Lei Chen, Christopher Kadlec, et~al.
+\newblock {Probabilistic modeling of decryption-failure bounds in
+  CRYSTALS-Kyber under the post-quantum threat model}.
+\newblock {\em Machine Learning: Science and Technology 7(1)}, 2026.
+
+\bibitem{CP1934}
+C.~J. Clopper and E.~S. Pearson.
+\newblock {The use of confidence or fiducial limits illustrated in the case of
+  the binomial}.
+\newblock {\em Biometrika 26(4):404-413}, 1934.
+
+\bibitem{CT1965}
+James~W. Cooley and John~W. Tukey.
+\newblock {An algorithm for the machine calculation of complex Fourier series}.
+\newblock {\em Mathematics of Computation 19:297-301}, 1965.
+
+\bibitem{KyberSecEst}
+{CRYSTALS-Kyber team}.
+\newblock {security-estimates: kyber\_failure.py (failure-probability script)}.
+\newblock Software repository referenced by the IETF draft
+  draft-cfrg-schwabe-kyber-03, 2023.
+
+\bibitem{DGJNVV2019}
+Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik
+  Vercauteren, and Ingrid Verbauwhede.
+\newblock {Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes}.
+\newblock In {\em PKC 2019, LNCS 11443, pp. 565-598}, 2019.
+
+\bibitem{DRV2020}
+Jan-Pieter D'Anvers, M{\'e}lissa Rossi, and Fernando Virdia.
+\newblock {(One) Failure Is Not an Option: Bootstrapping the Search for
+  Failures in Lattice-Based Encryption Schemes}.
+\newblock In {\em EUROCRYPT 2020, LNCS 12107, pp. 3-33}, 2020.
+
+\bibitem{DVV2019}
+Jan-Pieter D'Anvers, Frederik Vercauteren, and Ingrid Verbauwhede.
+\newblock {The Impact of Error Dependencies on Ring/Mod-LWE/LWR Based Schemes}.
+\newblock In {\em PQCrypto 2019, pp. 103-115}, 2019.
+
+\bibitem{FLZ2026}
+Boyue Fang, Songlin Li, and Yunlei Zhao.
+\newblock {Decryption-Failure Rate with Multidimensional Lattice Decoders:
+  Unified Framework, Theory Refinement, and More Accurate Evaluation}.
+\newblock Cryptology ePrint Archive, Paper 2026/1924, 2026.
+
+\bibitem{FWZ2022}
+Boyue Fang, Weize Wang, and Yunlei Zhao.
+\newblock {Tight Analysis of Decryption Failure Probability of Kyber in
+  Reality}.
+\newblock In {\em ICICS 2022 (ePrint 2022/212)}, 2022.
+
+\bibitem{GPV2008}
+Craig Gentry, Chris Peikert, and Vinod Vaikuntanathan.
+\newblock {Trapdoors for hard lattices and new cryptographic constructions}.
+\newblock In {\em STOC 2008, pp. 197-206}, 2008.
+
+\bibitem{HLH1983}
+James~A. Hanley and Abby Lippman-Hand.
+\newblock {If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero
+  Numerators}.
+\newblock {\em JAMA 249(13):1743-1745}, 1983.
+
+\bibitem{Hoeffding1963}
+Wassily Hoeffding.
+\newblock {Probability Inequalities for Sums of Bounded Random Variables}.
+\newblock {\em Journal of the American Statistical Association 58(301):13-30},
+  1963.
+
+\bibitem{HHK2017}
+Dennis Hofheinz, Kathrin H{\"o}velmanns, and Eike Kiltz.
+\newblock {A Modular Analysis of the Fujisaki-Okamoto Transformation}.
+\newblock In {\em TCC 2017, LNCS 10677, pp. 341-371}, 2017.
+
+\bibitem{LS2015}
+Adeline Langlois and Damien Stehl{\'e}.
+\newblock {Worst-case to average-case reductions for module lattices}.
+\newblock {\em Designs, Codes and Cryptography 75(3):565-599}, 2015.
+
+\bibitem{LP2011}
+Richard Lindner and Chris Peikert.
+\newblock {Better Key Sizes (and Attacks) for LWE-Based Encryption}.
+\newblock In {\em CT-RSA 2011, LNCS 6558, pp. 319-339}, 2011.
+
+\bibitem{LN2016}
+Patrick Longa and Michael Naehrig.
+\newblock {Speeding up the Number Theoretic Transform for Faster Ideal
+  Lattice-Based Cryptography}.
+\newblock In {\em CANS 2016, LNCS 10052, pp. 124-139}, 2016.
+
+\bibitem{LR1980}
+Robert Lugannani and Stephen Rice.
+\newblock {Saddle point approximation for the distribution of the sum of
+  independent random variables}.
+\newblock {\em Advances in Applied Probability 12(2):475-490}, 1980.
+
+\bibitem{LPR2010}
+Vadim Lyubashevsky, Chris Peikert, and Oded Regev.
+\newblock {On Ideal Lattices and Learning with Errors over Rings}.
+\newblock In {\em EUROCRYPT 2010, LNCS 6110, pp. 1-23 (journal version: J. ACM
+  60(6):43, 2013)}, 2010.
+
+\bibitem{LS2019}
+Vadim Lyubashevsky and Gregor Seiler.
+\newblock {NTTRU: Truly Fast NTRU Using NTT}.
+\newblock {\em IACR Transactions on Cryptographic Hardware and Embedded Systems
+  2019(3):180-201}, 2019.
+
+\bibitem{MR2007}
+Daniele Micciancio and Oded Regev.
+\newblock {Worst-case to average-case reductions based on Gaussian measures}.
+\newblock {\em SIAM Journal on Computing 37(1)}, 2007.
+
+\bibitem{MW2017}
+Daniele Micciancio and Michael Walter.
+\newblock {Gaussian Sampling over the Integers: Efficient, Generic,
+  Constant-Time}.
+\newblock In {\em CRYPTO 2017 (Part II), LNCS 10402, pp. 455-485}, 2017.
+
+\bibitem{FIPS203}
+{National Institute of Standards and Technology}.
+\newblock {Module-Lattice-Based Key-Encapsulation Mechanism Standard}.
+\newblock Technical report, Federal Information Processing Standards
+  Publication FIPS 203, 2024.
+
+\bibitem{Pollard1971}
+John~M. Pollard.
+\newblock {The fast Fourier transform in a finite field}.
+\newblock {\em Mathematics of Computation 25(114):365-374}, 1971.
+
+\bibitem{Regev2009}
+Oded Regev.
+\newblock {On lattices, learning with errors, random linear codes, and
+  cryptography}.
+\newblock {\em Journal of the ACM 56(6), Article 34}, 2009.
+
+\bibitem{Regev2010survey}
+Oded Regev.
+\newblock {The Learning with Errors Problem (Invited Survey)}.
+\newblock In {\em 25th IEEE Conference on Computational Complexity (CCC 2010),
+  pp. 191-204}, 2010.
+
+\bibitem{Sadowsky1996}
+John~S. Sadowsky.
+\newblock {On Monte Carlo Estimation of Large Deviations Probabilities}.
+\newblock {\em Annals of Applied Probability 6(2):399-422}, 1996.
+
+\bibitem{Seiler2018}
+Gregor Seiler.
+\newblock {Faster AVX2 optimized NTT multiplication for Ring-LWE lattice
+  cryptography}.
+\newblock Cryptology ePrint Archive, Paper 2018/039, 2018.
+
+\bibitem{SLZ2024}
+Mingyao Shao, Yuejun Liu, Yongbin Zhou, et~al.
+\newblock {On the Security of LWE-based KEMs under Various Distributions: A
+  Case Study of Kyber}.
+\newblock Cryptology ePrint Archive, Paper 2024/1979, 2024.
+
+\bibitem{Siegmund1976}
+David Siegmund.
+\newblock {Importance Sampling in the Monte Carlo Study of Sequential Tests}.
+\newblock {\em Annals of Statistics 4(4):673-684}, 1976.
+
+\bibitem{WWJ2024}
+Lin Wang, Yang Wang, and Huiwen Jia.
+\newblock {On Accuracy of Testing Decryption Failure Rate for Encryption
+  Schemes under the LWE Assumption}.
+\newblock {\em IET Information Security, vol. 2024}, 2024.
+
+\bibitem{Wilson1927}
+Edwin~B. Wilson.
+\newblock {Probable Inference, the Law of Succession, and Statistical
+  Inference}.
+\newblock {\em Journal of the American Statistical Association
+  22(158):209-212}, 1927.
+
+\bibitem{Xiao2026}
+Yuyang Xiao.
+\newblock {Decryption Failures in NGCC Lattice KEMs: Correlated Blocks, Omitted
+  Compression Noise, and Failure Boosting under a Query Cap}.
+\newblock Cryptology ePrint Archive, Paper 2026/2250, 2026.
+
+\bibitem{Zhou2026}
+Guoqing Zhou, Lin Wang, Yue Cao, Baosheng Huang, Sen Hou, and Dawu Gu.
+\newblock {Refined Evaluation Methods of Decryption Failure Rate in
+  Lattice-Based Public-Key Encryption with Message Encoding}.
+\newblock Cryptology ePrint Archive, Paper 2026/1350, 2026.
+
+\end{thebibliography}
