@@ -1,0 +1,9 @@
+direction,closest_prior_art,what_prior_art_already_does,what_this_project_would_add,overlap_risk,novelty_rating,needs_full_text_check
+A exact vs approximate vs empirical,CK2026; KyberSecEst; Kyber2021spec; Cam2026,Exact convolution DFR for Kyber-like parameters; comparison with Hoeffding/Bernstein; fast estimators,Exact rational ground truth for Regev's unstructured one-bit scheme at toy size; two independent exact implementations,high,low,"CK2026, Cam2026"
+B distribution shape,BGPT2019; SLZ2024; ADPS2016,Secret/noise distribution impact on DFR in real scheme families; uniform vs CBD in Kyber,Equal-variance exact comparison incl. discrete vs rounded Gaussian; kurtosis-of-r*e explanation,medium,low-medium,"BGPT2019, SLZ2024"
+C finite-parameter accuracy,CK2026; Zhou2026; FLZ2026,Concentration-bound comparison (Kyber-like); saddlepoint/chi-squared for encoded schemes,Near-threshold toy regime; sign change of normal-approx error; continuity correction; parity of q,medium,low-medium,"CK2026, Zhou2026"
+C per-key heterogeneity,FWZ2022; DGJNVV2019; BS2020,Concrete-key DFR for Kyber; weak keys; conditional failure probabilities,Exact distribution of per-key DFR over keys for Regev's scheme,medium,low-medium,FWZ2022
+D rare-event estimation,Xiao2026; Siegmund1976; Sadowsky1996; AG2007,Exponentially tilted exact FFT tails; IS theory and pitfalls,IS simulation validated against exact values; coverage study,high,low,Xiao2026
+E verification methodology,WWJ2024; BKLSS2025,Precision analysis of DFR computation; formally verified DFR bounds,Applied verification practice only,very high,none-low,"WWJ2024, BKLSS2025"
+E8 NTT,CT1965; Pollard1971; LN2016; Seiler2018; FIPS203,Fast negacyclic and incomplete NTT,Educational implementation and explanation only,total,none,FIPS203 (for incomplete NTT details)
+E9 Module-LWE / ML-KEM,LS2015; LPR2010; Kyber2018; FIPS203,Theory and standard,Educational bridge only; no conformance claim,total,none,FIPS203

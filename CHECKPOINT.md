@@ -10,28 +10,24 @@
 
 ---
 
+## 0. Update 2026-11-30 (checkpoint 2)
+
+Work resumed from checkpoint 1 (commit 9729bd7) after verifying the archive and file SHA-256 sums (all OK). Phases 0, 1 and 2 are now **complete as drafts**. The project is **stopped and waiting for the author's approval** of the main research direction (RESEARCH_PLAN.md §5). No research experiments (E1–E10) have been run. Phases 3–12 have not started.
+
 ## 1. Current state in one paragraph
 
-Phase 0 is partly done: the environment is recorded and a feasibility pilot (timing only) was run once. Phase 1 is in progress: a literature search was completed in this session, and 50 sources found during it were recorded with verification levels in `literature/sources.py`. That file is the single source of truth for the bibliography. The generated deliverables (`REFERENCES.bib`, `LITERATURE_MATRIX.csv`, `SOURCE_VERIFICATION.md`, `LITERATURE_REVIEW.md`, `RESEARCH_GAP_ANALYSIS.md`) **have not been created yet**. Phase 2 has not started; preliminary prior-art findings are kept in §6 so they are not lost. No research experiments (E1–E10) have been run, and no manuscript exists.
+All Phase 0–2 deliverables named in the brief exist. The bibliography is generated from `literature/sources.py` by `literature/build_bibliography.py`: 50 entries, the BibTeX file compiles with 0 warnings, the CSV has 50 rows × 14 columns, and every source key is cited in the Phase 1–2 documents. The recommended main direction is C + A (accuracy of approximations against exact ground truth for Regev's one-bit scheme), with B as a secondary experiment. The recommended classification is a methodological / replication / educational study. The only computation done since checkpoint 1 is an exact one-off moment check, kurt(r·e) = 2·kurt(e), used in HYPOTHESES.md §0.
 
 ## 2. Phase status
 
 | Phase | Deliverable | Status |
 |---|---|---|
-| 0 | `ENVIRONMENT.md` | ✅ Done (sandbox environment; must be re-captured on the author's machine) |
-| 0 | `FEASIBILITY_REPORT.md` | ✅ Done (based on the pilot benchmark) |
-| 0 | `reproducibility/feasibility/pilot_benchmark.py` + `pilot_benchmark_results.json` | ✅ Run once; timing only, not a research result |
-| 0 | `RESEARCH_PLAN.md` | ❌ Not started |
-| 0 | `RESEARCH_PROTOCOL.md` | ❌ Not started |
-| 1 | Literature search (web) | ✅ Search complete for this round (≈40 searches/fetches) |
-| 1 | `literature/sources.py` (50 sources: 33 V2, 15 V1, 2 V1p) | ✅ Written; generator code **not yet written** |
-| 1 | `REFERENCES.bib` | ❌ Not generated |
-| 1 | `LITERATURE_MATRIX.csv` | ❌ Not generated |
-| 1 | `SOURCE_VERIFICATION.md` | ❌ Not written |
-| 1 | `LITERATURE_REVIEW.md` | ❌ Not written |
-| 1 | `RESEARCH_GAP_ANALYSIS.md` | ❌ Not written |
-| 2 | `NOVELTY_ASSESSMENT.md`, `RESEARCH_QUESTIONS.md`, `HYPOTHESES.md`, `PRIOR_ART_COMPARISON.csv` | ❌ Not started (notes in §6) |
-| 3–12 | everything else | ❌ Not started. Under the brief they must wait for approval of the research direction. |
+| 0 | ENVIRONMENT.md, FEASIBILITY_REPORT.md, pilot | ✅ done (checkpoint 1) |
+| 0 | RESEARCH_PLAN.md, RESEARCH_PROTOCOL.md (v0.1) | ✅ draft; protocol not frozen |
+| 1 | literature/sources.py, build_bibliography.py, REFERENCES.bib, LITERATURE_MATRIX.csv, SOURCE_VERIFICATION.md, LITERATURE_REVIEW.md, RESEARCH_GAP_ANALYSIS.md | ✅ draft; author check of the flagged sources pending |
+| 2 | NOVELTY_ASSESSMENT.md, RESEARCH_QUESTIONS.md, HYPOTHESES.md, PRIOR_ART_COMPARISON.csv | ✅ draft; **approval pending** |
+| 12 | AI_CONTRIBUTION_LOG.md | started (entries up to 2026-11-30) |
+| 3–11 | — | ❌ not started (blocked on approval) |
 
 ## 3. Problems, risks and open items found
 
@@ -61,6 +57,12 @@ Phase 0 is partly done: the environment is recorded and a feasibility pilot (tim
 5. `mkdir -p literature`; wrote `literature/sources.py`; `python3 -c "import sources; ..."` → 50 entries, {V2: 33, V1: 15, V1p: 2}.
 6. Checkpoint: `sha256sum`, `git init`, `git commit`, `tar`, as recorded in §7.
 
+7. (2026-11-30) `sha256sum -c` on the archive and on SHA256SUMS.txt → all OK.
+8. Wrote `literature/build_bibliography.py`; ran `python3 -I build_bibliography.py` → 50 entries. Checked the CSV (50×14) and compiled the .bib with pdflatex + bibtex (0 warnings).
+9. One-off exact moment check with `fractions` (kurtosis of r·e) for HYPOTHESES.md §0.
+10. Wrote the Phase 0–2 documents listed in §2; ran a citation-key consistency check (all 50 keys cited, no unknown keys).
+11. Checkpoint 2: updated SHA256SUMS.txt, made a git commit, built the archive and its .sha256.
+
 ## 5. Important files
 
 | Path (relative to `MATHCRYPT_PQC_RESEARCH/`) | Content |
@@ -72,6 +74,10 @@ Phase 0 is partly done: the environment is recorded and a feasibility pilot (tim
 | `reproducibility/feasibility/pilot_benchmark_results.json` | raw pilot output |
 | `literature/sources.py` | 50 verified sources with fields: key, type, cat, authors, title, venue, year, doi, url, results, methods, relation, limits, ver, via |
 | `SHA256SUMS.txt` | checksums of all tracked files |
+| `RESEARCH_PLAN.md`, `RESEARCH_PROTOCOL.md` | Phase 0 plan and protocol v0.1 |
+| `literature/build_bibliography.py`, `REFERENCES.bib`, `LITERATURE_MATRIX.csv`, `SOURCE_VERIFICATION.md`, `LITERATURE_REVIEW.md`, `RESEARCH_GAP_ANALYSIS.md` | Phase 1 |
+| `NOVELTY_ASSESSMENT.md`, `RESEARCH_QUESTIONS.md`, `HYPOTHESES.md`, `PRIOR_ART_COMPARISON.csv` | Phase 2 |
+| `AI_CONTRIBUTION_LOG.md` | AI-use log (started) |
 
 ## 6. Preliminary Phase 2 notes (not a deliverable; for continuity only)
 
@@ -88,18 +94,16 @@ Tentative recommendation, **to be argued in `NOVELTY_ASSESSMENT.md` and approved
 
 - A local Git repository was initialised in `MATHCRYPT_PQC_RESEARCH/` for this checkpoint only. It has no remote, and nothing was pushed.
 - The current commit hash is printed by `git log -1` and recorded in `CHECKPOINT_COMMIT.txt`. It is not written into this file, because this file is part of that commit.
-- Archive: `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz` (outside the project folder), with its checksum in `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz.sha256`.
+- Checkpoint 1 commit: 9729bd73969af1aedc80296fdffe6193a842c9b4. Checkpoint 2 commit: see CHECKPOINT_COMMIT.txt.
+- Archives: `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz` (checkpoint 1) and `..._2026-11-30.tar.gz` (checkpoint 2) (outside the project folder), with its checksum in `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz.sha256`.
 
 ## 8. Exact instructions for continuing in a new chat
 
-1. Upload `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz` and its `.sha256` file, then paste the original research brief again.
-2. Ask: *"Continue MATHCRYPT_PQC_RESEARCH from CHECKPOINT.md. Verify the SHA-256 first. Do not repeat the pilot or the web searches; finish Phase 1 and Phase 2, then stop for approval."*
-3. The assistant should then do the following:
-   1. `sha256sum -c MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-29.tar.gz.sha256`; extract; `sha256sum -c SHA256SUMS.txt` inside the folder.
-   2. Write `literature/build_bibliography.py`. It reads `sources.py` and generates `REFERENCES.bib` (leaving the DOI out where `doi == ""`), `LITERATURE_MATRIX.csv`, and the verification table for `SOURCE_VERIFICATION.md`. Check that the `.bib` parses (e.g. with `bibtex` on a stub `.tex`) and that the CSV has 50 rows.
-   3. Write `LITERATURE_REVIEW.md` and `RESEARCH_GAP_ANALYSIS.md`, using only the `results/methods/relation/limits` fields. Do not add claims that go beyond what was seen.
-   4. Finish Phase 0: write `RESEARCH_PLAN.md` and `RESEARCH_PROTOCOL.md`, including estimands (per-key vs key-averaged DFR), CI methods (Wilson, Clopper–Pearson, zero-failure bound), seeds via `SeedSequence`, and the parameter grid crossing mη ≈ q/4.
-   5. Phase 2: write `NOVELTY_ASSESSMENT.md`, `RESEARCH_QUESTIONS.md`, `HYPOTHESES.md`, and `PRIOR_ART_COMPARISON.csv`, based on §6.
-   6. Optionally start `AI_CONTRIBUTION_LOG.md` (all content so far is AI-generated; author verification is still pending).
-   7. **Stop** and present the summary for the author's approval. Do not run E1–E10, do not build the interface, and do not write the manuscript.
-4. Optional, if the sources must be re-checked: re-verify only the items listed in §3.4, not the whole list.
+1. Upload the newest archive `MATHCRYPT_PQC_RESEARCH_checkpoint_2026-11-30.tar.gz` and its `.sha256`, and paste the research brief.
+2. State the decision on RESEARCH_PLAN.md §5 (main direction, scheme, hypotheses H0–H6).
+3. The assistant should:
+   1. verify `sha256sum -c` on the archive and on `SHA256SUMS.txt`;
+   2. freeze RESEARCH_PROTOCOL.md as v1.0 and HYPOTHESES.md (any later change goes in an Amendments section);
+   3. start Phase 3 (MATHEMATICAL_FOUNDATIONS.md, THEOREMS_AND_PROOFS.md, DERIVATIONS.tex, ASSUMPTIONS_AND_LIMITATIONS.md), beginning with RQ0: the exact rounding regions for even and odd q, wrap-around, the perfect-correctness threshold, and the independence of S from A, s and n;
+   4. not write research code before Phase 3 is reviewed.
+4. Regenerate the bibliography after any edit of sources.py with `cd literature && python3 -I build_bibliography.py`. SOURCE_VERIFICATION.md embeds the generated table, so it must be re-assembled by hand if sources change.
