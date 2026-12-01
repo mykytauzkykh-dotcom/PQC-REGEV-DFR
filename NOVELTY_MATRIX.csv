@@ -1,0 +1,18 @@
+id,result,classification,evidence,closest_source,may_be_claimed_as
+N1,Exact decoding regions by q mod 4 (both tie conventions),known in more general form,"elementary; exhaustive check q<=10000","textbook q/4 rule",convention-specific detail
+N2,Perfect-correctness threshold mB<=floor((q-2)/4) with full-interval support assumption,known in more general form,"proof + 5548 exact cases","textbook 'error<q/4 => correct'",exact integer statement for this decoder
+N3,Converse fails for sparse supports ({-4,0,4} q=4),known in more general form,"exhaustive search","elementary number theory",remark
+N4,Exact rational DFR for toy Regev,reproduced,"exact arithmetic; independent reference","Kyber script; SLZ2024",ground truth for toy parameters
+N5,Certified (interval) DFR evaluation,known,"Phase 19","BKLSS2025; DT2026; WWJ2024 (unread)",tooling only
+N6,Positive excess kurtosis does not imply normal underestimation,known in more general form,"exact counterexample","basic probability",remark
+N7,Normal approximation underestimates at all 131 positive configurations,reproduced,"E5 log-domain","CK2026 (unread) compares exact tails with bounds",observation for these configurations
+N8,CC1/CC2 within 10% at 131 configurations; hybrid fails near threshold,novelty not established,"E5 + frozen protocol; Phase 21 extension","Daniels 1987; Butler 2007 (unread); CK2026 (unread)",empirical observation
+N9,Per-key lemma: DFR(e) depends only on (T, histogram of |e_i|),novelty not established,"proof + exhaustive check","FWZ2022 (Kyber, different method)",elementary lemma
+N10,Exact law of DFR(e) via the lemma (polynomial-size enumeration),potentially new,"Phase 13/21 computations","none found; search incomplete",candidate contribution pending literature check
+N11,(T,histogram) is not the coarsest invariant; DFR(e)=DFR(-e) iff-type symmetry for even q,potentially new (minor),"exhaustive search","none found",remark
+N12,Sampling law of the K-key mean (factor 1200 not robust),reproduced,"exact law + resampling","FWZ2022 notes heavy key heterogeneity",corrected statement
+N13,Heterogeneity of per-key DFR,reproduced,"exact law","FWZ2022",replication in toy Regev
+N14,IS with +-theta mixture is unbiased with nominal coverage,known,"E6; exact expectation check","Sadowsky 1996; Siegmund 1976",implementation
+N15,Kurtosis-based explanation of normal underestimation,refuted,"P13-02 counterexample","-",must not be claimed
+N16,"Factor ~1200 underestimation" as a characteristic constant,refuted,"P13-14","-",must not be claimed
+N17,Any statement about ML-KEM security,not applicable,"out of scope","-",must not be claimed

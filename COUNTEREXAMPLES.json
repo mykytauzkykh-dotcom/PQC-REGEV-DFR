@@ -1,0 +1,117 @@
+{
+ "L_region_q4_10000_both_ties": {
+  "violations": [],
+  "count": 0
+ },
+ "T_threshold_and_lower_bound": {
+  "cases": 5548,
+  "violations": [],
+  "count": 0
+ },
+ "L_moments": {
+  "violations": [],
+  "count": 0
+ },
+ "T_exact_formula_bruteforce": {
+  "violations": [],
+  "count": 0
+ },
+ "L_per_key_invariance_exhaustive": [
+  {
+   "law": "cbd",
+   "m": 5,
+   "q": 11,
+   "classes": 111,
+   "keys": 3125,
+   "classes_with_two_values": 0,
+   "distinct_dfr_values": 35
+  },
+  {
+   "law": "uniform",
+   "m": 4,
+   "q": 9,
+   "classes": 65,
+   "keys": 625,
+   "classes_with_two_values": 0,
+   "distinct_dfr_values": 21
+  }
+ ],
+ "P_IS_unbiased_exact_expectation": {
+  "E_Q[fL]": "0.162385940551757812500000000000000000000000000000000000000000",
+  "exact_DFR": "0.1623859405517578125",
+  "abs_diff": "0E-60"
+ },
+ "earlier_counterexamples_phase13": {
+  "P13_02_single_variable": {
+   "law": "P(X=0)=4/5, P(X=+-1)=1/10",
+   "excess_kurtosis": 2.0,
+   "P(|X|>1)": 0,
+   "normal_same_variance_P(|Z|>1)": 0.025347318677468273,
+   "comment": "excess kurtosis +2 > 0, yet the tail beyond 1 is zero while the variance-matched normal tail is positive"
+  },
+  "P13_06_converse_summary": {
+   "contiguous[-B..B]": {
+    "cases_with_mB>M*": 2136,
+    "cases_where_iff_fails": 0
+   },
+   "{-B,0,B}": {
+    "cases_with_mB>M*": 2136,
+    "cases_where_iff_fails": 12
+   },
+   "{-B,B} (no zero)": {
+    "cases_with_mB>M*": 2136,
+    "cases_where_iff_fails": 12
+   },
+   "{0,B} (asymmetric)": {
+    "cases_with_mB>M*": 2136,
+    "cases_where_iff_fails": 13
+   },
+   "even[-B..B]": {
+    "cases_with_mB>M*": 1752,
+    "cases_where_iff_fails": 0
+   }
+  },
+  "P13_02_rows_where_normal_overestimates": [
+   {
+    "chi": "CBD(1)",
+    "excess_kurt_X": 1.0,
+    "m": 64,
+    "t": 64,
+    "t_over_mB": 1.0,
+    "log10_exact_tail": -57.79775916748439,
+    "log10_normal_tail": -57.194583806897,
+    "normal_over_exact_log10": 0.603175360587386
+   },
+   {
+    "chi": "CBD(1)",
+    "excess_kurt_X": 1.0,
+    "m": 128,
+    "t": 127,
+    "t_over_mB": 0.9921875,
+    "log10_exact_tail": -112.70959199516734,
+    "log10_normal_tail": -111.20017136634412,
+    "normal_over_exact_log10": 1.5094206288232215
+   },
+   {
+    "chi": "CBD(1)",
+    "excess_kurt_X": 1.0,
+    "m": 128,
+    "t": 128,
+    "t_over_mB": 1.0,
+    "log10_exact_tail": -115.59551833496877,
+    "log10_normal_tail": -112.93395641091412,
+    "normal_over_exact_log10": 2.661561924054652
+   }
+  ]
+ },
+ "L_failure_weight_symmetry": {
+  "statement": "f(s)=f(-s) for all s",
+  "holds_for_q": "exactly the even q in 4..399",
+  "odd_q_counterexample": {
+   "q": 11,
+   "f(3)": "1/2",
+   "f(-3)=f(8)": "1"
+  },
+  "consequence": "DFR(e)=DFR(-e) for even q; fails for odd q (q=9: 2544 of 3125 keys with |e_i|<=2, m=5)"
+ }
+}
