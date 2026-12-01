@@ -156,7 +156,7 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> Tuple[float, float]:
     den = 1 + z * z / n
     c = (ph + z * z / (2 * n)) / den
     w = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
-    return max(0.0, c - w), min(1.0, c + w)
+    return (0.0 if k == 0 else max(0.0, c - w)), (1.0 if k == n else min(1.0, c + w))
 
 
 def _binom_cdf(k: int, n: int, p: Fraction) -> Fraction:

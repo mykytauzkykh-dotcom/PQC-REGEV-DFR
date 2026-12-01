@@ -1,6 +1,8 @@
 """Hand-written mutation testing (no mutmut available).  Each mutant is a single textual change in src/;
 the full test suite is run; a mutant is 'killed' if any test fails.  Files are always restored.
-Usage: python3 tools/mutation_test.py -> reports/mutation_results.json"""
+Phase 15: expanded set (original 21 + new mutants for the Phase-13 code); also runs the independent-reference
+differential tests.  Run it on a COPY of the repository while other jobs use src/ (it edits files in place).
+Usage: python3 tools/mutation_test.py -> reports/mutation_results_phase15.json"""
 import json, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,9 +20,25 @@ MUTANTS = [
  ("exact_probability.py", "p = 0.5 * (p + shifted)", "p = 0.5 * (p + shifted) * 1.0000001", "per-key DP drift"),
  ("analytical_bounds.py", "return lambda a: 1.0 if a <= 0 else min(1.0, exp(-a * a / (2.0 * m * B * B)))", "return lambda a: 1.0 if a <= 0 else min(1.0, exp(-a * a / (1.0 * m * B * B)))", "Hoeffding constant wrong (bound invalid)"),
  ("analytical_bounds.py", "return lambda a: float(ndtr(-(a - 0.5) / sd))", "return lambda a: float(ndtr(-(a + 0.5) / sd))", "continuity correction sign"),
- ("rare_event.py", "L = np.exp(m * Kt - logcosh)", "L = np.exp(m * Kt - logcosh) * 1.05", "IS weight biased by 5%"),
+ ("rare_event.py", "lL = m * Kt - logcosh", "lL = m * Kt - logcosh + 0.05", "IS weight biased by 5%"),
  ("statistics.py", "hi = 1.0 if k == n else float(beta.ppf(1 - a / 2, k + 1, n - k))", "hi = 1.0 if k == n else float(beta.ppf(1 - a, k + 1, n - k))", "Clopper-Pearson upper quantile wrong"),
- ("statistics.py", "return 1 - (1 - conf) ** (1 / n)", "return 1 - conf ** (1 / n)", "zero-failure bound wrong"),
+ ("statistics.py", "return -expm1(log1p(-conf) / n)", "return -expm1(log1p(conf) / n)", "zero-failure bound wrong"),
+ ("statistics.py", "return -expm1(log1p(-conf) / n)", "return 1 - (1 - conf) ** (1 / n)", "zero-failure: unstable legacy form restored"),
+ ("statistics.py", "if not (0.0 < conf < 1.0):", "if not (0.0 <= conf <= 1.0):", "conf validation weakened"),
+ ("certified.py", "return nu / (1 - nu)", "return nu", "gamma_n too small"),
+ ("certified.py", "eps = (1 + a.eps) * (1 + b.eps) * (1 + g) - 1", "eps = max(a.eps, b.eps) + g", "error recurrence: no doubling (the P13-07 defect)"),
+ ("certified.py", "return [-((-x) >> drop) for x in w]", "return [x >> drop for x in w]", "upper bracket rounded down"),
+ ("certified.py", "return [x >> drop for x in w]", "return [-((-x) >> drop) for x in w]", "lower bracket rounded up"),
+ ("certified.py", "upper = Fraction(num_hi, den) + Fraction(m) * Fraction(eps_out)", "upper = Fraction(num_hi, den)", "truncation term dropped from upper bound"),
+ ("certified.py", "X_lo[0] = X_lo.get(0, 0) + Fraction(1, 2)", "X_lo[0] = X_lo.get(0, 0) + Fraction(1, 3)", "interval per-term law wrong at 0"),
+ ("saddlepoint.py", "u = -math.expm1(-th) * s2", "u = th * s2", "CC1 u replaced by continuous u"),
+ ("saddlepoint.py", "u = 2.0 * math.sinh(th / 2.0) * s2", "u = th * s2", "CC2 u replaced by continuous u"),
+ ("saddlepoint.py", 'solve_at = a if variant == "lr_cc1" else am', "solve_at = am", "CC1 solved at a-1/2"),
+ ("saddlepoint.py", "if span != 1:", "if span != 1 and False:", "span check disabled"),
+ ("saddlepoint.py", "return a + math.log(-math.expm1(d))", "return a", "interval probability ignores upper end"),
+ ("saddlepoint.py", "return min(0.0, math.log(0.5) + float(logsumexp(terms)))", "return min(0.0, math.log(0.25) + float(logsumexp(terms)))", "log bound halved (invalid bound)"),
+ ("lwe.py", "return all(decode(s, q) == 0 and decode(s + h, q) == 1 for s in reach)", "return all(decode(s, q) == 0 for s in reach)", "perfect-correctness check ignores mu=1"),
+ ("rare_event.py", "ess_kish = float(wl.sum() ** 2 / (wl ** 2).sum())", "ess_kish = float(sv.sum() ** 2 / (sv ** 2).sum())", "Kish ESS computed from integrand (P13-10 defect)"),
  ("ntt.py", "A[k], A[k + half] = (u + v) % q, (u - v) % q", "A[k], A[k + half] = (u + v) % q, (v - u) % q", "butterfly sign"),
  ("ntt.py", "pinv = pow(psi, -1, q)", "pinv = psi", "negacyclic untwist wrong"),
  ("ntt.py", "c[2 * i] = (a0 * b0 + a1 * b1 * g) % KQ", "c[2 * i] = (a0 * b0 - a1 * b1 * g) % KQ", "base multiplication gamma sign"),
@@ -33,7 +51,7 @@ for f, old, new, desc in MUTANTS:
     assert old in orig, (f, old)
     try:
         p.write_text(orig.replace(old, new, 1))
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests"], cwd=ROOT,
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests", "INDEPENDENT_REFERENCE_IMPLEMENTATION"], cwd=ROOT,
                            capture_output=True, text=True, timeout=600)
         killed = r.returncode != 0
     finally:
@@ -42,6 +60,6 @@ for f, old, new, desc in MUTANTS:
     print(("KILLED  " if killed else "SURVIVED"), f, desc, flush=True)
 nonequiv = [r for r in res if "EQUIVALENT" not in r["description"]]
 score = sum(r["killed"] for r in nonequiv) / len(nonequiv)
-(ROOT / "reports" / "mutation_results.json").write_text(json.dumps({"mutants": res, "non_equivalent": len(nonequiv),
+(ROOT / "reports" / "mutation_results_phase15.json").write_text(json.dumps({"mutants": res, "non_equivalent": len(nonequiv),
     "killed_non_equivalent": sum(r["killed"] for r in nonequiv), "mutation_score": score}, indent=2))
 print("score", score)

@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,hyperref,caption}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\DFR}{\mathrm{DFR}}
+\title{Exact Ground Truth for Decryption Failures in Regev's LWE Encryption at Small Parameters:\\
+How Accurate Are Normal, Saddlepoint, Concentration, Monte Carlo and Importance-Sampling Estimates?}
+\author{Mykyta Uzkykh\\ \small Student Researcher, Kharkiv Private Lyceum ``Kharkiv Collegium'', Kharkiv, Ukraine\\ \small ORCID 0009-0001-7704-8083}
+\date{\small Revised preprint draft (Phase 16), 1 December 2026 --- \textbf{not peer reviewed; not independently reviewed by a human expert}.
+Prepared with substantial AI assistance (see Section~\ref{sec:ai}). The original draft of 30 November 2026 is kept unchanged.}
+\begin{document}\maketitle
+\begin{abstract}
+Lattice-based encryption schemes decrypt correctly only with high probability, and their decryption-failure rate
+(DFR) enters the security bounds of CCA-secure key-encapsulation mechanisms. For real parameter sets the DFR is far too
+small to observe, so it is computed numerically or bounded analytically. We study how such methods behave in a setting
+where the answer is known \emph{exactly}: Regev's one-bit LWE encryption at small (insecure) parameters. We record the
+exact decoding regions (asymmetric only for $q\equiv1\pmod4$) and the perfect-correctness threshold
+$mB\le\lfloor(q-2)/4\rfloor$ (a necessary and sufficient condition when the noise support is the full interval
+$[-B,B]$); we compute key-averaged and per-key DFRs in exact rational arithmetic, and certify every floating-point value
+with integer interval arithmetic. Against 131 configurations with positive DFR, the Lugannani--Rice approximation with
+Daniels' first or second continuity correction is within 10\% everywhere (maximum relative errors 8.4\% and 8.7\%), whereas the hybrid
+variant used in our first draft fails by up to a factor 5 close to the threshold. Just above the threshold the normal
+approximation underestimates the DFR by up to 199 orders of magnitude; Hoeffding's bound is loose by up to 635 orders,
+the Chernoff bound by at most a factor 41. Two-sided importance sampling has empirical coverage 0.9475 over 400
+intervals. For $\mathrm{CBD}(1)$ noise the exact law of the per-key DFR has mean $10^{17.6}$ times its median, so the
+mean of 1000 sampled keys typically underestimates the average by a factor between 21 and $3.4\times10^5$ (5--95\% range).
+Four of seven pre-registered hypotheses were refuted or only partially supported. All results concern toy parameters and
+say nothing quantitative about ML-KEM.
+\end{abstract}
+\noindent\textbf{Keywords:} learning with errors; decryption failure rate; exact computation; saddlepoint approximation;
+certified numerics; importance sampling; reproducibility.
+
+\section{Introduction}
+The Learning with Errors (LWE) problem~\cite{Regev2009,Regev2010survey} and its ring and module
+variants~\cite{LPR2010,LS2015} underlie the NIST standard ML-KEM~\cite{FIPS203,Kyber2018}. LWE-based encryption
+adds small errors to linear equations modulo $q$; decryption succeeds as long as an accumulated combination of these
+errors stays inside a decoding region. A small DFR is tolerated, but it enters the security bound of
+Fujisaki--Okamoto-type transforms~\cite{HHK2017}, and failures can be exploited~\cite{DGJNVV2019,DRV2020,BS2020}.
+Practical DFRs are around $2^{-128}$ or smaller; designers compute them by convolution under independence
+assumptions~\cite{Kyber2021spec,KyberSecEst} or bound them analytically~\cite{LP2011}.
+
+We ask a deliberately modest question: \emph{where the exact DFR can be computed, how accurate are the standard
+estimation methods, and where do they fail?} We use Regev's one-bit scheme~\cite{Regev2009} at small parameters as
+ground truth. \textbf{This is a methodological and replication study; we claim no new cryptographic result.} An elevated
+conditional failure probability for some keys or parameters is not a demonstrated vulnerability.
+
+\section{Related work}\label{sec:related}
+Exact or near-exact DFR computation for real schemes is mature: the Kyber script~\cite{KyberSecEst,Kyber2021spec};
+key-conditional analysis for concrete Kyber public matrices, which found Kyber-1024 keys far above the claimed DFR~\cite{FWZ2022};
+dependency effects~\cite{DVV2019}; distribution effects, e.g.\ uniform noise over the same range as CBD in
+Kyber~\cite{SLZ2024,BGPT2019}; and formally verified correctness bounds with upward-rounded MPFR evaluation of the
+convolutions~\cite{BKLSS2025}. FWZ2022, SLZ2024 and BKLSS2025 were read in full. The following were available to us only at
+abstract level: exact FFT tails vs.\ Hoeffding/Bernstein bounds for Kyber~\cite{CK2026}, saddlepoint and chi-squared methods
+for lattice-encoded schemes~\cite{Zhou2026}, exponentially tilted tails~\cite{Xiao2026}, faster estimators~\cite{Cam2026};
+the precision analysis of~\cite{WWJ2024} could not be accessed. Saddlepoint methods follow Lugannani and Rice~\cite{LR1980},
+with lattice continuity corrections as presented by Butler (2007, \emph{Saddlepoint Approximations with Applications}, CUP)
+after Daniels (1987). Statistics and importance sampling follow \cite{Wilson1927,CP1934,BCD2001,HLH1983,Siegmund1976,Sadowsky1996,AG2007}.
+
+\section{Research gap and novelty}
+We did not find a benchmark that compares several approximations, Monte Carlo and importance sampling against
+\emph{exact rational} ground truth for Regev's unstructured one-bit scheme. This gap is narrow, the overlap with
+CK2026 cannot be judged without its full text, and our search is not exhaustive. Certified evaluation of DFR
+convolutions is established~\cite{BKLSS2025}; per-key heterogeneity is known for Kyber~\cite{FWZ2022}. The only
+statements we consider candidates for a modest novelty claim are the elementary per-key Lemma~\ref{lem:perkey} and the
+resulting exact law of the per-key DFR in this toy setting.
+
+\section{Mathematical preliminaries and problem formulation}\label{sec:theory}
+Let $n,m,q$ be integers, $\chi$ a symmetric error law on $\mathbb Z$ with support in $[-B,B]$.
+Regev's scheme: $A\leftarrow\mathbb Z_q^{m\times n}$, $s\leftarrow\mathbb Z_q^n$, $e\leftarrow\chi^m$, $b=As+e$; to encrypt
+$\mu\in\{0,1\}$ choose $r\leftarrow\{0,1\}^m$ and output $(A^\top r,\langle b,r\rangle+\mu\lfloor q/2\rfloor)$; decrypt
+$d=v-\langle u,s\rangle$. $\DFR_{\mathrm{avg}}$ averages over keys, encryption randomness and a uniform message bit;
+$\DFR(e)$ fixes the noise vector. The analysis assumes $q\ge4$.
+\input{derivations_revised.tex}
+
+\section{Computational methodology}
+\textbf{Exact path.} $m$-fold convolution of $X=re$ by binary exponentiation of integer polynomials; the DFR follows from
+Theorem~\ref{thm:exact} as a rational number. \textbf{Certified path.} Lower and upper integer arrays with a common
+power-of-two scale, exact big-integer products (Kronecker substitution), floor/ceil rescaling; since the DFR is a
+multilinear function of the pmf with non-negative coefficients, this brackets the DFR. Gaussian pmfs are bracketed in
+60-digit decimal arithmetic and the truncated mass adds $m\varepsilon_{\mathrm{out}}$. \textbf{Float path.} float64
+convolutions; the error bound follows the recurrence $(1+\varepsilon_c)\le(1+\varepsilon_a)(1+\varepsilon_b)(1+\gamma_n)$
+(squaring doubles the relative error), with the input-pmf error measured against a decimal reference.
+\emph{Correction:} the first draft used the bound $2(2\lceil\log_2m\rceil+1)\,\ell\,u$, which had no valid derivation;
+numerically it was larger than the corrected bound in all tested cases. \textbf{Approximations} are evaluated in the log
+domain. Lugannani--Rice variants: the \emph{hybrid} of the first draft (saddlepoint at $a-\frac12$, continuous
+$u=\theta\sqrt{mK''}$; it was mislabelled as a first continuity correction), \emph{CC1} (saddlepoint at $a$,
+$u_1=(1-e^{-\theta})\sqrt{mK''}$), \emph{CC2} (saddlepoint at $a-\frac12$, $u_2=2\sinh(\theta/2)\sqrt{mK''}$) and a summed
+saddlepoint mass function. \textbf{Monte Carlo} uses one fresh key per trial; \textbf{importance sampling} an equal mixture of
+$\pm\theta$ tilts with likelihood ratio $e^{mK(\theta)}/\cosh(\theta S)$; its reported effective sample size is the
+integrand ESS $(\sum v)^2/\sum v^2$, not Kish's weight ESS. PRNG: seeded PCG64 (not cryptographically secure).
+
+\section{Experimental design}\label{sec:design}
+Protocol and hypotheses H0--H6 were frozen in a \emph{local} git commit (\texttt{3052a9d}, 30 November 2026) before any
+experiment; no public timestamp exists. E1: noise level ($q=257$, $m=256$, CBD$(\eta)$, $\eta=1..8$, variance-matched
+discrete Gaussians). E2: threshold crossing (CBD(2), $q=257$, $m=8..512$) and dimension. E3a/b: modulus with fixed absolute
+or relative noise. E4: four noise laws at equal variance. E5: approximations on 136 configurations (131 with positive DFR);
+per-key DFR for 1000 keys per $\eta$. E6: importance sampling, 8 configurations $\times$ 50 replicates. E7--E9: illustrations,
+NTT benchmarks and a toy Module-LWE demonstration (educational). E10: robustness checks. The saddlepoint-variant comparison
+of Section~\ref{sec:e5} was added after an external audit, under a protocol frozen (by SHA-256) before it was computed.
+
+\section{Results}\label{sec:results}
+\subsection{Noise, dimension and modulus}
+$\DFR_{\mathrm{avg}}$ rises from $1.8\times10^{-15}$ to $4.6\times10^{-3}$ as $\mathrm{Var}(e)$ grows from $0.5$ to $4$
+(Table~\ref{tab:e1}). Below the threshold ($m\le31$ for CBD(2), $q=257$) the DFR is exactly zero; at $m=32$ it is
+$3.4\times10^{-49}$ (Table~\ref{tab:e2}). With fixed absolute noise the DFR collapses with $q$ (from $0.13$ at $q=97$ to
+$10^{-690.6}$ at $q=4093$); with fixed $\mathrm{sd}(S)/q$ it is essentially constant ($1.840$--$1.843\times10^{-3}$).
+\begin{table}[t]\centering\small\caption{E1: exact key-averaged DFR and Monte Carlo (main runs), $q=257$, $m=256$.}\label{tab:e1}\input{tables/e1.tex}\end{table}
+\begin{table}[t]\centering\small\caption{E2: threshold crossing, CBD(2) ($B=2$), $q=257$, $M^\ast=63$.}\label{tab:e2}\input{tables/e2.tex}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=.72\linewidth]{../figures/fig01_dfr_vs_noise.pdf}\caption{E1: DFR vs noise.}\label{fig:e1}\end{figure}
+
+\subsection{Accuracy of approximations (E5)}\label{sec:e5}
+Table~\ref{tab:approx} summarises $\log_{10}(\text{approximation}/\text{exact})$ over all 131 configurations with positive
+DFR. (The first draft used 129: two configurations with exact DFR $10^{-358.2}$ and $10^{-690.6}$ had underflowed to $0$ in
+float64 and were silently dropped.) The normal approximation underestimates at every point; just above the threshold the
+error reaches 199.6 orders of magnitude (CBD(4), $m=256$, $q=4093$, $mB/M^\ast=1.002$). CC1 and CC2 are within 10\% at all
+131 points (maximum $|\log_{10}|$ error 0.035 and 0.039); the hybrid reaches a factor 5.0 at the same extreme point.
+Chernoff bounds stay within a factor 41; Hoeffding bounds are off by up to 635 orders of magnitude. These are measured
+errors for these configurations, not proved error bounds.
+\begin{table}[t]\centering\small\caption{E5: $\log_{10}$ ratio of approximation (or bound) to the exact DFR over 131 configurations with positive DFR (log-domain evaluation).}\label{tab:approx}\input{revised_tables/approx.tex}\end{table}
+
+\subsection{Noise shape at equal variance (E4)}
+At equal variance, uniform noise gives the smallest DFR and the discrete Gaussian the largest at 28 of 30 grid points,
+with differences up to 1.6 orders of magnitude at margin $9\,\mathrm{sd}$. This compares laws at equal \emph{variance};
+SLZ2024 compare uniform and CBD noise over the same \emph{range}, a different question.
+
+\subsection{Per-key variation}
+By Lemma~\ref{lem:perkey}, enumerating histograms of $|e_i|$ and values of $T$ gives the \emph{exact} law of $\DFR(e)$
+(Table~\ref{tab:perkey}); for $\eta=1$ its mean equals $\DFR_{\mathrm{avg}}$ as an identity of rational numbers. The average is
+carried by rare keys: for $\eta=1$ only $0.03\%$ of keys exceed it, and its ratio to the median is $10^{17.6}$. The
+observed ratio $1196$ between $\DFR_{\mathrm{avg}}$ and the mean of the 1000 sampled keys of the first draft is a typical draw
+from a very wide sampling law (median 6366; $P(\text{ratio}\ge1196)=0.70$), not a characteristic constant. The sampled keys
+are consistent with the exact law (Kolmogorov--Smirnov distance 0.017 and 0.034, 5\% critical value 0.043).
+\begin{table}[t]\centering\small\caption{Exact law of the per-key DFR ($q=257$, $m=256$, CBD$(\eta)$) and the sampling law of the mean of 1000 keys (20\,000 resamples from the exact law).}\label{tab:perkey}\input{revised_tables/perkey_exact.tex}\end{table}
+
+\subsection{Monte Carlo and importance sampling}
+86 of 89 Wilson intervals of the main Monte Carlo runs cover the exact value. One run (E3b, $q=3079$; 473 failures in
+217\,376 trials, $p=3.8\times10^{-4}$) was rejected after Holm correction over 89 tests. The certified value
+($0.00184013157067704$, relative width $2\times10^{-32}$) excludes numerical error; three new runs with different
+generators (Philox, MT19937, SFC64) and an inverse-CDF sampler gave $p=0.60, 0.16, 0.95$, and a $\chi^2$ test of the
+production sampler gave $p=0.105$. We regard the rejection as a family-wise type-I error, which cannot be proven.
+Importance sampling has coverage 0.9475 (binomial test against 0.95: $p=0.82$) and per-sample variance reductions from
+$3.6\times10^{3}$ to $7.4\times10^{13}$.
+
+\subsection{NTT and the bridge to ML-KEM}
+In pure Python, NTT multiplication overtakes schoolbook multiplication between $n=64$ and $128$. For $q=3329$ only an
+incomplete NTT exists; ours agrees with schoolbook multiplication on all tests but was \emph{not} checked against FIPS~203
+test vectors. These parts are educational and support no claim about ML-KEM.
+
+\section{Hypotheses}
+Verdicts follow the pre-registered wording and were not changed after the audit: H0 supported; H1 partially supported;
+H2a supported; H2b supported by its criterion, growth law inconclusive; H3 \emph{refuted} (5 of 127 points for the
+hybrid method --- the new CC1/CC2 results are a supplementary analysis and do not change this verdict); H4 supported as a
+trend, not strictly; H5 refuted as literally stated; H6 supported. Thus four of seven hypotheses (H1, H3, H4, H5) were
+refuted or only partially supported (the first draft said three).
+
+\section{Verification}
+All 13 raw data files of E1--E10 were reproduced bit-for-bit from the frozen code (1067 s on 2 CPUs). An independent
+reference implementation (standard library only, different algorithms) agrees exactly with the production code on the
+decoder for all residues of 79 moduli, on rational DFRs and on per-key DFRs; it found that float64 Gaussian pmfs carry
+relative errors up to $\approx3tu$, which the certified path now measures. 118 float values were certified (maximum
+deviation $5.2\times10^{-11}$ relative, all within their reported bounds). Tests and mutation testing are reported in the
+package. All verification was performed by the same AI system that wrote the code; \textbf{no independent human
+review has taken place}, and nothing has been formally verified.
+
+\section{Limitations}
+Toy parameters only; one scheme with subset-sum randomness, whose noise structure differs from ML-KEM; approximation errors
+are measured, not proved; the certificate relies on stated IEEE-754 and decimal-precision assumptions; five relevant papers
+were read only at abstract level or not at all; pre-registration wording was imperfect for H1, H4 and H5; code, tests,
+analysis and text were produced with an AI system.
+
+\section{Conclusion}
+Exact ground truth at small parameters is a cheap and sharp instrument for judging DFR estimation methods. In Regev's
+scheme the continuity-corrected saddlepoint approximations and Chernoff bounds behave well even near the
+perfect-correctness threshold, while the normal approximation and Hoeffding bounds fail by hundreds of orders of magnitude
+there. The key-averaged DFR is carried by rare keys, so sample means over keys are unreliable estimators of it.
+Transferring any of this to ML-KEM requires separate analysis.
+
+\section*{Data and code availability}
+Raw and processed data with SHA-256 checksums, code and tests are in the research package (no public deposit yet).
+\section*{AI usage disclosure}\label{sec:ai}
+An AI assistant (Claude, Anthropic) performed most of this work: literature search and summaries, derivations, all code
+and tests, experiments, statistical analysis, figures and the text, including this revision. The author defined the
+project, set its rules and approved the research direction; see \texttt{AI\_USE\_DISCLOSURE.md} and
+\texttt{AUTHOR\_CONTRIBUTION\_CHECKLIST.md}. The AI is not an author.
+\section*{Author contributions}
+M.U.: conceptualisation, project rules, approval of the protocol; responsibility for verification and for any submission.
+\section*{Acknowledgements}
+Research directions were inspired by informal suggestions in private correspondence with a researcher in lattice
+cryptography (named only with permission). This does not imply endorsement.
+\bibliographystyle{plain}\bibliography{references}
+\end{document}

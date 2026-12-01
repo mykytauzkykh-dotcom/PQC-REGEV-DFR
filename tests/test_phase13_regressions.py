@@ -119,3 +119,10 @@ def test_per_key_invariance_lemma():
                 break
     # and a change of T changes it in general
     assert ep.dfr_fixed_key_exact([3, 3, 3, 0], 13) != ep.dfr_fixed_key_exact([3, 3, -3, 0], 13)
+
+
+# P15-A (found by the Phase-15 headless dashboard test): Wilson endpoints at k = 0 and k = n
+@pytest.mark.parametrize("n", [3, 6, 7, 10, 12, 13, 25, 1000, 20000])
+def test_wilson_boundaries_exact(n):
+    assert st.wilson(0, n)[0] == 0.0
+    assert st.wilson(n, n)[1] == 1.0

@@ -23,3 +23,17 @@ data = {"meta": {"commit": subprocess.check_output(["git", "-C", str(R), "rev-pa
 html = (R / "dashboard/template.html").read_text().replace("/*__DATA__*/null", json.dumps(data))
 (R / "dashboard/index.html").write_text(html)
 print("dashboard/index.html", len(html))
+
+# Artifact variant (Phase 16): same page, but no print button and export by copy instead of download,
+# because downloads and window.print are not available inside the artifact viewer.
+art = html.replace("MATHCRYPT PQC Research Laboratory</title>", "MATHCRYPT PQC Laboratory</title>")
+art = art.replace('<button class="btn" onclick="window.print()" data-i="pdf">PDF-звіт</button>', "")
+old_dl = 'function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}'
+new_dl = ('function dl(name,text,type){let box=document.getElementById("exp-box");if(!box){box=document.createElement("textarea");'
+          'box.id="exp-box";box.style.cssText="width:100%;height:180px;margin-top:10px;font:12px monospace";'
+          'document.getElementById("hist-t").before(box)}box.value=text;try{navigator.clipboard.writeText(text).then(()=>'
+          '{box.placeholder="copied"}).catch(()=>{})}catch(e){}}')
+assert old_dl in art and "window.print()\" data-i=\"pdf\"" not in art
+art = art.replace(old_dl, new_dl)
+(R / "dashboard/artifact.html").write_text(art)
+print("dashboard/artifact.html", len(art))

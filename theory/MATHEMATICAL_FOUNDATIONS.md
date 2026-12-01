@@ -28,7 +28,7 @@ The same accumulation of errors is what threatens *correctness*. Decryption comp
 
 These are Definitions 3.1 and 3.2 and Lemma 3.3. Two points matter in practice:
 
-1. **The decoder must be specified exactly, including ties.** For odd q, the region decoded as 0 is asymmetric. For q = 257 it is [−64 .. 63]. The rule "|d| < q/4" is an approximation.
+1. **The decoder must be specified exactly, including ties.** For q ≡ 1 (mod 4) the region decoded as 0 is asymmetric; for other q it is symmetric (corrected in Phase 13; the earlier text said "for odd q"). For q = 257 it is [−64 .. 63]. The rule "|d| < q/4" is an approximation.
 2. **Modular wrap-around.** When |S| can exceed about q/2, the failure set is periodic modulo q (Theorem 3.6 works with S mod q). Bounds remain valid through Corollary 3.7. Normal and saddlepoint approximations are applied to the periodic failure set.
 
 ## 4. Noise distributions

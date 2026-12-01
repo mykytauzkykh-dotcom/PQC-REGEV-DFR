@@ -25,7 +25,11 @@ def wilson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:
     den = 1 + z * z / n
     c = (ph + z * z / (2 * n)) / den
     hw = z * sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
-    return max(0.0, c - hw), min(1.0, c + hw)
+    # exact endpoints at the boundary (Phase 15: rounding made the k=0 lower end ~1e-17 > 0, so an interval
+    # for a configuration with DFR = 0 exactly would not cover 0)
+    lo = 0.0 if k == 0 else max(0.0, c - hw)
+    hi = 1.0 if k == n else min(1.0, c + hw)
+    return lo, hi
 
 
 def clopper_pearson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:

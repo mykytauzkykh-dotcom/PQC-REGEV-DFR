@@ -39,7 +39,7 @@ Let a₀ = ⌈c/2⌉ − 1 and b₀ = ⌈h/2⌉ − 1. Then Dec_q(x) = 0 ⇔ x m
 - Hence Dec = 0 ⇔ −x < x + c ⇔ −2x < c ⇔ −x ≤ ⌈c/2⌉ − 1 = a₀. ∎
 
 *Machine check:* exhaustive for 4 ≤ q ≤ 2000 (`tests/test_lwe.py`; Phase 3 script).
-*Remark:* for odd q the region is **asymmetric** (a₀ = b₀ + 1 when q ≡ 1 mod 4). Writing "|d| < q/4" is only an approximation.
+*Remark (corrected in Phase 13, P13-03):* the region is **asymmetric only for q ≡ 1 (mod 4)** (a₀ = b₀ + 1); for q ≡ 0, 2, 3 (mod 4) it is symmetric. The earlier wording "for odd q" was wrong (q ≡ 3 mod 4 is odd and symmetric). Writing "|d| < q/4" is only an approximation.
 
 ## Theorem 3.4 (noise identity; independence of A, s, n) [elementary]
 For every key and ciphertext, d − μh ≡ ⟨r, e⟩ (mod q).
@@ -115,6 +115,8 @@ For CBD(η), kurt χ = 3 − 1/η. For uniform on [−a .. a], kurt χ = (3/5)(3
 *Machine check:* exact Fraction tests (`test_cbd_exact_moments`).
 *Consequence:* for every χ with kurt χ > 3/2 (CBD with η ≥ 1, discrete Gaussian, uniform with a ≥ 2), the subset structure makes S **leptokurtic**, i.e. heavier-tailed than the normal law with the same variance. Uniform on {−1, 0, 1} gives excess exactly 0.
 
+*Caution (Phase 13, P13-02):* positive excess kurtosis does **not** imply that the normal approximation underestimates tail probabilities. Counterexample: χ = CBD(1), m = 128, t = 128 = mB: the normal tail exceeds the exact tail by a factor 10^2.66 (exact rational computation, `phase13_17/math/counterexamples.json`). Any statement of the form "this is why the normal approximation underestimates" is withdrawn; the underestimation seen in E5 is an empirical observation for those configurations.
+
 ## Lemma 3.9 (truncation of irrational laws) [elementary]
 Let χ' be χ conditioned on [−τ, τ], with ε = P_χ[|x| > τ]. Then |DFR_χ − DFR_χ'| ≤ m ε.
 
@@ -127,9 +129,9 @@ For D_{ℤ,σ}, ε ≤ 2 Σ_{x>τ} ρ(x) / Σ_{|x|≤τ} ρ(x). Using x² ≥ t�
 This is implemented in `noise_distributions._gauss_tail_bound`. With the default τ, ε < 10⁻⁷⁰ for all widths used.
 
 ## Lemma 3.10 (rounding in non-negative float convolutions) [known in substance; standard floating-point analysis]
-If all inputs are non-negative, each output of a float64 convolution satisfies fl(y) = y(1 + δ) with |δ| ≤ (k + 1)u / (1 − (k + 1)u), where k is the number of terms summed and u = 2⁻⁵³. Composing L convolution levels gives a relative error of at most ≈ L(k + 1)u. No cancellation occurs because no subtraction is performed. Underflow below about 10⁻³⁰⁸ adds an absolute error smaller than the length times 10⁻³⁰⁸.
+If all inputs are non-negative, each output of a float64 convolution satisfies fl(y) = y(1 + δ) with |δ| ≤ (k + 1)u / (1 − (k + 1)u), where k is the number of terms summed and u = 2⁻⁵³. ~~Composing L convolution levels gives a relative error of at most ≈ L(k + 1)u.~~ **Corrected (Phase 13, P13-01/P13-07):** composing is multiplicative, (1+ε_c) ≤ (1+ε_a)(1+ε_b)(1+γ_k), so each squaring roughly *doubles* the relative error; after binary exponentiation to the power m the bound is of order Σ_l 2^{L−l} γ_{k_l}, not L·(k+1)u. The input-pmf error must be included (for Gaussian laws it is up to ≈ 3t·u, not 4u). No cancellation occurs because no subtraction is performed. Underflow below about 10⁻³⁰⁸ adds an absolute error smaller than the length times 10⁻³⁰⁸.
 
-The code uses the conservative bound 2·L·len·u (`dfr_float`).
+The Phase-4 code used 2·L·len·u, which has no valid derivation (it happened to be numerically larger than the corrected bound in every tested case). Since Phase 13 `dfr_float` uses `certified.float_dfr_certified` (corrected recurrence) and `certified.interval_dfr` gives a bound without floating point.
 *Machine check:* the float path agrees with the exact path well within this bound (`test_float_path_within_bound`).
 
 ## Proposition 3.11 (importance-sampling estimator) [adapted, Siegmund1976; AG2007]
