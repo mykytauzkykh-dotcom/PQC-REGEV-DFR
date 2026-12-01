@@ -34,7 +34,10 @@ subnormal (failure weight ½) is charged as well.
 repr(σ) = 21.7718177927338 while the float is exactly 21.771817792733799024063046090304851531982421875 (relative difference
 4.5·10⁻¹⁷). The resulting change in a tail probability is far larger than the 10⁻⁵² margin: **all 595** entries of the old
 bracket exclude the rigorous bracket for the actual float σ (example x = 297: old 7.14563103983989·10⁻⁴³ vs. rigorous
-7.14563103983983·10⁻⁴³). The old bracket therefore certified the law with σ' = repr(σ), not the law used in the computation.
+7.14563103983983·10⁻⁴³). The old bracket therefore certified the law with σ' = repr(σ), not the law used in the computation. Concretely, for E3b
+(q = 3079) the Phase-13 "certified" value 0.0018401315706770415 lies **outside** the Phase-19 certificate
+[0.0018401315706770406, 0.0018401315706770408] (difference 4·10⁻¹⁶ relative): harmless for every conclusion, but the Phase-13
+claim of a certificate for the float σ was wrong.
 The margin itself was also a heuristic.
 *Fix.* `dgauss_bracket` uses `Decimal(σ)` (exact), computes x²/(2σ²) with ROUND_FLOOR / ROUND_CEILING, widens each
 correctly-rounded `exp` by a factor 1 ± 10^(1−p), sums the normaliser with directed rounding, bounds the infinite tail by the

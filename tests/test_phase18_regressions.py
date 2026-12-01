@@ -189,3 +189,27 @@ def test_degenerate_law_is_valid_and_perfectly_correct():
     assert ep.dfr_exact(d0, 5, 17) == 0
     with pytest.raises(ValueError):
         SP.log_dfr_approx("lr_cc1", d0, 5, 17)       # saddlepoint needs a non-degenerate law
+
+
+def test_interval_route_vs_pure_fraction_route_gaussian():
+    """Two independent certified routes for a Gaussian law: (i) integer intervals with rescaling, (ii) exact Fraction
+    convolution of the rational pmf brackets without any rescaling."""
+    e, m, q = nd.discrete_gaussian(0.9), 6, 13
+    br = C.dgauss_bracket(0.9, e.params["tau"])
+    def conv_power(p):
+        X = {x: v / 2 for x, v in p.items()}; X[0] = X.get(0, 0) + Fraction(1, 2)
+        S = {0: Fraction(1)}
+        for _ in range(m):
+            T = {}
+            for s, a in S.items():
+                for x, b in X.items():
+                    T[s + x] = T.get(s + x, 0) + a * b
+            S = T
+        fw = ep.failure_weights_mod_q(q)
+        return sum(v * fw[s % q] for s, v in S.items())
+    lo_f = conv_power(br["untrunc_lo"]); hi_f = conv_power(br["untrunc_hi"]) + m * br["eps_out_hi"]
+    iv = C.interval_dfr(e, m, q, prec=200)
+    assert iv["lower"] <= lo_f <= hi_f <= iv["upper"]
+    assert (iv["upper"] - iv["lower"]) <= iv["upper"] * Fraction(1, 10 ** 40)
+    v = ep.dfr_float(e, m, q)[0]
+    assert Fraction(iv["lower_float_down"]) * (1 - Fraction(1, 10 ** 12)) <= Fraction(v) <= Fraction(iv["upper_float_up"]) * (1 + Fraction(1, 10 ** 12))

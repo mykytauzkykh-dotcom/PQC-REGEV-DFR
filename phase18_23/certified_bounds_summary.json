@@ -1,0 +1,9 @@
+{
+ "configs": 93,
+ "chernoff_all_valid": true,
+ "hoeffding_all_valid": true,
+ "max_abs_diff_chernoff_vs_float": 1.2079226507921703e-13,
+ "max_abs_diff_hoeffding_vs_float": 7.105427357601002e-15,
+ "max_chernoff_looseness_log10": 1.6051623756118545,
+ "max_hoeffding_looseness_log10": 635.303075119519
+}

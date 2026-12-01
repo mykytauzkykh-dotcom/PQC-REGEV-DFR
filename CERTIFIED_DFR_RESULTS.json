@@ -106,7 +106,41 @@
     "within_bound": 9
    }
   ],
-  "note": "First comparison used pandas default parsing (not round-trip); superseded by comparison_with_round_trip_parsing."
+  "note": "First comparison used pandas default parsing (not round-trip); superseded by comparison_with_round_trip_parsing.",
+  "certified_analytic_bounds_exact_laws": {
+   "configs": 93,
+   "chernoff_all_valid": true,
+   "hoeffding_all_valid": true,
+   "max_abs_diff_chernoff_vs_float": 1.2079226507921703e-13,
+   "max_abs_diff_hoeffding_vs_float": 7.105427357601002e-15,
+   "max_chernoff_looseness_log10": 1.6051623756118545,
+   "max_hoeffding_looseness_log10": 635.303075119519
+  },
+  "E3b_q3079": [
+   {
+    "label": "DG(21.7718)",
+    "m": 256,
+    "q": 3079,
+    "status": "interval_certificate",
+    "cert_lower_float_down": 0.0018401315706770406,
+    "cert_upper_float_up": 0.0018401315706770408,
+    "log10_lower_lo": -2.735151123525148,
+    "log10_upper_hi": -2.7351511235251476,
+    "lower_exact": "2753899830731551879399855023210916021374100282739/1496577676626844588240573268701473812127674924007424",
+    "float_route_lower": 0.0018401315704800047,
+    "float_route_upper": 0.0018401315708741174,
+    "float_route_brackets_cert": true,
+    "seconds": 45.55
+   }
+  ],
+  "what_is_certified": {
+   "exact_rational_rows": 200,
+   "float_rows_interval_certified": 118,
+   "E5_positive_configs": 131,
+   "E5_positive_with_certified_value": "131 (93 exact-law rows exact; 38 Gaussian rows interval-certified)",
+   "analytic_bounds_certified": "Hoeffding and Chernoff for the 93 exact-law positive E5 configurations",
+   "not_certified": "approximations (normal, LR variants, SPMF), MC/IS estimates, Hoeffding/Chernoff for Gaussian laws"
+  }
  },
  "configurations": [
   {
