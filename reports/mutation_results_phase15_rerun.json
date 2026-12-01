@@ -1,0 +1,22 @@
+{
+  "mutants": [
+    {
+      "file": "statistics.py",
+      "description": "zero-failure: unstable legacy form restored",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "gamma_n too small",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "error recurrence: no doubling (the P13-07 defect)",
+      "killed": true
+    }
+  ],
+  "non_equivalent": 3,
+  "killed_non_equivalent": 3,
+  "mutation_score": 1.0
+}

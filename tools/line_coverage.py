@@ -1,5 +1,6 @@
 """Line coverage of src/ under the test suite using sys.monitoring (coverage.py is not installed).
-Usage: python3 tools/line_coverage.py  -> reports/COVERAGE_REPORT.md, reports/coverage.json"""
+Usage: python3 tools/line_coverage.py [OUTDIR]  -> OUTDIR/COVERAGE_REPORT.md, OUTDIR/coverage.json (default reports/).
+Phase 15: also runs INDEPENDENT_REFERENCE_IMPLEMENTATION tests; OUTDIR lets new runs avoid overwriting earlier reports."""
 import ast, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,9 @@ def on_line(code, line):
 mon.register_callback(TOOL, mon.events.LINE, on_line)
 mon.set_events(TOOL, mon.events.LINE)
 import pytest
-rc = pytest.main(["-q", "-p", "no:cacheprovider", str(ROOT / "tests")])
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "reports"
+OUT.mkdir(parents=True, exist_ok=True)
+rc = pytest.main(["-q", "-p", "no:cacheprovider", str(ROOT / "tests"), str(ROOT / "INDEPENDENT_REFERENCE_IMPLEMENTATION")])
 mon.set_events(TOOL, 0)
 
 def executable_lines(path):
@@ -39,7 +42,7 @@ for p in sorted(SRC.glob("*.py")):
                  "percent": round(100 * len(h) / len(ex), 1) if ex else 100.0, "missing": sorted(ex - h)})
 res = {"pytest_exit_code": int(rc), "total_statements": tot_e, "total_covered": tot_h,
        "total_percent": round(100 * tot_h / tot_e, 1), "files": rows}
-(ROOT / "reports" / "coverage.json").write_text(json.dumps(res, indent=2))
+(OUT / "coverage.json").write_text(json.dumps(res, indent=2))
 md = ["# COVERAGE REPORT", "", "Statement coverage of `src/` by `tests/` (measured with `sys.monitoring`, `tools/line_coverage.py`;",
       "coverage.py was not available). Coverage is one indicator only; it does not show that assertions are strong —",
       "see the mutation-testing results in VERIFICATION_REPORT.md.", "",
@@ -48,5 +51,5 @@ md = ["# COVERAGE REPORT", "", "Statement coverage of `src/` by `tests/` (measur
 for r in rows:
     miss = ", ".join(map(str, r["missing"][:25])) + (" …" if len(r["missing"]) > 25 else "")
     md.append(f"| {r['file']} | {r['statements']} | {r['covered']} | {r['percent']} | {miss} |")
-(ROOT / "reports" / "COVERAGE_REPORT.md").write_text("\n".join(md) + "\n")
+(OUT / "COVERAGE_REPORT.md").write_text("\n".join(md) + "\n")
 print(res["total_percent"], [ (r["file"], r["percent"]) for r in rows])

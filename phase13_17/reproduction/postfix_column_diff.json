@@ -1,0 +1,65 @@
+{
+ "E10_robustness.csv": "IDENTICAL",
+ "E1_noise_vs_dfr.csv": {
+  "abs_err_bound": {
+   "rows_differing": 8,
+   "max_rel_diff": 0.8495873471329523,
+   "nan_pattern_equal": true
+  }
+ },
+ "E2_dimension_threshold.csv": {
+  "abs_err_bound": {
+   "rows_differing": 3,
+   "max_rel_diff": 0.8614984410570735,
+   "nan_pattern_equal": true
+  }
+ },
+ "E3a_modulus_fixed_noise.csv": "IDENTICAL",
+ "E3b_modulus_fixed_ratio.csv": "IDENTICAL",
+ "E4_distribution_comparison.csv": {
+  "abs_err_bound": {
+   "rows_differing": 60,
+   "max_rel_diff": 0.8462104162293169,
+   "nan_pattern_equal": true
+  }
+ },
+ "E5_exact_vs_approx.csv": {
+  "abs_err_bound": {
+   "rows_differing": 38,
+   "max_rel_diff": 0.8495873471329523,
+   "nan_pattern_equal": true
+  }
+ },
+ "E5_per_key.csv": "IDENTICAL",
+ "E5_per_key_checks.csv": "IDENTICAL",
+ "E6_importance_sampling.csv": {
+  "estimate": {
+   "rows_differing": 365,
+   "max_rel_diff": 4.6919057584169125e-15,
+   "nan_pattern_equal": true
+  },
+  "std_error": {
+   "rows_differing": 373,
+   "max_rel_diff": 4.360112949955632e-15,
+   "nan_pattern_equal": true
+  },
+  "rel_error": {
+   "rows_differing": 10,
+   "max_rel_diff": 1.5425640625472186e-14,
+   "nan_pattern_equal": true
+  },
+  "ess": {
+   "rows_differing": 298,
+   "max_rel_diff": 1.2319314391780782e-15,
+   "nan_pattern_equal": true
+  },
+  "per_sample_var_IS": {
+   "rows_differing": 371,
+   "max_rel_diff": 8.824780091555193e-15,
+   "nan_pattern_equal": true
+  }
+ },
+ "E7_lattice_geometry.csv": "IDENTICAL",
+ "E8_ntt_benchmark.csv": "IDENTICAL",
+ "E9_module_lwe_demo.csv": "IDENTICAL"
+}

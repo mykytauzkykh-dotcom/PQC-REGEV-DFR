@@ -1,0 +1,53 @@
+{
+  "generated": "2026-12-01T18:09:34+02:00",
+  "git_commit": "e23ecb09ddfdeded15b54eae2a4c0092afb22fa6",
+  "command": "python3 -m pytest -q tests INDEPENDENT_REFERENCE_IMPLEMENTATION",
+  "pytest_exit_code": 0,
+  "seconds": 29.1,
+  "collected": 806,
+  "passed": 806,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "skipped_counted_as_passed": false,
+  "per_module": {
+    "tests": {
+      "tests": 526,
+      "failed": 0,
+      "skipped": 0
+    },
+    "INDEPENDENT_REFERENCE_IMPLEMENTATION": {
+      "tests": 280,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "coverage_src_percent": 96.2,
+  "coverage_note": "line coverage of src/ via sys.monitoring (tools/line_coverage.py)",
+  "mutation": {
+    "round1_full_run": {
+      "non_equivalent": 36,
+      "killed": 33,
+      "score": 0.9166666666666666,
+      "survivors": [
+        "zero-failure: unstable legacy form restored",
+        "gamma_n too small",
+        "error recurrence: no doubling (the P13-07 defect)"
+      ],
+      "file": "reports/mutation_results_phase15.json"
+    },
+    "round2_after_test_fixes": {
+      "rerun_mutants": 3,
+      "killed": 3,
+      "file": "reports/mutation_results_phase15_rerun.json"
+    },
+    "final_killed_non_equivalent": "36/36 (1 equivalent control mutant survives by design)"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 2
+  }
+}

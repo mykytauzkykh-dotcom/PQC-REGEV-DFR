@@ -14,15 +14,30 @@ For Regev's one-bit LWE encryption the decryption-failure rate (DFR) can be comp
 We use that as ground truth to measure how accurate the normal approximation, a saddlepoint approximation, Hoeffding
 and Chernoff bounds, direct Monte Carlo and importance sampling are — and where they fail.
 
-## Main findings (toy parameters only)
-- Exact decoding regions for every q ≥ 4 and an exact perfect-correctness threshold **mB ≤ ⌊(q−2)/4⌋** (proved; checked exhaustively).
+## Main findings (toy parameters only; revised after the Phase-13 external audit)
+- Exact decoding regions for every q ≥ 4 (asymmetric only for q ≡ 1 mod 4) and the perfect-correctness threshold
+  **mB ≤ ⌊(q−2)/4⌋**: sufficient for every noise law, and necessary when the noise support is the whole interval [−B, B]
+  (counterexample otherwise: support {−4, 0, 4}, q = 4).
 - The DFR does not depend on n, A or s — only on the error law, m and q.
-- Saddlepoint approximation: within 10 % at 94.6 % of 129 points, but up to 61 % off just above the threshold, where
-  the normal approximation is off by up to 10 orders of magnitude.
-- Hoeffding bounds: up to 158 orders of magnitude loose; Chernoff: at most a factor ≈ 41.
+- On 131 configurations with positive DFR: Lugannani–Rice with Daniels' continuity corrections (CC1/CC2) is within 10 %
+  everywhere; the hybrid variant of the first draft was within 10 % at 93.1 % and off by a factor 5 at the worst point.
+  Just above the threshold the normal approximation is off by up to 199 orders of magnitude.
+- Hoeffding bounds: up to 635 orders of magnitude loose; Chernoff: at most a factor ≈ 41.
+- All 118 float64 DFR values were certified with integer interval arithmetic (none changed).
 - Importance sampling (two-sided tilting): coverage 0.9475 over 400 intervals; variance reductions up to 7·10¹³.
-- The average DFR is dominated by rare weak keys (median key > 17 orders of magnitude better than the average for CBD(1)).
-- Pre-registered hypotheses: H0, H2a, H2b, H6 supported; H1, H4 partially; **H3, H5 refuted** (reported openly).
+- Per-key DFR (exact law): for CBD(1) the mean exceeds the median by 10^17.6; the mean of 1000 sampled keys typically
+  underestimates it by a factor between 21 and 3.4·10⁵.
+- Pre-registered hypotheses (unchanged): H0, H2a, H2b, H6 supported; H1, H4 partially; **H3, H5 refuted** — four of seven
+  refuted or partial.
+- Status: no independent human review; nothing published. See `PUBLICATION_READINESS_REPORT.md`, `REMAINING_BLOCKERS.md`.
+
+## Phases 13–17 deliverables
+`PHASE13_EXTERNAL_AUDIT_RESPONSE.md`, `PHASE13_NUMERICAL_VERIFICATION.md`, `PHASE14_LITERATURE_REVIEW.md`,
+`SCIENTIFIC_NOVELTY_MATRIX.md`, `PHASE15_REPRODUCIBILITY_REPORT.md`, `INDEPENDENT_REFERENCE_IMPLEMENTATION/`,
+`FINAL_TEST_RESULTS.json`, `MUTATION_TESTING_REPORT.md`, `NUMERICAL_ERROR_CERTIFICATION.md`, `PER_KEY_DFR_ANALYSIS.md`,
+`REVISED_HYPOTHESIS_RESULTS.md`, `REVISED_MANUSCRIPT.tex/.pdf/.docx`, `AUTHOR_GUIDE_UK.md`, `AUTHOR_GUIDE_EN.md`,
+`AI_USE_DISCLOSURE.md`, `AUTHOR_CONTRIBUTION_CHECKLIST.md`, `PUBLICATION_READINESS_REPORT.md`, `REMAINING_BLOCKERS.md`,
+`CHANGELOG.md`, `SHA256SUMS.txt`. Working files of these phases are in `phase13_17/`.
 
 ## Repository map
 | Path | Content |
@@ -32,7 +47,7 @@ and Chernoff bounds, direct Monte Carlo and importance sampling are — and wher
 | `theory/` | foundations, theorems and proofs, `DERIVATIONS.tex/.pdf`, assumptions |
 | `src/` | research code (exact/float DFR, approximations, MC, IS, NTT, LWE, statistics) |
 | `reference/` | independent reference implementations (brute force, pure Python) |
-| `tests/` | 76 tests (unit, property, differential, exhaustive) |
+| `tests/` | unit, property, differential, exhaustive and Phase-13 regression tests |
 | `experiments/` | experiment runner E1–E10, analysis, diagnostic D1 |
 | `data/raw` · `data/processed` · `data/metadata` | write-once raw data, derived tables, seeds/commits/checksums |
 | `figures/` | 11 figures × PNG/SVG/PDF + generator script |
@@ -45,7 +60,8 @@ and Chernoff bounds, direct Monte Carlo and importance sampling are — and wher
 ## Quick start
 ```bash
 python3 -m pip install -r requirements.txt
-make test                 # 76 tests, ~10 s
+make test                 # test suite (~1 min)
+python3 -m pytest -q INDEPENDENT_REFERENCE_IMPLEMENTATION   # differential tests vs the independent reference
 make experiments-key      # reproduce E1, E2, E4, E5 into data_reproduced/ and compare (~6 min)
 make analysis figures     # statistics and figures from data/raw
 make paper                # manuscript PDF (needs LaTeX)

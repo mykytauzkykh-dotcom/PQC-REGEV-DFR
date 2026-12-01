@@ -87,3 +87,53 @@ def test_certified_chernoff_is_upper_bound():
     for th in (0.1, 0.3, 0.6):
         ub = C.log_chernoff_certified(e, m, a, th)
         assert math.log(tail) <= float(ub)
+
+
+def test_rounded_gaussian_interval_and_phi():
+    """Covers the rounded-Gaussian bracket and the decimal normal CDF (both series and continued fraction)."""
+    from decimal import Decimal
+    from scipy.stats import norm
+    for x in (0.3, -1.7, 5.9, 6.5, 9.0, -8.0):
+        v = float(C._phi_decimal(Decimal(repr(x)), 50))
+        assert v == pytest.approx(float(norm.cdf(x)), rel=1e-12, abs=1e-300) or abs(v - norm.cdf(x)) < 1e-15
+    e = nd.rounded_gaussian(1.2)
+    iv = C.interval_dfr(e, 48, 41, prec=128)
+    v = ep.dfr_float(e, 48, 41)[0]
+    assert float(iv["lower"]) * (1 - 1e-11) <= v <= float(iv["upper"]) * (1 + 1e-11)
+    assert C.measured_pmf_eps(e) < 1e-12
+
+
+def test_float_certified_gaussian_brackets_interval():
+    e = nd.discrete_gaussian(2.0)
+    fl = C.float_dfr_certified(e, 96, 83)
+    iv = C.interval_dfr(e, 96, 83, prec=128)
+    assert fl["lower"] <= float(iv["lower"]) and float(iv["upper"]) <= fl["upper"]
+
+
+def test_gamma_domain_and_power_validation():
+    with pytest.raises(ValueError):
+        C.gamma(2 ** 60)
+    with pytest.raises(ValueError):
+        C.float_power_certified(C.per_term_array(nd.cbd(1), C.U, 0.0), 0)
+    with pytest.raises(ValueError):
+        C.gaussian_pmf_bracket("laplace", 1.0)
+
+
+def test_gamma_exact_formula():
+    """Kills the mutant gamma_n = n u (mutation round 1 survivor)."""
+    for n in (1, 10, 10 ** 6, 10 ** 9):
+        nu = n * C.U
+        assert C.gamma(n) == nu / (1 - nu)
+        assert C.gamma(n) > nu
+
+
+def test_squaring_doubles_relative_error_exactly():
+    """Kills the mutant 'no doubling' (mutation round 1 survivor): a length-1 array has n = 1 at every level, so the
+    rounding term is tiny and the input error eps0 must propagate as (1+eps0)^m - 1 ~ m*eps0."""
+    import numpy as np
+    eps0 = 1e-10
+    A = C.ApproxArray(np.array([0.5]), 0, eps0, 0.0, 1.0)
+    for m in (2, 16, 1024):
+        e = C.float_power_certified(A, m).eps
+        assert e >= (1 + eps0) ** m - 1 - 1e-15
+        assert e <= (1 + eps0) ** m * (1 + C.gamma(2)) ** m - 1 + 1e-15

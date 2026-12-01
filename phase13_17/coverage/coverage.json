@@ -1,0 +1,150 @@
+{
+  "pytest_exit_code": 0,
+  "total_statements": 956,
+  "total_covered": 920,
+  "total_percent": 96.2,
+  "files": [
+    {
+      "file": "src/__init__.py",
+      "statements": 2,
+      "covered": 2,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/analytical_bounds.py",
+      "statements": 82,
+      "covered": 74,
+      "percent": 90.2,
+      "missing": [
+        67,
+        70,
+        76,
+        94,
+        104,
+        106,
+        111,
+        145
+      ]
+    },
+    {
+      "file": "src/certified.py",
+      "statements": 190,
+      "covered": 185,
+      "percent": 97.4,
+      "missing": [
+        139,
+        148,
+        155,
+        175,
+        329
+      ]
+    },
+    {
+      "file": "src/exact_probability.py",
+      "statements": 120,
+      "covered": 120,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/lattice_geometry.py",
+      "statements": 16,
+      "covered": 16,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/lwe.py",
+      "statements": 82,
+      "covered": 79,
+      "percent": 96.3,
+      "missing": [
+        64,
+        95,
+        109
+      ]
+    },
+    {
+      "file": "src/modular_arithmetic.py",
+      "statements": 43,
+      "covered": 39,
+      "percent": 90.7,
+      "missing": [
+        41,
+        47,
+        53,
+        62
+      ]
+    },
+    {
+      "file": "src/monte_carlo.py",
+      "statements": 31,
+      "covered": 31,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/noise_distributions.py",
+      "statements": 73,
+      "covered": 68,
+      "percent": 93.2,
+      "missing": [
+        48,
+        74,
+        93,
+        133,
+        160
+      ]
+    },
+    {
+      "file": "src/ntt.py",
+      "statements": 80,
+      "covered": 78,
+      "percent": 97.5,
+      "missing": [
+        31,
+        92
+      ]
+    },
+    {
+      "file": "src/polynomial_arithmetic.py",
+      "statements": 32,
+      "covered": 32,
+      "percent": 100.0,
+      "missing": []
+    },
+    {
+      "file": "src/rare_event.py",
+      "statements": 55,
+      "covered": 54,
+      "percent": 98.2,
+      "missing": [
+        92
+      ]
+    },
+    {
+      "file": "src/saddlepoint.py",
+      "statements": 116,
+      "covered": 108,
+      "percent": 93.1,
+      "missing": [
+        60,
+        74,
+        113,
+        115,
+        130,
+        131,
+        133,
+        138
+      ]
+    },
+    {
+      "file": "src/statistics.py",
+      "statements": 34,
+      "covered": 34,
+      "percent": 100.0,
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "mutants": [
+    {
+      "file": "lwe.py",
+      "description": "tie rule flipped",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "vectorised tie rule flipped",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "region bound off by one",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "threshold formula wrong",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "wrong encoding of bit 1",
+      "killed": true
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "per-term law: wrong mass at 0",
+      "killed": true
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "EQUIVALENT mutant (control)",
+      "killed": false
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "CBD denominator wrong",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "mu=1 failure set shifted the wrong way",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "missing factor 1/2 over mu",
+      "killed": true
+    },
+    {
+      "file": "exact_probability.py",
+      "description": "per-key DP drift",
+      "killed": true
+    },
+    {
+      "file": "analytical_bounds.py",
+      "description": "Hoeffding constant wrong (bound invalid)",
+      "killed": true
+    },
+    {
+      "file": "analytical_bounds.py",
+      "description": "continuity correction sign",
+      "killed": true
+    },
+    {
+      "file": "rare_event.py",
+      "description": "IS weight biased by 5%",
+      "killed": true
+    },
+    {
+      "file": "statistics.py",
+      "description": "Clopper-Pearson upper quantile wrong",
+      "killed": true
+    },
+    {
+      "file": "statistics.py",
+      "description": "zero-failure bound wrong",
+      "killed": true
+    },
+    {
+      "file": "statistics.py",
+      "description": "zero-failure: unstable legacy form restored",
+      "killed": false
+    },
+    {
+      "file": "statistics.py",
+      "description": "conf validation weakened",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "gamma_n too small",
+      "killed": false
+    },
+    {
+      "file": "certified.py",
+      "description": "error recurrence: no doubling (the P13-07 defect)",
+      "killed": false
+    },
+    {
+      "file": "certified.py",
+      "description": "upper bracket rounded down",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "lower bracket rounded up",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "truncation term dropped from upper bound",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "interval per-term law wrong at 0",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "CC1 u replaced by continuous u",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "CC2 u replaced by continuous u",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "CC1 solved at a-1/2",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "span check disabled",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "interval probability ignores upper end",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "log bound halved (invalid bound)",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "perfect-correctness check ignores mu=1",
+      "killed": true
+    },
+    {
+      "file": "rare_event.py",
+      "description": "Kish ESS computed from integrand (P13-10 defect)",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "butterfly sign",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "negacyclic untwist wrong",
+      "killed": true
+    },
+    {
+      "file": "ntt.py",
+      "description": "base multiplication gamma sign",
+      "killed": true
+    },
+    {
+      "file": "polynomial_arithmetic.py",
+      "description": "negacyclic -> cyclic",
+      "killed": true
+    },
+    {
+      "file": "modular_arithmetic.py",
+      "description": "centred representative boundary",
+      "killed": true
+    }
+  ],
+  "non_equivalent": 36,
+  "killed_non_equivalent": 33,
+  "mutation_score": 0.9166666666666666
+}

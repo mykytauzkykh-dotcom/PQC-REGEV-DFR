@@ -81,7 +81,7 @@ def test_saddlepoint_rejects_degenerate_and_span():
 
 # P13-12: stable zero-failure bound and conf validation
 def test_zero_failure_stable_and_validated():
-    assert st.zero_failure_upper(10 ** 18) == pytest.approx(-math.log(0.05) / 1e18, rel=1e-9)
+    assert st.zero_failure_upper(10 ** 18) == pytest.approx(-math.log(0.05) / 1e18, rel=1e-9, abs=0.0)  # abs=0: approx defaults to abs=1e-12 (survivor found by mutation testing)
     for bad in (0.0, 1.0, -0.1, 1.5):
         with pytest.raises(ValueError):
             st.zero_failure_upper(10, bad)
@@ -126,3 +126,37 @@ def test_per_key_invariance_lemma():
 def test_wilson_boundaries_exact(n):
     assert st.wilson(0, n)[0] == 0.0
     assert st.wilson(n, n)[1] == 1.0
+
+
+@pytest.mark.parametrize("e,m,q", [(nd.uniform(2), 64, 101), (nd.cbd(3), 48, 61), (nd.cbd(1), 40, 23)])
+def test_log_domain_methods_consistent_with_exact(e, m, q):
+    ex = ep.dfr_exact(e, m, q)
+    lex = math.log(ex.numerator) - math.log(ex.denominator)
+    for meth in ("lr_cc1", "lr_cc2", "spmf", "lr_hybrid"):
+        assert abs(SP.log_dfr_approx(meth, e, m, q) - lex) < 0.2
+    for b in ("chernoff", "hoeffding"):
+        assert SP.log_dfr_bound(b, e, m, q) >= lex - 1e-9
+    # wrap-around and near-mean branches: q small relative to sd
+    assert math.isfinite(SP.log_dfr_approx("lr_cc2", nd.cbd(4), 256, 13))
+    assert math.isfinite(SP.log_dfr_approx("normal", nd.cbd(4), 256, 13))
+
+
+def test_lr_tail_at_support_edge():
+    from src.analytical_bounds import CGF
+    X = nd.per_term(nd.cbd(1))
+    cgf = CGF(X)
+    sd = math.sqrt(float(X.variance()) * 8)
+    assert SP.log_lr_tail(cgf, 8, 9, "lr_cc1", sd) == float("-inf")        # beyond mB
+    exact_atom = 8 * math.log(float(X.pmf_float()[-1]))
+    assert SP.log_lr_tail(cgf, 8, 8, "lr_cc1", sd) == pytest.approx(exact_atom)
+    with pytest.raises(ValueError):
+        SP.log_lr_tail(cgf, 8, 5, "nonsense", sd)
+    with pytest.raises(ValueError):
+        SP.tail_logfn("nonsense", X, 8)
+
+
+def test_spmf_terms_are_symmetric_normalisable():
+    from src.analytical_bounds import CGF
+    X = nd.per_term(nd.cbd(2))
+    lp = SP.log_spmf_terms(CGF(X), 16, 32)
+    assert np.isfinite(lp[:32]).all() and lp[0] > lp[10]

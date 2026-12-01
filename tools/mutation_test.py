@@ -45,8 +45,11 @@ MUTANTS = [
  ("polynomial_arithmetic.py", "c[k - n] -= ai * b[j]", "c[k - n] += ai * b[j]", "negacyclic -> cyclic"),
  ("modular_arithmetic.py", "return r - q if r > q // 2 else r", "return r - q if r >= q // 2 else r", "centred representative boundary"),
 ]
+ONLY = sys.argv[1:]          # optional description substrings: re-run only these mutants
 res = []
 for f, old, new, desc in MUTANTS:
+    if ONLY and not any(o in desc for o in ONLY):
+        continue
     p = ROOT / "src" / f; orig = p.read_text()
     assert old in orig, (f, old)
     try:
@@ -60,6 +63,6 @@ for f, old, new, desc in MUTANTS:
     print(("KILLED  " if killed else "SURVIVED"), f, desc, flush=True)
 nonequiv = [r for r in res if "EQUIVALENT" not in r["description"]]
 score = sum(r["killed"] for r in nonequiv) / len(nonequiv)
-(ROOT / "reports" / "mutation_results_phase15.json").write_text(json.dumps({"mutants": res, "non_equivalent": len(nonequiv),
+(ROOT / "reports" / ("mutation_results_phase15_rerun.json" if ONLY else "mutation_results_phase15.json")).write_text(json.dumps({"mutants": res, "non_equivalent": len(nonequiv),
     "killed_non_equivalent": sum(r["killed"] for r in nonequiv), "mutation_score": score}, indent=2))
 print("score", score)

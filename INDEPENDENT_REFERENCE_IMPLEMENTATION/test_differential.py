@@ -105,9 +105,9 @@ def test_clopper_pearson(k, n):
     assert a[0] == pytest.approx(b[0], abs=1e-9) and a[1] == pytest.approx(b[1], abs=1e-9)
 
 
-@pytest.mark.parametrize("n", [1, 10, 1000, 10 ** 6, 10 ** 9, 10 ** 12])
+@pytest.mark.parametrize("n", [1, 10, 1000, 10 ** 6, 10 ** 9, 10 ** 12, 10 ** 17, 10 ** 18])
 def test_zero_failure(n):
-    assert st.zero_failure_upper(n) == pytest.approx(R.zero_failure_upper(n), rel=1e-9)
+    assert st.zero_failure_upper(n) == pytest.approx(R.zero_failure_upper(n), rel=1e-9, abs=0.0)
 
 
 def test_dgauss_decimal_vs_production():

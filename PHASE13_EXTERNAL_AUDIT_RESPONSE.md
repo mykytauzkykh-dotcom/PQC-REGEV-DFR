@@ -64,6 +64,9 @@ The repository has no remote; protocol and hypotheses were frozen in a **local**
 not three. (H2b's growth law is also marked inconclusive; it is counted under H2, which is supported by its criterion.) Corrected in the revised abstract, the manuscript and both author guides. H3 is not changed.
 
 ## P13-06 — threshold "iff" (confirmed)
+Where the defect is: Theorem 3.5 in `theory/THEOREMS_AND_PROOFS.md` and in the manuscript already stated the converse
+with the assumption χ(k) > 0 for |k| ≤ B; the unqualified "iff" appears in the H0 label of the hypothesis table, in the
+README and in the first-draft abstract. Those short forms were wrong without the assumption.
 Sufficiency (mB ≤ M* ⇒ perfect correctness) holds for every support. The converse needs an assumption.
 Counterexample: e ∈ {−4, 0, 4}, q = 4: every attainable sum is ≡ 0 (mod 4), so DFR = 0 although mB > M* = 0
 (12 such cases for {−B,0,B}, 13 for {0,B}, none for the full interval [−B, B] in the exhaustive search).

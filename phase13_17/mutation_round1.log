@@ -1,0 +1,38 @@
+KILLED   lwe.py tie rule flipped
+KILLED   lwe.py vectorised tie rule flipped
+KILLED   lwe.py region bound off by one
+KILLED   lwe.py threshold formula wrong
+KILLED   lwe.py wrong encoding of bit 1
+KILLED   noise_distributions.py per-term law: wrong mass at 0
+SURVIVED noise_distributions.py EQUIVALENT mutant (control)
+KILLED   noise_distributions.py CBD denominator wrong
+KILLED   exact_probability.py mu=1 failure set shifted the wrong way
+KILLED   exact_probability.py missing factor 1/2 over mu
+KILLED   exact_probability.py per-key DP drift
+KILLED   analytical_bounds.py Hoeffding constant wrong (bound invalid)
+KILLED   analytical_bounds.py continuity correction sign
+KILLED   rare_event.py IS weight biased by 5%
+KILLED   statistics.py Clopper-Pearson upper quantile wrong
+KILLED   statistics.py zero-failure bound wrong
+SURVIVED statistics.py zero-failure: unstable legacy form restored
+KILLED   statistics.py conf validation weakened
+SURVIVED certified.py gamma_n too small
+SURVIVED certified.py error recurrence: no doubling (the P13-07 defect)
+KILLED   certified.py upper bracket rounded down
+KILLED   certified.py lower bracket rounded up
+KILLED   certified.py truncation term dropped from upper bound
+KILLED   certified.py interval per-term law wrong at 0
+KILLED   saddlepoint.py CC1 u replaced by continuous u
+KILLED   saddlepoint.py CC2 u replaced by continuous u
+KILLED   saddlepoint.py CC1 solved at a-1/2
+KILLED   saddlepoint.py span check disabled
+KILLED   saddlepoint.py interval probability ignores upper end
+KILLED   saddlepoint.py log bound halved (invalid bound)
+KILLED   lwe.py perfect-correctness check ignores mu=1
+KILLED   rare_event.py Kish ESS computed from integrand (P13-10 defect)
+KILLED   ntt.py butterfly sign
+KILLED   ntt.py negacyclic untwist wrong
+KILLED   ntt.py base multiplication gamma sign
+KILLED   polynomial_arithmetic.py negacyclic -> cyclic
+KILLED   modular_arithmetic.py centred representative boundary
+score 0.9166666666666666
