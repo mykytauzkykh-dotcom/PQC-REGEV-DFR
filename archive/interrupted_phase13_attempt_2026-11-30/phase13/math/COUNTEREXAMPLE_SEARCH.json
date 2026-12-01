@@ -1,0 +1,273 @@
+{
+ "generated": "2026-11-30T19:14:33",
+ "checks": [
+  {
+   "check": "decoding_region_lemma",
+   "claim": "Dec_q(x)=0 iff x mod q in {-a0..b0}, a0=ceil(c/2)-1, b0=ceil(h/2)-1",
+   "search_space": "2<=q<=3000, all residues",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "threshold_identity_sufficiency_sharpness",
+   "claim": "M*=ceil(floor(q/2)/2)-1=floor((q-2)/4); |S|<=M* => both bits decode; S=+-(M*+1) breaks one",
+   "search_space": "2<=q<=3000",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "converse_requires_contiguous_support",
+   "claim": "Naive converse 'mB > M* implies DFR > 0' WITHOUT the contiguity assumption",
+   "search_space": "chi uniform on {-2,0,2}, 6<=q<60, 1<=m<12",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "naive_converse_general_supports",
+   "claim": "mB > M* implies DFR > 0 (no further assumption)",
+   "search_space": "all symmetric supports within [-4,4] containing 0 and +-B (15 supports), 4<=q<=40, m<=6: 2608 cases",
+   "counterexamples_found": 6,
+   "status": "COUNTEREXAMPLES FOUND (6): all have mB wrapping past q-a0 (S=mB lands back in C0 mod q)",
+   "details": [
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 1,
+     "mB": 4,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    },
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 2,
+     "mB": 8,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    },
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 3,
+     "mB": 12,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    },
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 4,
+     "mB": 16,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    },
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 5,
+     "mB": 20,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    },
+    {
+     "support": [
+      -4,
+      0,
+      4
+     ],
+     "q": 4,
+     "m": 6,
+     "mB": 24,
+     "M_star": 0,
+     "mB_wraps_into_C0": true
+    }
+   ]
+  },
+  {
+   "check": "degenerate_noise",
+   "claim": "delta_0 noise never fails; constant noise e=+1 (B=1, non-centred) obeys sufficiency (m*B<=M* => 0)",
+   "search_space": "delta_0 (m=10,q=17); delta_1 (m=5,q=17: mB=5>M*=3)",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": [
+    {
+     "delta0_dfr": "0"
+    },
+    {
+     "delta1_m5_q17_dfr": "7/64",
+     "comment": "positive is allowed since mB > M*"
+    }
+   ]
+  },
+  {
+   "check": "exact_formula_incl_wraparound",
+   "claim": "Key-averaged DFR formula (Thm 3.6) equals enumeration, including wrap-around and asymmetric noise",
+   "search_space": "90 configurations: CBD(1), U(-5..5), asymmetric {-1,2}; m<=3; 4<=q<=13",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "normal_always_underestimates_tail",
+   "claim": "P(S>=t) > normal tail for every 1<=t<=mB (a generalisation the manuscript must NOT make)",
+   "search_space": "CBD(eta<=4), m in {2..64}, all t in [1, mB]: 1260 tail points",
+   "counterexamples_found": 1,
+   "status": "COUNTEREXAMPLES FOUND: normal OVERestimates at 1 of 1260 tail points, all at t = mB (the extreme support point); beyond mB it always overestimates (exact tail 0). Underestimation is therefore NOT a general property, only an empirical regularity on the tested grid below the support bound",
+   "details": [
+    {
+     "eta": 1,
+     "m": 64,
+     "t": 64,
+     "t_over_sd": 16.0,
+     "exact": 1.5930919111324523e-58,
+     "normal": 6.388754400538233e-58,
+     "normal_cc": 4.7205453256663433e-57,
+     "cc_also_over": true
+    }
+   ]
+  },
+  {
+   "check": "excess_kurtosis_does_not_imply_heavier_tails",
+   "claim": "Positive excess kurtosis of S implies P(|S|>=t) >= normal tail for all t",
+   "search_space": "same grid as check 6",
+   "counterexamples_found": 1,
+   "status": "FALSE as a general statement: positive excess kurtosis is a 4th-moment property; e.g. any bounded S has zero tail beyond mB while the normal tail is positive",
+   "details": [
+    {
+     "example": {
+      "eta": 1,
+      "m": 64,
+      "t": 64,
+      "t_over_sd": 16.0,
+      "exact": 1.5930919111324523e-58,
+      "normal": 6.388754400538233e-58,
+      "normal_cc": 4.7205453256663433e-57,
+      "cc_also_over": true
+     }
+    }
+   ]
+  },
+  {
+   "check": "hoeffding_chernoff_valid",
+   "claim": "Hoeffding exp(-t^2/(2mB^2)) and Chernoff inf exp(mK-theta t) bound P(S>=t)",
+   "search_space": "CBD(1..3), m in {4,16,64}: 504 points",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "is_likelihood_ratio",
+   "claim": "dP/dQ = e^{mK}/cosh(theta S) <= e^{mK}; E_Q[fL] = E_P[f]",
+   "search_space": "3 configurations, all outcomes enumerated",
+   "counterexamples_found": 0,
+   "status": "no counterexample",
+   "details": []
+  },
+  {
+   "check": "independence_assumption_matters",
+   "claim": "Thm 3.6 needs independent e_i; with fully correlated e_i the DFR differs",
+   "search_space": "q=13, m=4, CBD(1)",
+   "counterexamples_found": 0,
+   "status": "confirmed: assumption is necessary (values differ)",
+   "details": [
+    {
+     "iid_dfr": "7/2048",
+     "correlated_dfr": "1/16",
+     "differ": true
+    }
+   ]
+  },
+  {
+   "check": "decoder_ties",
+   "claim": "Ties |d|_q = |d-h|_q occur only for some q; tie rule (->1) changes regions there",
+   "search_space": "4<=q<200",
+   "counterexamples_found": 0,
+   "status": "informational",
+   "details": [
+    {
+     "q_with_ties_first20": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29
+     ],
+     "count": 147,
+     "pattern": "ties occur iff q is not congruent to 2 mod 4 (tie at x=h/2 when h even; at x=-c/2 when c even)"
+    }
+   ]
+  }
+ ],
+ "small_moduli_note": {
+  "values": [
+   {
+    "q": 2,
+    "M_star": 0
+   },
+   {
+    "q": 3,
+    "M_star": 0
+   },
+   {
+    "q": 4,
+    "M_star": 0
+   },
+   {
+    "q": 5,
+    "M_star": 0
+   },
+   {
+    "q": 6,
+    "M_star": 1
+   },
+   {
+    "q": 7,
+    "M_star": 1
+   }
+  ],
+  "comment": "For q in {2,3,4,5}, M*=0: perfect correctness needs S=0 always (only degenerate noise). The scheme is meaningful only for q>=4 or larger."
+ },
+ "converse_corrected_statement": "If chi(B)>0 (B=max|supp|) and M* < mB < q - a0, then DFR >= 1/2 P(S = mB) > 0; contiguity of the support is NOT needed. Without the upper condition the converse can fail by wrap-around.",
+ "normal_overestimate_summary": {
+  "t_over_sd_min": 16.0,
+  "t_over_sd_max": 16.0
+ }
+}

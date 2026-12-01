@@ -1,0 +1,23 @@
+{
+  "experiment": "E5b",
+  "fixed": {
+    "q": 257,
+    "m": 256,
+    "K": 1000
+  },
+  "description": "Per-key DFR(e) for K random keys, CBD(eta)",
+  "file": "data/raw/E5_per_key.csv",
+  "sha256": "4487b73cb5222099ff770655fa82577e49cd3d241fd3a1d3af54eb6238cb5ed1",
+  "rows": 8000,
+  "root_seed": 20261130,
+  "git_commit": "f45a8c1a53f43cb148e5ca99403eac02e23bc445",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "written_utc": "2026-11-30T17:15:53+00:00"
+}

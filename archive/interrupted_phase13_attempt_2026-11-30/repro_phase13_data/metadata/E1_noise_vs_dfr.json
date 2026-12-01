@@ -1,0 +1,22 @@
+{
+  "experiment": "E1",
+  "fixed": {
+    "q": 257,
+    "m": 256
+  },
+  "description": "DFR vs noise level, CBD(eta) and variance-matched discrete Gaussian",
+  "file": "data/raw/E1_noise_vs_dfr.csv",
+  "sha256": "e11b1b0a0c79e0485609478723ed0a8163c0f1894fabd583b6363e299aad7472",
+  "rows": 16,
+  "root_seed": 20261130,
+  "git_commit": "f45a8c1a53f43cb148e5ca99403eac02e23bc445",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "written_utc": "2026-11-30T17:10:43+00:00"
+}

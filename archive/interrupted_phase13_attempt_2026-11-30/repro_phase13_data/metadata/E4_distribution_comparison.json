@@ -1,0 +1,21 @@
+{
+  "experiment": "E4",
+  "fixed": {
+    "m": 128
+  },
+  "description": "Equal-variance comparison: uniform, CBD, discrete Gaussian, rounded Gaussian",
+  "file": "data/raw/E4_distribution_comparison.csv",
+  "sha256": "302ba4cbb7e91b78e06b9c80a82ef8332a3a036ddab15f667237d075a500710f",
+  "rows": 120,
+  "root_seed": 20261130,
+  "git_commit": "f45a8c1a53f43cb148e5ca99403eac02e23bc445",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "written_utc": "2026-11-30T17:15:03+00:00"
+}
