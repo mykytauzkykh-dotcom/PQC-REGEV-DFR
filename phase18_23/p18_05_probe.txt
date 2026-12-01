@@ -1,0 +1,33 @@
+perfectly_correct m=-3                                  -> RETURNED True
+perfectly_correct m=0                                   -> RETURNED True
+perfectly_correct q=3                                   -> ValueError: q must be >= 4
+perfectly_correct q=17.5                                -> TypeError: q must be an int
+perfectly_correct empty                                 -> ValueError: empty support
+perfectly_correct support 1.5                           -> RETURNED False
+perfectly_correct support nan                           -> ValueError: cannot convert float NaN to integer
+perfectly_correct support inf                           -> OverflowError: cannot convert float infinity to integer
+perfectly_correct m=2.7                                 -> TypeError: 'float' object cannot be interpreted as an integer
+perfectly_correct support 'a'                           -> ValueError: invalid literal for int() with base 10: 'a'
+perfectly_correct m=True                                -> RETURNED True
+dfr_exact m=0                                           -> ValueError: m must be >= 1
+dfr_exact m=-1                                          -> ValueError: m must be >= 1
+dfr_float m=0                                           -> ValueError: m must be >= 1
+dfr_fixed_key_exact empty                               -> RETURNED Fraction(0, 1)
+Distribution negative weight                            -> RETURNED Fraction(1, 162)
+Distribution unnormalised                               -> RETURNED Fraction(1, 20000)
+Distribution float probs nan                            -> KeyError: 's'
+Distribution float probs negative                       -> KeyError: 's'
+cbd(0)                                                  -> ValueError: eta must be >= 1
+cbd(-1)                                                 -> ValueError: eta must be >= 1
+uniform(0)                                              -> RETURNED Distribution(name='uniform', lo=0, weights=(1,), denominator=1, probs=(), exact=True, trunc_
+discrete_gaussian(nan)                                  -> ValueError: cannot convert float NaN to integer
+discrete_gaussian(inf)                                  -> OverflowError: cannot convert float infinity to integer
+wilson nan conf                                         -> ValueError: conf must satisfy 0 < conf < 1
+wilson k=1.5                                            -> RETURNED (np.float64(0.035426943747366296), np.float64(0.4588460161566561))
+zero_failure n=1.5                                      -> RETURNED 0.8642791191702546
+interval_dfr m=0                                        -> AttributeError: 'NoneType' object has no attribute 'lo_w'
+log_chernoff theta=-1 a=-5                              -> RETURNED -3.9815122020495597
+log_chernoff theta=-0.1 a=-5 (true ln P ~ 0)            -> RETURNED -0.48999791909640034
+log_chernoff theta=nan                                  -> ValueError: cannot convert NaN to integer ratio
+log_dfr_bound asymmetric law                            -> RETURNED 0.0
+log_dfr_approx asymmetric law                           -> ValueError: f(a) and f(b) must have different signs

@@ -1,0 +1,24 @@
+{
+ "sigma_float": 21.7718177927338,
+ "Decimal(repr(sigma))": "21.7718177927338",
+ "Decimal(sigma) exact": "21.771817792733799024063046090304851531982421875",
+ "relative_difference": 4.48256991308924e-17,
+ "tau": 297,
+ "entries_where_old_bracket_excludes_rigorous_bracket": 595,
+ "example_entry": 297,
+ "example": {
+  "old_lo": 7.14563103983989e-43,
+  "old_hi": 7.14563103983989e-43,
+  "new_lo": 7.14563103983983e-43,
+  "new_hi": 7.14563103983983e-43
+ },
+ "new_bracket_max_rel_width": 1.634774925323584e-42,
+ "P18_03_example_lower": {
+  "fraction": "1784130865467210272103375205/969567010260452777636494911044",
+  "float_nearest": 0.0018401315706770415,
+  "float_nearest_exceeds_fraction": false,
+  "frac_down": 0.0018401315706770415,
+  "frac_down_ok": true
+ },
+ "P18_03_random_rationals_float_rounds_up_share": 0.49718
+}

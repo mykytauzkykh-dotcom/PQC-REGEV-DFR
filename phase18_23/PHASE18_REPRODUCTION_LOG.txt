@@ -1,0 +1,13 @@
+== Phase 18 baseline 2026-12-01T18:50:39+02:00
+archive sha256 3418e8d073a660a96e5c5cdfb45cd6a4e92125645395eb96a12bcb7b4a23c96d (matches Phase-17 record)
+git fsck: exit 0
+master: f45a8c1a53f43cb148e5ca99403eac02e23bc445
+phases13-17 tip: aa301b0ef6d29cf5cb63a1951cdf029825d42083
+raw data vs metadata sha256: 14 ok, 0 mismatch
+python 3.13.18 numpy 2.5.3 scipy 1.18.1 pandas 3.0.5 matplotlib 3.11.2
+flint: NOT INSTALLED
+gmpy2: NOT INSTALLED
+mpmath: NOT INSTALLED
+sympy: NOT INSTALLED
+hypothesis: NOT INSTALLED
+lean: NOT INSTALLED

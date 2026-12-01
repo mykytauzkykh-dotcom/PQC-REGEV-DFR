@@ -1,0 +1,99 @@
+{
+ "demo": {
+  "(1+u)*(1+u)-1 in float64": 0.0,
+  "exact": "18014398509481985/81129638414606681695789005144064"
+ },
+ "rows": [
+  {
+   "law": "cbd",
+   "params": "1",
+   "m": 64,
+   "eps_exact_recurrence": 6.38378239159486e-14,
+   "eps_float_replay": 7.083222897108499e-14,
+   "float_over_exact": 1.109565217391268,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "1",
+   "m": 256,
+   "eps_exact_recurrence": 3.1252778143203125e-13,
+   "eps_float_replay": 3.4083846855992306e-13,
+   "float_over_exact": 1.0905861456481394,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "1",
+   "m": 1024,
+   "eps_exact_recurrence": 1.477817868079651e-12,
+   "eps_float_replay": 1.5913936834976994e-12,
+   "float_over_exact": 1.076853729996941,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "2",
+   "m": 256,
+   "eps_exact_recurrence": 5.399014568753627e-13,
+   "eps_float_replay": 5.682121440031551e-13,
+   "float_over_exact": 1.0524367674272235,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "2",
+   "m": 573,
+   "eps_exact_recurrence": 1.3191669978604947e-12,
+   "eps_float_replay": 1.38267175486817e-12,
+   "float_over_exact": 1.048140043762974,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "2",
+   "m": 2264,
+   "eps_exact_recurrence": 6.2091443098406034e-12,
+   "eps_float_replay": 6.460387780293786e-12,
+   "float_over_exact": 1.0404634612944972,
+   "float_underestimates": false
+  },
+  {
+   "law": "cbd",
+   "params": "4",
+   "m": 256,
+   "eps_exact_recurrence": 9.946488077621854e-13,
+   "eps_float_replay": 1.0229594948896192e-12,
+   "float_over_exact": 1.028462998101942,
+   "float_underestimates": false
+  },
+  {
+   "law": "uniform",
+   "params": "3",
+   "m": 128,
+   "eps_exact_recurrence": 3.4094949086244555e-13,
+   "eps_float_replay": 3.5504932327512506e-13,
+   "float_over_exact": 1.0413546076194848,
+   "float_underestimates": false
+  },
+  {
+   "law": "dgauss",
+   "params": "1.5",
+   "m": 128,
+   "eps_exact_recurrence": 3.4044624936762543e-12,
+   "eps_float_replay": 3.410383087043556e-12,
+   "float_over_exact": 1.0017390684662555,
+   "float_underestimates": false
+  },
+  {
+   "law": "dgauss",
+   "params": "21.7718177927338",
+   "m": 256,
+   "eps_exact_recurrence": 8.645381727776712e-11,
+   "eps_float_replay": 8.645861804268407e-11,
+   "float_over_exact": 1.0000555298200602,
+   "float_underestimates": false
+  }
+ ],
+ "max_shortfall": -5.552982006018503e-05
+}

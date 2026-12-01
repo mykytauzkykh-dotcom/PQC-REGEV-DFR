@@ -121,10 +121,11 @@ def test_gamma_domain_and_power_validation():
 
 def test_gamma_exact_formula():
     """Kills the mutant gamma_n = n u (mutation round 1 survivor)."""
+    from fractions import Fraction
     for n in (1, 10, 10 ** 6, 10 ** 9):
-        nu = n * C.U
-        assert C.gamma(n) == nu / (1 - nu)
-        assert C.gamma(n) > nu
+        assert C.gamma_frac(n) == Fraction(n, 2 ** 53 - n)          # exact rational (P18-01)
+        assert Fraction(C.gamma(n)) >= C.gamma_frac(n)             # float view is rounded UP
+        assert C.gamma_frac(n) > Fraction(n, 2 ** 53)
 
 
 def test_squaring_doubles_relative_error_exactly():

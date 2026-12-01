@@ -9,6 +9,8 @@ Toy parameters used in this project provide NO security.
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 from typing import Tuple
 
@@ -59,9 +61,20 @@ def perfectly_correct(support, m: int, q: int) -> bool:
     FAILS; this function decides the question exactly by enumerating the attainable residues of
     sum_i r_i e_i mod q (r_i in {0,1}).  Degenerate noise {0} is perfectly correct for every m, q."""
     check_modulus(q, 4)
-    sup = sorted({int(x) for x in support})
-    if not sup:
+    if not isinstance(m, int) or isinstance(m, bool) or m < 1:
+        raise ValueError("m must be an int >= 1")           # P18-05: m < 0 used to return True vacuously
+    vals = list(support)
+    if not vals:
         raise ValueError("empty support")
+    sup = set()
+    for x in vals:
+        if isinstance(x, bool) or not isinstance(x, (int, np.integer)):
+            if isinstance(x, float) and math.isfinite(x) and x.is_integer():
+                x = int(x)
+            else:
+                raise ValueError(f"support values must be integers, got {x!r}")   # 1.5 was silently truncated
+        sup.add(int(x))
+    sup = sorted(sup)
     h = q // 2
     reach = {0}
     for _ in range(m):

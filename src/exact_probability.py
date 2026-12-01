@@ -20,7 +20,7 @@ import numpy as np
 
 from .lwe import correct_region_bounds
 from .modular_arithmetic import check_modulus
-from .noise_distributions import Distribution, per_term
+from .noise_distributions import Distribution, per_term, validate_distribution, check_m
 
 
 # --------------------------------------------------------------------------- failure weights
@@ -88,6 +88,7 @@ def _sum_distribution_exact(X: Distribution, m: int) -> Tuple[int, List[int], in
 def dfr_exact(e: Distribution, m: int, q: int) -> Fraction:
     """Exact key-averaged DFR of Regev's scheme as a Fraction."""
     check_modulus(q, 4)
+    validate_distribution(e); check_m(m)
     lo, w, den = sum_distribution_exact(per_term(e), m)
     fw = failure_weights_mod_q(q)
     num2 = 0  # numerator over 2*den
@@ -124,6 +125,7 @@ def dfr_float(e: Distribution, m: int, q: int) -> Tuple[float, float]:
     IEEE-754 / direct-convolution assumptions.  For a bound that needs no floating-point assumptions use
     ``certified.interval_dfr``.  The legacy value is available as ``dfr_float_legacy_bound``."""
     check_modulus(q, 4)
+    validate_distribution(e); check_m(m)
     from .certified import float_dfr_certified
     c = float_dfr_certified(e, m, q)
     val = c["value"]
@@ -167,9 +169,27 @@ def dfr_fixed_key_float(e_vec: Sequence[int], q: int) -> float:
     return float(np.sum(p * fw[idx]))
 
 
+def _int_vector(e_vec) -> List[int]:
+    """Validate a fixed noise vector: non-empty, integer entries (P18-05: floats were silently truncated)."""
+    out = []
+    for x in e_vec:
+        if isinstance(x, bool):
+            raise ValueError("noise entries must be integers")
+        if isinstance(x, float):
+            if not (x == x and abs(x) != float("inf") and x.is_integer()):
+                raise ValueError(f"noise entries must be integers, got {x!r}")
+        elif not hasattr(x, "__index__"):
+            raise ValueError(f"noise entries must be integers, got {x!r}")
+        out.append(int(x))
+    if not out:
+        raise ValueError("empty noise vector (m >= 1 required)")
+    return out
+
+
 def dfr_fixed_key_exact(e_vec: Sequence[int], q: int) -> Fraction:
     """Exact per-key DFR via integer subset-sum counts (count / 2^m)."""
-    e_vec = [int(x) for x in e_vec]
+    check_modulus(q, 4)
+    e_vec = _int_vector(e_vec)
     counts = {0: 1}
     for x in e_vec:
         new = dict(counts)

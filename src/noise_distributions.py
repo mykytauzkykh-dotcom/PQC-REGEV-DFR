@@ -9,6 +9,8 @@ Educational and research implementation. Not intended for production cryptograph
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 from fractions import Fraction
 from math import comb, exp, sqrt, ceil, log
@@ -87,10 +89,46 @@ class Distribution:
         return idx + self.lo
 
 
+def validate_distribution(e: Distribution, tol: float = 1e-9) -> Distribution:
+    """Validate a law before it enters a DFR computation (Phase 18, P18-05).
+
+    exact laws : integer weights >= 0, positive integer denominator, sum(weights) == denominator (normalised);
+    float laws : finite probabilities >= 0 summing to 1 within `tol` (they are renormalised truncations);
+    both       : at least one point of positive mass and an integer offset.
+    Degenerate laws (a single atom) are VALID here; methods that cannot handle them check separately."""
+    if not isinstance(e, Distribution):
+        raise TypeError("expected a Distribution")
+    if not isinstance(e.lo, (int, np.integer)) or isinstance(e.lo, bool):
+        raise TypeError("lo must be an int")
+    if e.exact:
+        if not isinstance(e.denominator, (int, np.integer)) or e.denominator <= 0:
+            raise ValueError("denominator must be a positive int")
+        if any((not isinstance(w, (int, np.integer))) or isinstance(w, bool) or w < 0 for w in e.weights):
+            raise ValueError("weights must be non-negative ints")
+        if sum(e.weights) != e.denominator:
+            raise ValueError(f"weights sum to {sum(e.weights)}, not the denominator {e.denominator} (unnormalised law)")
+        if not any(e.weights):
+            raise ValueError("law has no mass")
+    else:
+        p = np.asarray(e.probs, dtype=float)
+        if p.size == 0 or not np.all(np.isfinite(p)) or np.any(p < 0):
+            raise ValueError("float probabilities must be finite and non-negative")
+        if abs(float(p.sum()) - 1.0) > tol:
+            raise ValueError("float probabilities must sum to 1")
+    return e
+
+
+def check_m(m) -> int:
+    """m must be a (non-bool) int >= 1."""
+    if not isinstance(m, (int, np.integer)) or isinstance(m, bool) or m < 1:
+        raise ValueError("m must be an int >= 1")
+    return int(m)
+
+
 def uniform(a: int) -> Distribution:
     """Uniform on {-a,...,a}; variance a(a+1)/3."""
-    if a < 0:
-        raise ValueError("a must be >= 0")
+    if not isinstance(a, int) or isinstance(a, bool) or a < 0:
+        raise ValueError("a must be an int >= 0 (a = 0 gives the degenerate law delta_0)")
     return Distribution("uniform", -a, tuple([1] * (2 * a + 1)), 2 * a + 1, params={"a": a})
 
 
@@ -115,8 +153,8 @@ def discrete_gaussian(sigma: float, tail: float = 1e-60) -> Distribution:
 
     `sigma` is the width parameter, NOT the standard deviation (they differ at small sigma).
     tau is chosen so that the (normalised) truncated mass is below `tail`."""
-    if sigma <= 0:
-        raise ValueError("sigma must be > 0")
+    if not (isinstance(sigma, (int, float)) and math.isfinite(sigma) and sigma > 0):
+        raise ValueError("sigma must be a finite number > 0")
     tau = max(1, int(ceil(sigma * sqrt(2 * log(1 / tail)))) + 1)
     xs = np.arange(-tau, tau + 1, dtype=float)
     rho = np.exp(-xs * xs / (2 * sigma * sigma))
@@ -129,8 +167,8 @@ def discrete_gaussian(sigma: float, tail: float = 1e-60) -> Distribution:
 def rounded_gaussian(s: float, tail: float = 1e-60) -> Distribution:
     """Rounded continuous Gaussian: X = round(Y), Y ~ N(0, s^2) (a different model from D_{Z,sigma})."""
     from scipy.stats import norm
-    if s <= 0:
-        raise ValueError("s must be > 0")
+    if not (isinstance(s, (int, float)) and math.isfinite(s) and s > 0):
+        raise ValueError("s must be a finite number > 0")
     tau = max(1, int(ceil(s * sqrt(2 * log(1 / tail)))) + 1)
     k = np.arange(-tau, tau + 1, dtype=float)
     # P(k) = P(k-1/2 <= Y < k+1/2); use survival functions on the positive side for tail accuracy

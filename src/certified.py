@@ -27,54 +27,90 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from decimal import Decimal, getcontext, localcontext, ROUND_FLOOR, ROUND_CEILING
+from decimal import Decimal, getcontext, localcontext, ROUND_FLOOR, ROUND_CEILING, ROUND_HALF_EVEN
 from fractions import Fraction
 from typing import List, Sequence, Tuple
 
 import numpy as np
 
 from .exact_probability import failure_weights_mod_q
-from .noise_distributions import Distribution, per_term
+from .noise_distributions import Distribution, per_term, validate_distribution, check_m
 
 U = 2.0 ** -53            # unit roundoff, binary64
 TINY = 2.0 ** -1074       # smallest subnormal
 
 
-def gamma(n: int) -> float:
-    nu = n * U
-    if nu >= 1:
-        raise ValueError("gamma_n undefined (n u >= 1)")
-    return nu / (1 - nu)
+# =====================================================================================  directed conversions
+def frac_down(x: Fraction) -> float:
+    """Largest float64 <= x (P18-03: float(Fraction) rounds to nearest and may round UP)."""
+    x = Fraction(x)
+    f = float(x)
+    if Fraction(f) > x:
+        f = math.nextafter(f, -math.inf)
+    return f
+
+
+def frac_up(x: Fraction) -> float:
+    """Smallest float64 >= x."""
+    x = Fraction(x)
+    f = float(x)
+    if Fraction(f) < x:
+        f = math.nextafter(f, math.inf)
+    return f
+
+
+def gamma_frac(n: int) -> Fraction:
+    """gamma_n = n u / (1 - n u) with u = 2^-53, as an exact rational (P18-01: no float rounding)."""
+    if n < 0 or n >= 2 ** 53:
+        raise ValueError("gamma_n undefined (need 0 <= n < 2^53)")
+    return Fraction(n, 2 ** 53 - n)
+
+
+U_FRAC = Fraction(1, 2 ** 53)
+TINY_FRAC = Fraction(1, 2 ** 1074)
 
 
 # =====================================================================================  (A) float route
 @dataclass
 class ApproxArray:
+    """float64 array with a RIGOROUS entrywise error model |computed - exact| <= eps*exact + delta.
+    Since Phase 18 (P18-01) eps, delta and mass_bound are exact rationals: the recurrence itself is carried out
+    without rounding, so it cannot under-estimate (in Phase 13-17 it was evaluated in float64)."""
     values: np.ndarray    # float64, non-negative
     lo: int               # support offset
-    eps: float            # entrywise relative error bound
-    delta: float          # entrywise absolute error bound (underflow + propagated)
-    mass_bound: float     # upper bound on the exact total mass of the array
+    eps: Fraction         # entrywise relative error bound
+    delta: Fraction       # entrywise absolute error bound (underflow + propagated)
+    mass_bound: Fraction  # upper bound on the exact total mass of the array
+
+    def __post_init__(self):
+        self.eps, self.delta, self.mass_bound = Fraction(self.eps), Fraction(self.delta), Fraction(self.mass_bound)
 
 
 def _conv_bound(a: ApproxArray, b: ApproxArray) -> ApproxArray:
-    if np.any(a.values < 0) or np.any(b.values < 0):
-        raise ValueError("certified bound requires non-negative arrays")
+    if np.any(a.values < 0) or np.any(b.values < 0) or not (np.all(np.isfinite(a.values)) and np.all(np.isfinite(b.values))):
+        raise ValueError("certified bound requires finite non-negative arrays")
     n = min(len(a.values), len(b.values))
-    g = gamma(n + 1)
+    g = gamma_frac(n)          # each output is a sum of at most n products: n roundings per term suffice
     c = np.convolve(a.values, b.values)
     eps = (1 + a.eps) * (1 + b.eps) * (1 + g) - 1
-    # absolute part: propagated absolute errors times the other array's mass, cross term, and underflow of
-    # each of the n products plus n additions (each contributes at most one subnormal spacing)
+    # absolute part: propagated absolute errors times the other array's mass, cross term; plus underflow:
+    # each of the <= n products may lose at most 2^-1075 (subnormal multiplication); subnormal additions are exact
     delta = (1 + g) * (a.delta * b.mass_bound * (1 + b.eps) + b.delta * a.mass_bound * (1 + a.eps)
-                       + n * a.delta * b.delta) + 2 * n * TINY
+                       + n * a.delta * b.delta + n * TINY_FRAC)
     return ApproxArray(c, a.lo + b.lo, eps, delta, a.mass_bound * b.mass_bound)
 
 
+def gamma(n: int) -> float:
+    """Float view of gamma_n (kept for compatibility; rounded UP)."""
+    if n * U >= 1:
+        raise ValueError("gamma_n undefined (n u >= 1)")
+    return frac_up(gamma_frac(n))
+
+
 def float_power_certified(X: ApproxArray, m: int) -> ApproxArray:
-    """X^(*m) by binary exponentiation with the corrected error recurrence."""
-    if m < 1:
-        raise ValueError("m must be >= 1")
+    """X^(*m) by binary exponentiation with the corrected error recurrence (exact rational bookkeeping)."""
+    if not isinstance(m, int) or isinstance(m, bool) or m < 1:
+        raise ValueError("m must be an int >= 1")
     result = None
     base = X
     k = m
@@ -87,59 +123,56 @@ def float_power_certified(X: ApproxArray, m: int) -> ApproxArray:
     return result
 
 
-def per_term_array(e: Distribution, pmf_eps: float, trunc: float) -> ApproxArray:
-    """Float array for X = r*e with a stated relative error bound of the input pmf."""
+def per_term_array(e: Distribution, pmf_eps, trunc=None) -> ApproxArray:
+    """Float array for X = r*e with a stated relative error bound of the input pmf (float or Fraction)."""
     X = per_term(e)
     v = X.pmf_float()
-    # X = p/2 (exact) + 1/2 at zero (one rounded addition)
-    return ApproxArray(v, X.lo, (1 + pmf_eps) * (1 + U) - 1, 0.0, 1.0 + 1e-15)
+    # X = p/2 (exact unless subnormal) + 1/2 at zero (one rounded addition): relative (1+pmf_eps)(1+u)-1,
+    # plus absolute 2^-1075 for halving a subnormal
+    return ApproxArray(v, X.lo, (1 + Fraction(pmf_eps)) * (1 + U_FRAC) - 1, TINY_FRAC, Fraction(1) + Fraction(pmf_eps) + U_FRAC)
 
 
-def float_dfr_certified(e: Distribution, m: int, q: int, pmf_eps: float = None) -> dict:
-    """float64 DFR with a rigorous (under the stated IEEE/np.convolve assumptions) error interval."""
+def float_dfr_certified(e: Distribution, m: int, q: int, pmf_eps=None) -> dict:
+    """float64 DFR with a rigorous error interval under the stated assumptions (CERTIFICATION_ASSUMPTIONS.md):
+    IEEE-754 binary64 round-to-nearest, every np.convolve / np.sum output is a sum of products in some order.
+    All error bookkeeping is exact rational; the final bounds are converted to float with outward rounding."""
+    validate_distribution(e)
     if pmf_eps is None:
-        pmf_eps = U if e.exact else measured_pmf_eps(e)   # exact: float(Fraction) correctly rounded
-    S = float_power_certified(per_term_array(e, pmf_eps, e.trunc_mass), m)
+        pmf_eps = U_FRAC if e.exact else measured_pmf_eps(e)   # exact: float(Fraction) correctly rounded
+    S = float_power_certified(per_term_array(e, pmf_eps), m)
     fw = np.array([float(x) for x in failure_weights_mod_q(q)])
     idx = (np.arange(len(S.values)) + S.lo) % q
-    terms = S.values * fw[idx]
+    terms = S.values * fw[idx]                        # x0.5 may lose 2^-1075 on subnormals
     val = float(np.sum(terms))
-    gN = gamma(len(terms) + 1)
-    # |val - DFR_trunc| <= (eps + gamma + eps*gamma) * DFR_trunc + len * delta ; DFR_trunc <= val/(1-eps_tot)
+    N = len(terms)
+    gN = gamma_frac(N)
     eps_tot = (1 + S.eps) * (1 + gN) - 1
-    abs_round = eps_tot * val / max(1 - eps_tot, 1e-300) + len(terms) * S.delta * (1 + gN)
-    trunc = m * e.trunc_mass
-    return {"value": val, "lower": max(0.0, val - abs_round), "upper": val + abs_round + trunc,
-            "rel_eps_recurrence": S.eps, "abs_delta_entry": S.delta, "truncation_term": trunc,
-            "method": "float64 + corrected rigorous recurrence (IEEE-754 / direct-convolution assumptions)"}
+    if eps_tot >= 1:
+        raise ValueError("error bound degenerate (eps >= 1)")
+    V = Fraction(val)
+    # |val - DFR_trunc| <= eps_tot * DFR_trunc + (1+gN)*N*(delta + 2^-1075)  and  DFR_trunc <= (V + A)/(1 - eps_tot)
+    A = (1 + gN) * N * (S.delta + TINY_FRAC)
+    abs_round = eps_tot * (V + A) / (1 - eps_tot) + A
+    trunc = 0 if e.exact else m * gaussian_outside_mass_upper(e)
+    lo_f, hi_f = max(Fraction(0), V - abs_round), V + abs_round + trunc
+    return {"value": val, "lower": frac_down(lo_f), "upper": frac_up(hi_f), "lower_exact": lo_f, "upper_exact": hi_f,
+            "rel_eps_recurrence": frac_up(S.eps), "abs_delta_entry": frac_up(S.delta), "truncation_term": frac_up(Fraction(trunc)),
+            "method": "float64 values; exact-rational error recurrence; outward-rounded bounds"}
 
 
-def measured_pmf_eps(e: Distribution, digits: int = 60) -> float:
-    """Relative error bound of the float64 Gaussian pmf, obtained by comparing every entry with a
-    decimal bracket of the *same truncated, renormalised* law (an a-posteriori certificate).
-    A fixed 4u bound is NOT valid: exp of an argument of size t carries relative error ~3tu
-    (found by the Phase-15 differential test)."""
-    kind = e.name
-    width = e.params["sigma"] if kind == "dgauss" else e.params["s"]
-    tau = e.params["tau"]
+def measured_pmf_eps(e: Distribution) -> Fraction:
+    """Rigorous relative error of the float64 Gaussian pmf w.r.t. the truncated-renormalised law, from the
+    directed-rounding bracket (P18-02).  A fixed 4u bound is NOT valid (Phase 15 finding)."""
+    br = gaussian_bracket(e.name, e.params["sigma"] if e.name == "dgauss" else e.params["s"], e.params["tau"])
     pf = e.pmf_float()
-    with localcontext() as ctx:
-        ctx.prec = digits
-        w = Decimal(repr(width))
-        if kind == "dgauss":
-            rho = {x: (-(Decimal(x) ** 2) / (2 * w * w)).exp() for x in range(-tau, tau + 1)}
-        else:
-            rho = {x: _phi_decimal((Decimal(x) + Decimal("0.5")) / w, digits) - _phi_decimal((Decimal(x) - Decimal("0.5")) / w, digits)
-                   for x in range(-tau, tau + 1)}
-        z = sum(rho.values())
-        worst = Decimal(0)
-        for i, x in enumerate(range(-tau, tau + 1)):
-            ref = rho[x] / z
-            if ref == 0:
-                continue
-            worst = max(worst, abs(Decimal(float(pf[i])) - ref) / ref)
-    # safety factor 2 for the decimal computation itself (60 digits, negligible) and rounding of the bound
-    return float(worst) * 2 + 2 * U
+    worst = Fraction(0)
+    for i, x in enumerate(range(-e.params["tau"], e.params["tau"] + 1)):
+        lo, hi = br["trunc_lo"][x], br["trunc_hi"][x]
+        f = Fraction(float(pf[i]))
+        if lo <= 0:
+            raise ValueError("pmf lower bracket is zero; cannot bound the relative error")
+        worst = max(worst, f / lo - 1, 1 - f / hi)
+    return worst
 
 
 def old_level_bound(e: Distribution, m: int, q: int) -> float:
@@ -209,87 +242,226 @@ def _bracket_from_fractions(pmf: dict, prec_bits: int) -> IntervalArray:
     return IntervalArray(L, H, prec_bits, lo)
 
 
-def gaussian_pmf_bracket(kind: str, width: float, tail: float = 1e-40, digits: int = 60) -> Tuple[dict, dict, float]:
-    """Rational lower/upper bounds of a discrete ('dgauss') or rounded ('rgauss') Gaussian pmf on |x|<=tau,
-    and a rigorous upper bound on the mass outside.  Uses decimal arithmetic with directed margins."""
-    tau = max(1, int(math.ceil(width * math.sqrt(2 * math.log(1 / tail)))) + 1)
-    with localcontext() as ctx:
-        ctx.prec = digits
-        w = Decimal(repr(width))
-        margin = Decimal(10) ** (-(digits - 8))
-        if kind == "dgauss":
-            rho = {x: (-(Decimal(x) ** 2) / (2 * w * w)).exp() for x in range(-tau, tau + 1)}
-            z_in = sum(rho.values())
-            # outside mass of rho beyond tau (both sides), x^2 >= t^2 + 2t(x-t), t = tau+1
-            t = Decimal(tau + 1)
-            out = 2 * (-(t * t) / (2 * w * w)).exp() / (1 - (-(t) / (w * w)).exp())
-            p_lo = {x: rho[x] / (z_in + out) * (1 - margin) for x in rho}      # true Z in [z_in, z_in+out]
-            p_hi = {x: rho[x] / z_in * (1 + margin) for x in rho}
-            eps_out = out / z_in * (1 + margin)
-        elif kind == "rgauss":
-            def Phi(x):                          # Phi via erf/erfc series with enough digits
-                return _phi_decimal(x / w, digits)
-            p = {x: Phi(Decimal(x) + Decimal("0.5")) - Phi(Decimal(x) - Decimal("0.5")) for x in range(-tau, tau + 1)}
-            p_lo = {x: v * (1 - margin) - margin for x, v in p.items()}
-            p_lo = {x: max(v, Decimal(0)) for x, v in p_lo.items()}
-            p_hi = {x: v * (1 + margin) + margin for x, v in p.items()}
-            eps_out = 2 * (1 - _phi_decimal((Decimal(tau) + Decimal("0.5")) / w, digits)) * (1 + margin) + margin
+# ----------------------------------------------------------------------------- rigorous decimal brackets (P18-02)
+# Facts about Python's decimal module used here (General Decimal Arithmetic specification, libmpdec):
+#  (D1) +, -, *, / are correctly rounded in the context's precision and rounding mode (ROUND_FLOOR/ROUND_CEILING
+#       therefore give one-sided results);
+#  (D2) exp, ln and sqrt are correctly rounded with ROUND_HALF_EVEN whatever the context rounding, so the true value
+#       lies within (1 +- 10^(1-p)) of the result; we widen by that factor;
+#  (D3) Decimal(float) and Fraction(Decimal) are exact conversions.
+DPREC = 80
+
+
+def _C(rnd, prec=DPREC):
+    from decimal import Context
+    return Context(prec=prec, rounding=rnd)
+
+
+def _widen(c: Decimal, prec=DPREC):
+    """[lo, hi] containing the true value of a correctly-rounded (half-even) transcendental result c >= 0."""
+    r = Decimal(10) ** (1 - prec)
+    return _C(ROUND_FLOOR, prec).multiply(c, 1 - r), _C(ROUND_CEILING, prec).multiply(c, 1 + r)
+
+
+def _exp_neg_bracket(a_lo: Decimal, a_hi: Decimal, prec=DPREC):
+    """[lo, hi] with lo <= exp(-a) <= hi for every a in [a_lo, a_hi] (a_lo <= a_hi)."""
+    with localcontext(_C(ROUND_HALF_EVEN, prec)):
+        e_hi_arg = (-a_hi).exp()
+        e_lo_arg = (-a_lo).exp()
+    return _widen(e_hi_arg, prec)[0], _widen(e_lo_arg, prec)[1]
+
+
+def dgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+    """Rigorous brackets for D_{Z,sigma} with sigma = the float `width` EXACTLY (Decimal(width), not repr:
+    the Phase-13 code used repr(width), i.e. a slightly different sigma - P18-02)."""
+    F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
+    w = Decimal(width)                                  # exact (D3)
+    tw2_lo, tw2_hi = F.multiply(2, F.multiply(w, w)), Cc.multiply(2, Cc.multiply(w, w))
+    rho_lo, rho_hi = {}, {}
+    for x in range(-tau, tau + 1):
+        x2 = Decimal(x * x)
+        a_lo, a_hi = F.divide(x2, tw2_hi), Cc.divide(x2, tw2_lo)
+        rho_lo[x], rho_hi[x] = _exp_neg_bracket(a_lo, a_hi, prec)
+    # one-sided tail: sum_{x>=t} exp(-x^2/2w^2) <= exp(-t^2/2w^2) / (1 - exp(-t/w^2)),  t = tau+1
+    t = Decimal(tau + 1)
+    num_hi = _exp_neg_bracket(F.divide(t * t, tw2_hi), Cc.divide(t * t, tw2_lo), prec)[1]
+    w2_lo, w2_hi = F.multiply(w, w), Cc.multiply(w, w)
+    q_hi = _exp_neg_bracket(F.divide(t, w2_hi), Cc.divide(t, w2_lo), prec)[1]
+    den_lo = F.subtract(1, q_hi)
+    if den_lo <= 0:
+        raise ValueError("tail bound degenerate")
+    tail2_hi = Cc.multiply(2, Cc.divide(num_hi, den_lo))
+    z_lo = Decimal(0); z_hi = Decimal(0)
+    for x in rho_lo:
+        z_lo = F.add(z_lo, rho_lo[x]); z_hi = Cc.add(z_hi, rho_hi[x])
+    out = {"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}
+    return _finish_bracket(out, prec)
+
+
+def _finish_bracket(br: dict, prec) -> dict:
+    F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
+    zl, zh, t2 = br["z_in_lo"], br["z_in_hi"], br["tail2_hi"]
+    ztot_hi = Cc.add(zh, t2)
+    fr = Fraction
+    br["untrunc_lo"] = {x: fr(F.divide(v, ztot_hi)) for x, v in br["rho_lo"].items()}
+    br["untrunc_hi"] = {x: fr(Cc.divide(v, zl)) for x, v in br["rho_hi"].items()}
+    br["trunc_lo"] = {x: fr(F.divide(v, zh)) for x, v in br["rho_lo"].items()}
+    br["trunc_hi"] = {x: fr(Cc.divide(v, zl)) for x, v in br["rho_hi"].items()}
+    br["eps_out_hi"] = fr(Cc.divide(t2, zl))           # outside mass of the normalised law (Z >= Z_in)
+    return br
+
+
+def _pi_bracket(prec):
+    """pi by Machin: pi = 16 atan(1/5) - 4 atan(1/239); alternating-series remainders bound the truncation,
+    rounding is tracked by a generous allowance of 10*K ulps."""
+    with localcontext(_C(ROUND_HALF_EVEN, prec + 20)):
+        def atan_inv(n):
+            x = Decimal(1) / n; x2 = x * x; s = x; t = x; k = 1; cnt = 0
+            while True:
+                t = -t * x2; k += 2; add = t / k; s += add; cnt += 1
+                if abs(add) < Decimal(10) ** (-(prec + 15)):
+                    return s, abs(add), cnt
+        s5, r5, c5 = atan_inv(5); s239, r239, c239 = atan_inv(239)
+        pi = 16 * s5 - 4 * s239
+        err = 16 * r5 + 4 * r239 + Decimal(10) ** (-(prec + 15)) * 10 * (c5 + c239 + 10)
+        return pi - err, pi + err
+
+
+def _erfc_bracket(y: Decimal, prec=DPREC):
+    """[lo, hi] containing erfc(y) for y >= 0 given exactly as a Decimal.
+    y <= 6 : erfc = 1 - (2/sqrt(pi)) sum_k (-1)^k y^(2k+1)/(k!(2k+1)); the sum is stopped only after the terms decrease
+             monotonically (k > y^2), so the alternating-series remainder is <= the first omitted term; rounding errors
+             are bounded by (number of operations) * ulp of the largest partial quantity (allowance below).
+    y > 6  : Laplace continued fraction erfc(y) = exp(-y^2)/sqrt(pi) / (y + (1/2)/(y + 1/(y + (3/2)/(y + ...)))); for a
+             continued fraction with positive partial numerators, successive truncations bracket the value; backward
+             evaluation is relatively stable (relative error <= 2 per level), allowance 4N ulps."""
+    P = prec + 40
+    pi_lo, pi_hi = _pi_bracket(P)
+    with localcontext(_C(ROUND_HALF_EVEN, P)):
+        sp_lo, sp_hi = _widen(pi_lo.sqrt(), P)[0], _widen(pi_hi.sqrt(), P)[1]
+        r = Decimal(10) ** (1 - P)
+        if y <= 6:
+            y2 = y * y; term = y; s = y; k = 0; big = abs(y); nops = 0
+            while True:
+                k += 1
+                term = term * (-y2) / k
+                add = term / (2 * k + 1)
+                s += add; nops += 4
+                big = max(big, abs(term), abs(s))
+                if k > y2 + 1 and abs(add) < Decimal(10) ** (-(prec + 20)):
+                    nxt = abs(term * y2 / (k + 1)) / (2 * k + 3)
+                    break
+            allowance = big * r * (nops + 10) * (k + 2) + nxt
+            erf_lo = 2 * (s - allowance) / sp_hi
+            erf_hi = 2 * (s + allowance) / sp_lo
+            lo, hi = 1 - erf_hi, 1 - erf_lo
+            lo, hi = lo - abs(lo) * r * 10, hi + abs(hi) * r * 10
         else:
-            raise ValueError("kind must be 'dgauss' or 'rgauss'")
-        to_frac = lambda d: Fraction(d)
-        return ({x: to_frac(v) for x, v in p_lo.items()}, {x: to_frac(v) for x, v in p_hi.items()}, float(eps_out))
+            def cf(N):
+                f = y
+                for kk in range(N, 0, -1):
+                    f = y + (Decimal(kk) / 2) / f
+                return f
+            N = 600
+            f1, f2 = cf(N), cf(N + 1)
+            f_lo, f_hi = min(f1, f2) * (1 - 4 * (N + 2) * r), max(f1, f2) * (1 + 4 * (N + 2) * r)
+            e_lo, e_hi = _widen((-(y * y)).exp(), P)
+            lo = e_lo / sp_hi / f_hi * (1 - 10 * r)
+            hi = e_hi / sp_lo / f_lo * (1 + 10 * r)
+    if lo < 0:
+        lo = Decimal(0)
+    return lo, hi
+
+
+def rgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+    """Rigorous brackets for the rounded Gaussian round(Y), Y ~ N(0, s^2), s = the float `width` exactly."""
+    F, Cc = _C(ROUND_FLOOR, prec + 40), _C(ROUND_CEILING, prec + 40)
+    s = Decimal(width)
+    sq2_lo, sq2_hi = _widen(_C(ROUND_HALF_EVEN, prec + 40).sqrt(Decimal(2)), prec + 40)
+    den_lo, den_hi = F.multiply(s, sq2_lo), Cc.multiply(s, sq2_hi)
+    cache = {}
+
+    def erfc_at(h2):                     # erfc((h2/2)/(s sqrt2)) bracket, h2 = 2k+1 >= 1 integer
+        if h2 not in cache:
+            yl = F.divide(Decimal(h2) / 2, den_hi); yh = Cc.divide(Decimal(h2) / 2, den_lo)
+            lo1, _ = _erfc_bracket(yh, prec); _, hi2 = _erfc_bracket(yl, prec)   # erfc decreasing
+            cache[h2] = (lo1, hi2)
+        return cache[h2]
+    rho_lo, rho_hi = {}, {}
+    for k in range(0, tau + 1):
+        if k == 0:
+            l, h = erfc_at(1)
+            plo, phi = F.subtract(1, h), Cc.subtract(1, l)
+        else:
+            al, ah = erfc_at(2 * k - 1); bl, bh = erfc_at(2 * k + 1)
+            plo, phi = F.divide(F.subtract(al, bh), 2), Cc.divide(Cc.subtract(ah, bl), 2)
+        plo = max(plo, Decimal(0))
+        rho_lo[k] = rho_lo[-k] = plo; rho_hi[k] = rho_hi[-k] = phi
+    z_lo = Decimal(0); z_hi = Decimal(0)
+    for x in range(-tau, tau + 1):
+        z_lo = F.add(z_lo, rho_lo[x]); z_hi = Cc.add(z_hi, rho_hi[x])
+    tail2_hi = erfc_at(2 * tau + 1)[1]                  # P(|round(Y)| > tau) = erfc((tau+1/2)/(s sqrt 2))
+    br = {"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}
+    return _finish_bracket(br, prec + 40)
+
+
+def gaussian_bracket(kind: str, width: float, tau: int) -> dict:
+    if not (isinstance(width, float) or isinstance(width, int)) or not math.isfinite(width) or width <= 0:
+        raise ValueError("width must be a finite positive number")
+    if kind == "dgauss":
+        return dgauss_bracket(float(width), tau)
+    if kind == "rgauss":
+        return rgauss_bracket(float(width), tau)
+    raise ValueError("kind must be 'dgauss' or 'rgauss'")
+
+
+def gaussian_outside_mass_upper(e: Distribution) -> Fraction:
+    w = e.params["sigma"] if e.name == "dgauss" else e.params["s"]
+    return gaussian_bracket(e.name, w, e.params["tau"])["eps_out_hi"]
+
+
+def gaussian_pmf_bracket(kind: str, width: float, tail: float = 1e-40, digits: int = 60):
+    """Compatibility wrapper (Phase 13 API): untruncated-law brackets on |x| <= tau and the outside mass."""
+    tau = max(1, int(math.ceil(width * math.sqrt(2 * math.log(1 / tail)))) + 1)
+    br = gaussian_bracket(kind, width, tau)
+    return br["untrunc_lo"], br["untrunc_hi"], br["eps_out_hi"]
 
 
 def _phi_decimal(x: Decimal, digits: int) -> Decimal:
-    """Standard normal CDF in decimal: Taylor series of erf for |x|<=6, continued fraction of erfc beyond."""
-    with localcontext() as ctx:
-        ctx.prec = digits + 40
-        z = abs(x) / Decimal(2).sqrt()
-        if z <= 6:
-            term = z; s = z; k = 0
-            z2 = z * z
-            while True:
-                k += 1
-                term = term * (-z2) / k
-                add = term / (2 * k + 1)
-                s += add
-                if abs(add) < Decimal(10) ** (-(digits + 30)):
-                    break
-            erf = 2 * s / _sqrt_pi(ctx.prec)
-            erfc = 1 - erf
-        else:                                   # Lentz continued fraction for erfc(z)
-            # erfc(z) = exp(-z^2)/sqrt(pi) * 1/(z + 1/2/(z + 1/(z + 3/2/(z + ...))))
-            f = z
-            for k in range(400, 0, -1):
-                f = z + (Decimal(k) / 2) / f
-            erfc = (-(z * z)).exp() / _sqrt_pi(ctx.prec) / f
-        val = (2 - erfc) / 2 if x >= 0 else erfc / 2
-        return +val
+    """Midpoint of a rigorous bracket of the standard normal CDF (display / tests only)."""
+    y = abs(x) / Decimal(2).sqrt()
+    lo, hi = _erfc_bracket(y)
+    with localcontext(_C(ROUND_HALF_EVEN, DPREC + 40)):
+        e = (lo + hi) / 2
+        return 1 - e / 2 if x >= 0 else e / 2
 
 
-def _sqrt_pi(prec: int) -> Decimal:
-    with localcontext() as ctx:
-        ctx.prec = prec + 10
-        # pi by Machin's formula
-        def arctan_inv(n):
-            x = Decimal(1) / n; x2 = x * x; s = x; t = x; k = 1
-            while True:
-                t *= -x2; k += 2; add = t / k; s += add
-                if abs(add) < Decimal(10) ** (-(prec + 8)):
-                    return s
-        pi = 4 * (4 * arctan_inv(5) - arctan_inv(239))
-        return pi.sqrt()
-
-
-def interval_dfr(e: Distribution, m: int, q: int, prec: int = 160, gaussian_tail: float = 1e-40) -> dict:
-    """Certified DFR bracket with no floating point in the convolution."""
+def interval_dfr(e: Distribution, m: int, q: int, prec: int = 160, gaussian_tail: float = None) -> dict:
+    """Certified DFR bracket with no floating point anywhere (Phase 18: Gaussian brackets with directed decimal
+    rounding at the law's own window tau and exact sigma; outside mass as an exact rational; directed float output).
+    `gaussian_tail` is ignored (kept for API compatibility): the window is the one stored in the distribution.
+    Precision limit (Phase 18 finding): with a fixed relative working precision of `prec` bits the floor/ceil rescaling
+    discards entries below ~2^-prec of the largest one, so for extremely small DFRs the bracket is valid but trivial
+    (e.g. CBD(4), m=256, q=3079: [0, 1.1e-47] at 160 bits for a DFR of 1e-358).  prec="auto" doubles the precision
+    until the relative width is below 1e-12 (or 8192 bits)."""
+    if prec == "auto":
+        p = 160
+        while True:
+            res = interval_dfr(e, m, q, prec=p)
+            if (res["lower"] > 0 and (res["upper"] - res["lower"]) <= res["upper"] * Fraction(1, 10 ** 12)) or p >= 8192:
+                res["prec_used"] = p
+                return res
+            p *= 2
+    validate_distribution(e)
+    if not isinstance(m, int) or isinstance(m, bool) or m < 1:
+        raise ValueError("m must be an int >= 1")
     if e.exact:
         pmf_lo = pmf_hi = e.pmf_fraction()
-        eps_out = 0.0
+        eps_out = Fraction(0)
     else:
-        kind = e.name
-        width = e.params["sigma"] if kind == "dgauss" else e.params["s"]
-        pmf_lo, pmf_hi, eps_out = gaussian_pmf_bracket(kind, width, gaussian_tail)
+        w = e.params["sigma"] if e.name == "dgauss" else e.params["s"]
+        br = gaussian_bracket(e.name, w, e.params["tau"])
+        pmf_lo, pmf_hi, eps_out = br["untrunc_lo"], br["untrunc_hi"], br["eps_out_hi"]
     # per-term X = r*e : P(X=x) = p(x)/2 + [x==0]/2  (monotone in p)
     X_lo = {x: v / 2 for x, v in pmf_lo.items()}; X_lo[0] = X_lo.get(0, 0) + Fraction(1, 2)
     X_hi = {x: v / 2 for x, v in pmf_hi.items()}; X_hi[0] = X_hi.get(0, 0) + Fraction(1, 2)
@@ -303,14 +475,25 @@ def interval_dfr(e: Distribution, m: int, q: int, prec: int = 160, gaussian_tail
     num_hi = sum(c * w for c, w in zip(S.hi_w, w2))
     den = 2 * (1 << S.shift)
     lower = Fraction(num_lo, den)
-    # truncated-support correction: P(some e_i outside) <= m*eps_out  (only for the upper bound;
-    # X has outside mass eps_out/2 <= eps_out, so m*eps_out is conservative)
-    upper = Fraction(num_hi, den) + Fraction(m) * Fraction(eps_out)
+    # outside the window: P(some e_i outside) <= m * eps_out (union bound), added to the upper bound only
+    upper = Fraction(num_hi, den) + m * eps_out
     return {"lower": lower, "upper": upper,
-            "log10_lower": (math.log10(lower.numerator) - math.log10(lower.denominator)) if lower > 0 else float("-inf"),
-            "log10_upper": (math.log10(upper.numerator) - math.log10(upper.denominator)) if upper > 0 else float("-inf"),
-            "rel_width": float((upper - lower) / upper) if upper > 0 else 0.0,
+            "lower_float_down": frac_down(lower), "upper_float_up": frac_up(upper),
+            "log10_lower_approx": _log10_frac(lower), "log10_upper_approx": _log10_frac(upper),
+            "log10_lower": _log10_frac(lower), "log10_upper": _log10_frac(upper),
+            "rel_width": frac_up((upper - lower) / upper) if upper > 0 else 0.0,
             "method": f"integer interval arithmetic, Kronecker multiplication, {prec}-bit working precision"}
+
+
+def _log10_frac(x: Fraction) -> float:
+    """log10 of a positive rational for DISPLAY (float accuracy, not a certified bound)."""
+    if x <= 0:
+        return float("-inf")
+    n, d = x.numerator, x.denominator
+    sh = max(n.bit_length(), d.bit_length()) - 1000
+    if sh > 0:
+        return math.log10(n >> sh) - math.log10(d >> sh) if (n >> sh) and (d >> sh) else (math.log10(n) - math.log10(d))
+    return math.log10(n) - math.log10(d)
 
 
 # =====================================================================================  log-domain bounds
@@ -321,17 +504,54 @@ def log10_hoeffding_bound(e: Distribution, m: int, a: int) -> float:
     return -(a * a) / (2.0 * m * B * B) / math.log(10)
 
 
-def log_chernoff_certified(e: Distribution, m: int, a: int, theta: float, digits: int = 50) -> Fraction:
-    """Upper bound on ln P(S >= a) from the Chernoff bound at a given theta, evaluated in decimal from the
-    exact rational pmf of X (any theta >= 0 gives a valid bound; the result is rounded upward).
-    Only for exact (rational) laws."""
+def log_chernoff_certified(e: Distribution, m: int, a, theta, digits: int = DPREC) -> Fraction:
+    """Rigorous upper bound on ln P(S >= a) from P(S >= a) <= E[exp(theta S)] exp(-theta a), theta >= 0
+    (Markov's inequality needs theta >= 0; P18-04: negative theta was accepted before and gave invalid values).
+    For a <= 0 the trivial bound 0 = ln 1 is returned.  Directed rounding throughout (D1-D3); exact laws only.
+    This is a ONE-SIDED (right-tail) bound; two-sided events need a separate bound for each tail plus a union bound."""
+    validate_distribution(e)
     if not e.exact:
         raise ValueError("certified Chernoff needs an exact law")
+    if not isinstance(m, int) or isinstance(m, bool) or m < 1:
+        raise ValueError("m must be an int >= 1")
+    th = Fraction(theta)                 # exact (raises on NaN/inf)
+    if th < 0:
+        raise ValueError("theta must be >= 0 for a right-tail Chernoff bound")
+    a = Fraction(a)
+    if a <= 0 or th == 0:
+        return Fraction(0)
     X = per_term(e).pmf_fraction()
-    with localcontext() as ctx:
-        ctx.prec = digits
-        th = Decimal(repr(theta))
-        mgf = sum(Decimal(p.numerator) / Decimal(p.denominator) * (th * x).exp() for x, p in X.items())
-        val = m * mgf.ln() - th * a
-        val = val + abs(val) * Decimal(10) ** (-(digits - 10)) + Decimal(10) ** (-(digits - 10))
-    return Fraction(val)
+    F, Cc = _C(ROUND_FLOOR, digits), _C(ROUND_CEILING, digits)
+    mgf_hi = Decimal(0)
+    for x, p in X.items():
+        # exp(theta x): argument bracket, exp upper
+        arg_hi = Cc.divide(Decimal(th.numerator * x), Decimal(th.denominator))
+        with localcontext(_C(ROUND_HALF_EVEN, digits)):
+            ex = arg_hi.exp()
+        ex_hi = _widen(ex, digits)[1]
+        p_hi = Cc.divide(Decimal(p.numerator), Decimal(p.denominator))
+        mgf_hi = Cc.add(mgf_hi, Cc.multiply(p_hi, ex_hi))
+    with localcontext(_C(ROUND_HALF_EVEN, digits)):
+        ln = mgf_hi.ln()
+    r = Decimal(10) ** (1 - digits)
+    ln_hi = Cc.add(ln, Cc.multiply(abs(ln), r)) if ln != 0 else Decimal(0)
+    val = Fraction(Cc.multiply(m, ln_hi)) - th * a        # exact subtraction in rationals
+    return val
+
+
+def log10_bracket(x: Fraction, digits: int = 50):
+    """Rigorous [lo, hi] for log10(x), x > 0 rational (decimal ln correctly rounded, widened; D1-D3)."""
+    x = Fraction(x)
+    if x <= 0:
+        raise ValueError("x must be > 0")
+    with localcontext(_C(ROUND_HALF_EVEN, digits)):
+        ln_n = Decimal(x.numerator).ln(); ln_d = Decimal(x.denominator).ln(); ln10 = Decimal(10).ln()
+    r = Decimal(10) ** (1 - digits)
+    F, Cc = _C(ROUND_FLOOR, digits), _C(ROUND_CEILING, digits)
+    nl, nh = F.subtract(ln_n, abs(ln_n) * r), Cc.add(ln_n, abs(ln_n) * r)
+    dl, dh = F.subtract(ln_d, abs(ln_d) * r), Cc.add(ln_d, abs(ln_d) * r)
+    tl, th = F.subtract(ln10, ln10 * r), Cc.add(ln10, ln10 * r)
+    num_lo, num_hi = F.subtract(nl, dh), Cc.subtract(nh, dl)
+    lo = F.divide(num_lo, th if num_lo >= 0 else tl)
+    hi = Cc.divide(num_hi, tl if num_hi >= 0 else th)
+    return frac_down(Fraction(lo)), frac_up(Fraction(hi))

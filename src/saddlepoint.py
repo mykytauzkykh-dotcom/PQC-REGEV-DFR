@@ -32,6 +32,14 @@ LOG_SQRT_2PI = 0.5 * math.log(2 * math.pi)
 NEG_INF = float("-inf")
 
 
+def _check_symmetric_law(e: Distribution) -> None:
+    """All formulas here use S symmetric (left tails from right tails); P18-04/05: asymmetric laws were accepted."""
+    from .noise_distributions import validate_distribution
+    validate_distribution(e)
+    if not e.is_symmetric():
+        raise ValueError("these approximations and bounds assume a symmetric noise law")
+
+
 def _check_lattice(X: Distribution) -> None:
     """Validate the assumptions of the lattice saddlepoint formulas (P13-11)."""
     sup = X.support()
@@ -141,6 +149,7 @@ def _log_interval_prob(lT: Callable[[int], float], lo: int, hi: int) -> float:
 
 def log_dfr_approx(method: str, e: Distribution, m: int, q: int) -> float:
     """ln DFR approximation, method in normal, normal_cc, lr_hybrid, lr_cc1, lr_cc2, spmf."""
+    _check_symmetric_law(e)
     X = per_term(e)
     sd = math.sqrt(float(X.variance()) * m)
     mB = int(X.bound * m)
@@ -168,10 +177,19 @@ def log_dfr_approx(method: str, e: Distribution, m: int, q: int) -> float:
 
 
 def log_dfr_bound(method: str, e: Distribution, m: int, q: int) -> float:
-    """ln of the Hoeffding/Chernoff DFR upper bound (Corollary 3.7), no underflow."""
+    """ln of the Hoeffding/Chernoff DFR upper bound (Corollary 3.7), no underflow.
+
+    Status (Phase 18): the failure set is contained in four half-lines, each bounded by a one-sided tail bound and
+    combined by a union bound (valid for two-sided events).  The values are EVALUATED IN FLOAT64 (approximate
+    bounds); `certified.log_chernoff_certified` gives a rigorous single-tail value for exact laws.  For truncated
+    (Gaussian) laws the outside mass m*eps_out is added, since Hoeffding/Chernoff are computed from the truncated law."""
+    _check_symmetric_law(e)
     X = per_term(e)
     lT = tail_logfn(method, X, m)
     a0, b0 = correct_region_bounds(q)
     h, c = q // 2, q - q // 2
     terms = [lT(b0 + 1), lT(a0 + 1), lT(c // 2 + 1), lT(h // 2 + 1)]
-    return min(0.0, math.log(0.5) + float(logsumexp(terms)))
+    val = math.log(0.5) + float(logsumexp(terms))
+    if not e.exact and e.trunc_mass > 0:
+        val = float(np.logaddexp(val, math.log(m * e.trunc_mass)))
+    return min(0.0, val)

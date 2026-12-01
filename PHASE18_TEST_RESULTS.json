@@ -1,0 +1,35 @@
+{
+  "baseline_before_phase18_changes": {
+    "commit": "aa301b0",
+    "tests": 806,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 29.005,
+    "passed": 806
+  },
+  "after_phase18_fixes": {
+    "tests": 852,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 70.571,
+    "passed": 852,
+    "exit_code": 0
+  },
+  "skipped_counted_as_passed": false,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39"
+  },
+  "unavailable_tools": [
+    "python-flint (Arb)",
+    "gmpy2 (MPFR)",
+    "mpmath",
+    "sympy",
+    "hypothesis",
+    "Lean 4"
+  ]
+}
