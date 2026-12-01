@@ -1,0 +1,28 @@
+{
+  "q": 3079,
+  "m": 256,
+  "sigma": 21.7718177927338,
+  "float_certified": {
+    "value": 0.001840131570677062,
+    "lower": 0.0018401315705214181,
+    "upper": 0.001840131570832706,
+    "rel_eps_recurrence": 6.770028981861742e-11,
+    "abs_delta_entry": 6.01289e-318,
+    "truncation_term": 4.185023808828389e-40,
+    "method": "float64 + corrected rigorous recurrence (IEEE-754 / direct-convolution assumptions)"
+  },
+  "float_seconds": 1.9085843563079834,
+  "interval": {
+    "lower": 0.0018401315706770415,
+    "upper": 0.0018401315706770415,
+    "rel_width": 2.4100716035209167e-32,
+    "lower_exact_str": "1784130865467210272103375205/969567010260452777636494911044",
+    "method": "integer interval arithmetic, Kronecker multiplication, 128-bit working precision"
+  },
+  "interval_seconds": 21.128703832626343,
+  "main_mc": {
+    "N": 217376,
+    "k": 473,
+    "p_hat": 0.0021759531871043724
+  }
+}

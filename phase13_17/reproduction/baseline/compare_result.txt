@@ -1,0 +1,14 @@
+IDENTICAL E10_robustness.csv
+IDENTICAL E1_noise_vs_dfr.csv
+IDENTICAL E2_dimension_threshold.csv
+IDENTICAL E3a_modulus_fixed_noise.csv
+IDENTICAL E3b_modulus_fixed_ratio.csv
+IDENTICAL E4_distribution_comparison.csv
+IDENTICAL E5_exact_vs_approx.csv
+IDENTICAL E5_per_key.csv
+IDENTICAL E5_per_key_checks.csv
+IDENTICAL E6_importance_sampling.csv
+IDENTICAL E7_lattice_geometry.csv
+IDENTICAL E8_ntt_benchmark.csv
+IDENTICAL E9_module_lwe_demo.csv
+exit=0

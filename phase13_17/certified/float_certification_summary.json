@@ -1,0 +1,7 @@
+{
+  "rows": 118,
+  "unique": 80,
+  "all_within_reported_bound": true,
+  "max_rel_dev": 5.157471628376117e-11,
+  "max_var_mismatch": 1.7763568394002477e-15
+}
