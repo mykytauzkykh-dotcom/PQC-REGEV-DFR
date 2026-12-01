@@ -50,6 +50,31 @@ def perfect_correctness_bound(q: int) -> int:
     return (q - 2) // 4
 
 
+def perfectly_correct(support, m: int, q: int) -> bool:
+    """Exact test of perfect correctness for an arbitrary finite noise support (P13-06).
+
+    Theorem 3.5 gives: support within [-M*, M*]/m-scaled bound  (mB <= M*)  ==> perfect correctness, and the
+    converse holds when the positive-probability support of e is the full integer interval [-B, B] (or any set
+    whose attainable subset sums reach +-(M*+1)).  For other supports (e.g. {-4,0,4} with q = 4) the converse
+    FAILS; this function decides the question exactly by enumerating the attainable residues of
+    sum_i r_i e_i mod q (r_i in {0,1}).  Degenerate noise {0} is perfectly correct for every m, q."""
+    check_modulus(q, 4)
+    sup = sorted({int(x) for x in support})
+    if not sup:
+        raise ValueError("empty support")
+    h = q // 2
+    reach = {0}
+    for _ in range(m):
+        new = set(reach)
+        for s in reach:
+            for e in sup:
+                new.add((s + e) % q)
+        if new == reach:
+            break
+        reach = new
+    return all(decode(s, q) == 0 and decode(s + h, q) == 1 for s in reach)
+
+
 # --------------------------------------------------------------------------- Regev scheme
 @dataclass
 class RegevKeys:

@@ -39,10 +39,11 @@ def law_eta2_float():
             w = math.exp(lw)
             if w < 1e-300:
                 continue
-            b1 = np.array([math.comb(n1, j) for j in range(n1 + 1)], dtype=float) / 2.0 ** n1   # eps-sum over class 1: 2j-n1
-            b2 = np.array([math.comb(n2, j) for j in range(n2 + 1)], dtype=float) / 2.0 ** n2   # class 2: 2(2j-n2)
-            b2s = np.zeros(4 * n2 + 1); b2s[::4] = b2                                         # support step 4 -> offsets
-            W = np.convolve(b1, b2s); Wlo = -n1 - 2 * n2                                       # law of W on Wlo..
+            b1 = np.array([math.comb(n1, j) for j in range(n1 + 1)], dtype=float) / 2.0 ** n1   # eps-sum over class 1: 2j-n1 (step 2)
+            b2 = np.array([math.comb(n2, j) for j in range(n2 + 1)], dtype=float) / 2.0 ** n2   # class 2: 4j-2n2 (step 4)
+            b1s = np.zeros(2 * n1 + 1); b1s[::2] = b1
+            b2s = np.zeros(4 * n2 + 1); b2s[::4] = b2
+            W = np.convolve(b1s, b2s); Wlo = -n1 - 2 * n2                                      # law of W on Wlo..
             # T law given histogram: T = (2p1-n1) + 2(2p2-n2), same shape as W (sign sums)
             Tl = W; Tlo = Wlo
             idx_w = np.arange(len(W)) + Wlo
@@ -82,8 +83,9 @@ for _ in range(5):
     T = int(e.sum()); n1 = int((np.abs(e) == 1).sum()); n2 = int((np.abs(e) == 2).sum())
     b1 = np.array([math.comb(n1, j) for j in range(n1 + 1)], float) / 2.0 ** n1
     b2 = np.array([math.comb(n2, j) for j in range(n2 + 1)], float) / 2.0 ** n2
+    b1s = np.zeros(2 * n1 + 1); b1s[::2] = b1
     b2s = np.zeros(4 * n2 + 1); b2s[::4] = b2
-    W = np.convolve(b1, b2s); idx = np.arange(len(W)) - n1 - 2 * n2
+    W = np.convolve(b1s, b2s); idx = np.arange(len(W)) - n1 - 2 * n2
     val = float((W * fw2[((T + idx) // 2) % q]).sum()) / 2
     chk.append({"exact": exact, "lemma": val, "rel": abs(val - exact) / exact if exact else abs(val)})
 out["eta2_crosscheck"] = chk
@@ -97,9 +99,16 @@ for eta in (1, 2):
     mean = float((v * w).sum())
     s = samp[samp.eta == eta].dfr_key.values
     # KS distance between the sample and the exact law (sample is i.i.d. from this law)
-    ecdf_at = lambda x: np.searchsorted(np.sort(s), x, side='right') / len(s)
-    Fx = np.interp(np.arange(len(v)), np.arange(len(v)), cw)
-    ks = float(np.max(np.abs(ecdf_at(v) - cw)))
+    # KS on atoms with a relative tolerance: sample values were computed in float64 and differ from the
+    # exact atoms by ~1e-13 relative, so evaluate both CDFs at x*(1+1e-9) for every sample point x
+    ss = np.sort(s)
+    pts = ss * (1 + 1e-9) + 1e-320
+    F_exact = cw[np.maximum(np.searchsorted(v, pts, side='right') - 1, 0)] * (np.searchsorted(v, pts, side='right') > 0)
+    F_emp = np.searchsorted(ss, pts, side='right') / len(ss)
+    pts_lo = ss * (1 - 1e-9)
+    F_exact_lo = np.where(np.searchsorted(v, pts_lo, side='left') > 0, cw[np.maximum(np.searchsorted(v, pts_lo, side='left') - 1, 0)], 0.0)
+    F_emp_lo = np.searchsorted(ss, pts_lo, side='left') / len(ss)
+    ks = float(max(np.max(np.abs(F_exact - F_emp)), np.max(np.abs(F_exact_lo - F_emp_lo))))
     # sampling distribution of the K-key sample mean, by resampling from the EXACT law
     r = np.random.default_rng(20261211 + eta)
     reps = 20000

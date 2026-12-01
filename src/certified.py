@@ -144,8 +144,8 @@ def measured_pmf_eps(e: Distribution, digits: int = 60) -> float:
 
 def old_level_bound(e: Distribution, m: int, q: int) -> float:
     """The Phase-4 bound formula (2*levels*len*u*value), reproduced for comparison only."""
-    from .exact_probability import dfr_float
-    return dfr_float(e, m, q)[1]
+    from .exact_probability import dfr_float_legacy_bound
+    return dfr_float_legacy_bound(e, m, q)[1]
 
 
 # =====================================================================================  (B) interval route

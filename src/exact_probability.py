@@ -115,11 +115,24 @@ def sum_distribution_float(X: Distribution, m: int) -> Tuple[int, np.ndarray]:
 
 
 def dfr_float(e: Distribution, m: int, q: int) -> Tuple[float, float]:
-    """(DFR estimate, rigorous additive error bound) using the float path.
+    """(DFR estimate, additive error bound) using the float path.
 
-    The bound covers (i) truncation of an irrational distribution: |DFR - DFR_trunc| <= m * trunc_mass(e)
-    (total-variation of product measures, Lemma 3.8), and (ii) float64 rounding of non-negative sums:
-    relative error <= 2*ceil(log2 m)*len*u (Lemma 3.9), converted to an absolute bound."""
+    Phase 13 (P13-01/P13-07): the Phase-4 bound 2*ceil(log2 m)*len*u had no valid derivation (it ignored
+    that squaring doubles relative errors, the input-pmf error and underflow).  The bound is now taken
+    from ``certified.float_dfr_certified`` (corrected recurrence (1+e_c)=(1+e_a)(1+e_b)(1+gamma_n), measured
+    pmf error for Gaussian laws, underflow term, truncation m*trunc_mass).  It is rigorous under the stated
+    IEEE-754 / direct-convolution assumptions.  For a bound that needs no floating-point assumptions use
+    ``certified.interval_dfr``.  The legacy value is available as ``dfr_float_legacy_bound``."""
+    check_modulus(q, 4)
+    from .certified import float_dfr_certified
+    c = float_dfr_certified(e, m, q)
+    val = c["value"]
+    err = max(c["upper"] - val, val - c["lower"])
+    return val, err
+
+
+def dfr_float_legacy_bound(e: Distribution, m: int, q: int) -> Tuple[float, float]:
+    """Phase-4 formula, kept only for comparison (NOT a valid rigorous bound; see P13-01)."""
     check_modulus(q, 4)
     lo, p = sum_distribution_float(per_term(e), m)
     fw = np.array([float(x) for x in failure_weights_mod_q(q)])

@@ -3,13 +3,18 @@
 All methods approximate tails of S = X_1+...+X_m, X = r*e (symmetric, mean 0):
   * normal      : N(0, m Var X) without continuity correction
   * normal_cc   : with continuity correction (+-1/2)
-  * saddlepoint : Lugannani-Rice [LR1980] evaluated at a-1/2 (first continuity correction)
+  * saddlepoint : Lugannani-Rice [LR1980] with the saddlepoint solved at a-1/2 and the CONTINUOUS u = theta*sqrt(mK'').
+                  Correction (P13-13): this is NOT the first continuity correction of Daniels (1987); it is a hybrid.
+                  The standard CC1/CC2 lattice variants are in src/saddlepoint.py (lr_cc1, lr_cc2).
   * hoeffding   : Hoeffding bound using the range [-B, B]  (upper bound)
   * chernoff    : optimised exponential (Chernoff) bound      (upper bound)
 
 Approximations are applied to the *periodic* failure set (they do not know the support bound mB);
 bounds use the four half-lines that contain the failure set (Corollary 3.7), so they remain valid
 upper bounds even with wrap-around.
+
+Underflow (P13-09): these functions work in linear scale and return 0.0 for probabilities below ~1e-308.
+Use the log-domain versions in src/saddlepoint.py (log_dfr_approx, log_dfr_bound) for any analysis.
 
 Educational and research implementation. Not intended for production cryptographic use.
 """

@@ -24,12 +24,18 @@ from .noise_distributions import Distribution, per_term
 
 @dataclass
 class ISResult:
+    """``ess`` is the INTEGRAND effective sample size (sum v)^2 / sum v^2 with v = f(S) L(S) (it was labelled
+    as if it were the Kish ESS before Phase 13, P13-10).  ``ess_kish`` = (sum L)^2 / sum L^2 is the weight-based
+    Kish ESS.  ``log_estimate`` is ln(estimate) computed by log-sum-exp, finite even when the estimate
+    underflows in float64."""
     estimate: float
     std_error: float
     rel_error: float
     ess: float
     n: int
     theta: float
+    ess_kish: float = float("nan")
+    log_estimate: float = float("nan")
 
 
 def tilt_parameter(X: Distribution, m: int, q: int) -> float:
@@ -52,7 +58,8 @@ def is_estimate(e: Distribution, m: int, q: int, M: int, rng: np.random.Generato
     pt = p * np.exp(theta * xs - Kt)
     pt /= pt.sum()
     fw = np.array([float(w) for w in failure_weights_mod_q(q)])
-    vals = np.empty(M)
+    logv = np.empty(M)               # ln(f L), -inf where f = 0
+    logL = np.empty(M)
     done = 0
     while done < M:
         k = min(chunk, M - done)
@@ -60,14 +67,30 @@ def is_estimate(e: Distribution, m: int, q: int, M: int, rng: np.random.Generato
         S = xs[idx].sum(axis=1)
         flip = rng.integers(0, 2, size=k).astype(bool)   # mixture component: +theta or -theta
         S = np.where(flip, -S, S)
-        # log L = m K(t) - log cosh(t S), computed stably
+        # log L = m K(t) - log cosh(t S), computed stably (no overflow of exp(m K))
         tS = np.abs(theta * S.astype(float))
         logcosh = tS + np.log1p(np.exp(-2 * tS)) - np.log(2.0)
-        L = np.exp(m * Kt - logcosh)
-        vals[done:done + k] = fw[S % q] * L
+        lL = m * Kt - logcosh
+        f = fw[S % q]
+        with np.errstate(divide="ignore"):
+            logv[done:done + k] = np.where(f > 0, np.log(np.where(f > 0, f, 1.0)) + lL, -np.inf)
+        logL[done:done + k] = lL
         done += k
-    est = float(vals.mean())
-    se = float(vals.std(ddof=1) / np.sqrt(M))
-    w2 = float((vals ** 2).sum())
-    ess = float(vals.sum() ** 2 / w2) if w2 > 0 else 0.0
-    return ISResult(est, se, se / est if est > 0 else float("inf"), ess, M, float(theta))
+    from scipy.special import logsumexp
+    log_sum = float(logsumexp(logv))
+    log_est = log_sum - np.log(M)
+    # moments in a scaled domain to avoid overflow: v / c with c = max v
+    c = float(np.max(logv))
+    if np.isfinite(c):
+        sv = np.exp(logv - c)
+        est = float(np.exp(log_est))
+        se_scaled = float(sv.std(ddof=1) / np.sqrt(M))
+        rel = se_scaled / float(sv.mean())
+        se = est * rel
+        ess = float(sv.sum() ** 2 / (sv ** 2).sum())
+    else:
+        est, se, rel, ess = 0.0, 0.0, float("inf"), 0.0
+    cl = float(np.max(logL))
+    wl = np.exp(logL - cl)
+    ess_kish = float(wl.sum() ** 2 / (wl ** 2).sum())
+    return ISResult(est, se, rel, ess, M, float(theta), ess_kish, float(log_est))

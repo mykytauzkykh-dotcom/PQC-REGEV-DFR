@@ -4,14 +4,20 @@ Educational and research implementation. Not intended for production cryptograph
 """
 from __future__ import annotations
 
-from math import sqrt
+from math import expm1, log1p, sqrt
 from typing import List, Sequence, Tuple
 
 from scipy.stats import beta, binomtest, norm
 
 
+def _check_conf(conf: float) -> None:
+    if not (0.0 < conf < 1.0):
+        raise ValueError("conf must satisfy 0 < conf < 1")
+
+
 def wilson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:
     """Wilson score interval [Wilson1927]."""
+    _check_conf(conf)
     if n <= 0 or not 0 <= k <= n:
         raise ValueError("need 0 <= k <= n, n > 0")
     z = norm.ppf(1 - (1 - conf) / 2)
@@ -24,6 +30,7 @@ def wilson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:
 
 def clopper_pearson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:
     """Exact (conservative) Clopper-Pearson interval [CP1934]."""
+    _check_conf(conf)
     if n <= 0 or not 0 <= k <= n:
         raise ValueError("need 0 <= k <= n, n > 0")
     a = 1 - conf
@@ -34,9 +41,11 @@ def clopper_pearson(k: int, n: int, conf: float = 0.95) -> Tuple[float, float]:
 
 def zero_failure_upper(n: int, conf: float = 0.95) -> float:
     """One-sided upper confidence bound when 0 failures are observed in n i.i.d. trials: 1-(1-conf)^(1/n)."""
+    _check_conf(conf)
     if n <= 0:
         raise ValueError("n must be > 0")
-    return 1 - (1 - conf) ** (1 / n)
+    # stable form: 1-(1-conf)^(1/n) = -expm1(log1p(-conf)/n); the naive form loses all digits for n >~ 1e16
+    return -expm1(log1p(-conf) / n)
 
 
 def coverage_test(covered: int, total: int, nominal: float = 0.95) -> float:

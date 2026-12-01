@@ -37,7 +37,7 @@ def test_old_bound_numerically_conservative_but_corrected_bound_is_the_certifica
     (it ignores error doubling under squaring, input-pmf error and underflow), yet in the tested cases its
     numerical value exceeds the corrected rigorous bound.  The corrected bound is the one we certify."""
     for e, m, q in [(nd.cbd(2), 256, 257), (nd.uniform(1), 2048, 1031)]:
-        v, old = ep.dfr_float(e, m, q)
+        v, old = ep.dfr_float_legacy_bound(e, m, q)
         fl = C.float_dfr_certified(e, m, q)
         ex = float(ep.dfr_exact(e, m, q))
         assert fl["lower"] <= ex <= fl["upper"]
