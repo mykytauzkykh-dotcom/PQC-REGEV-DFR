@@ -1,0 +1,102 @@
+{
+ "mutants": 12,
+ "killed": 12,
+ "results": [
+  {
+   "issue": "P29-02",
+   "mutant": "zero test ignores failures",
+   "file": "phase29_1/perkey_certify.py",
+   "test": "tests/test_phase29_1_perkey.py",
+   "killed": true,
+   "tail": "1 failed in 0.36s"
+  },
+  {
+   "issue": "P29-02",
+   "mutant": "no rounding-error widening",
+   "file": "phase29_1/perkey_certify.py",
+   "test": "tests/test_phase29_1_perkey.py",
+   "killed": true,
+   "tail": "1 failed, 11 passed in 0.64s"
+  },
+  {
+   "issue": "P29-02",
+   "mutant": "wrong sign-sum support",
+   "file": "phase29_1/perkey_certify.py",
+   "test": "tests/test_phase29_1_perkey.py",
+   "killed": true,
+   "tail": "1 failed in 0.29s"
+  },
+  {
+   "issue": "P29-02",
+   "mutant": "multinomial without denominator",
+   "file": "phase29_1/perkey_certify.py",
+   "test": "tests/test_phase29_1_perkey.py",
+   "killed": true,
+   "tail": "1 failed in 0.31s"
+  },
+  {
+   "issue": "P29-03",
+   "mutant": "overall exit code always 0",
+   "file": "reproduce_all.py",
+   "test": "tests/test_phase29_1_reproduce.py",
+   "killed": true,
+   "tail": "1 failed in 0.07s"
+  },
+  {
+   "issue": "P29-03",
+   "mutant": "dependency gating removed",
+   "file": "reproduce_all.py",
+   "test": "tests/test_phase29_1_reproduce.py",
+   "killed": true,
+   "tail": "1 failed in 0.11s"
+  },
+  {
+   "issue": "P29-03",
+   "mutant": "exceptions not caught",
+   "file": "reproduce_all.py",
+   "test": "tests/test_phase29_1_reproduce.py",
+   "killed": true,
+   "tail": "1 failed, 3 passed in 0.21s"
+  },
+  {
+   "issue": "P29-03",
+   "mutant": "timeout ignored",
+   "file": "reproduce_all.py",
+   "test": "tests/test_phase29_1_reproduce.py",
+   "killed": true,
+   "tail": "1 failed, 5 passed in 5.13s"
+  },
+  {
+   "issue": "P29-03",
+   "mutant": "quick mode without Phase-21 subset",
+   "file": "reproduce_all.py",
+   "test": "tests/test_phase29_1_reproduce.py",
+   "killed": true,
+   "tail": "1 failed, 11 passed in 0.82s"
+  },
+  {
+   "issue": "P29-04",
+   "mutant": "CGF reverted to the Phase-29 class",
+   "file": "src/analytical_bounds.py",
+   "test": "tests/test_phase29_1_cgf.py",
+   "killed": true,
+   "tail": "1 failed, 1 warning in 0.64s"
+  },
+  {
+   "issue": "P29-04",
+   "mutant": "zero atoms kept",
+   "file": "src/analytical_bounds.py",
+   "test": "tests/test_phase29_1_cgf.py",
+   "killed": true,
+   "tail": "1 failed, 6 passed, 7 warnings in 0.84s"
+  },
+  {
+   "issue": "P29-04",
+   "mutant": "shift without log p",
+   "file": "src/analytical_bounds.py",
+   "test": "tests/test_phase29_1_cgf.py",
+   "killed": true,
+   "tail": "1 failed in 0.60s"
+  }
+ ]
+}

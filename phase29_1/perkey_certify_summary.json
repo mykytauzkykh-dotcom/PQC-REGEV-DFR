@@ -1,0 +1,17 @@
+{
+ "configs": 56,
+ "median_zero_certified": 42,
+ "median_positive_certified": 14,
+ "median_undecided": 0,
+ "phase21_median_zero": 42,
+ "agreement_with_phase21_median": 56,
+ "K1000_ge_0.99_certified": 28,
+ "K1000_lt_0.99_certified": 28,
+ "K1000_undecided": 0,
+ "float_zero_mask_mismatches_total": 0,
+ "exact_available": 28,
+ "exact_inside_bounds": 28,
+ "all_total_mass_brackets_contain_1": true,
+ "max_eps": 1.579847364041779e-13,
+ "seconds": 479.7
+}

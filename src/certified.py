@@ -154,7 +154,10 @@ def float_dfr_certified(e: Distribution, m: int, q: int, pmf_eps=None) -> dict:
     A = (1 + gN) * N * (S.delta + TINY_FRAC)
     abs_round = eps_tot * (V + A) / (1 - eps_tot) + A
     trunc = 0 if e.exact else m * gaussian_outside_mass_upper(e)
-    lo_f, hi_f = max(Fraction(0), V - abs_round), V + abs_round + trunc
+    # Phase 29.1 (N1): the lower bound must also allow for truncation.  DFR_true = P(all e_i in W) DFR_W + P(out) DFR_out
+    # >= (1 - m eps_out) DFR_W >= DFR_W - m eps_out, as stated in RIGOROUS_NUMERICAL_PROOFS.md section 7; before, the
+    # term was added to the upper bound only (magnitude <= m * 1.4e-62 for the laws used; no reported value changes).
+    lo_f, hi_f = max(Fraction(0), V - abs_round - trunc), V + abs_round + trunc
     return {"value": val, "lower": frac_down(lo_f), "upper": frac_up(hi_f), "lower_exact": lo_f, "upper_exact": hi_f,
             "rel_eps_recurrence": frac_up(S.eps), "abs_delta_entry": frac_up(S.delta), "truncation_term": frac_up(Fraction(trunc)),
             "method": "float64 values; exact-rational error recurrence; outward-rounded bounds"}
@@ -261,6 +264,11 @@ def _widen(c: Decimal, prec=DPREC):
     """[lo, hi] containing the true value of a correctly-rounded (half-even) transcendental result c >= 0."""
     r = Decimal(10) ** (1 - prec)
     F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
+    # Phase 29.1: the (1 +- 10^(1-p)) factor is valid only for a normal (non-subnormal, non-zero) result; a subnormal
+    # result of exp has fewer significant digits.  Not reachable for our arguments (|a| <= ~1e3, Emin = -999999),
+    # but checked instead of assumed.
+    if c < 0 or (c != 0 and not c.is_normal(F)) or c == 0:
+        raise ValueError("widening needs a positive normal decimal result")
     # Phase 22 fix: the factors 1 -+ r must be formed in the directed context; in the default 28-digit context
     # 1 - 10^-79 rounds to 1 and the widening silently disappeared (found by mutation testing).
     return F.multiply(c, F.subtract(1, r)), Cc.multiply(c, Cc.add(1, r))
