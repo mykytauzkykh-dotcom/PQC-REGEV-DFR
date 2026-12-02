@@ -34,23 +34,39 @@ from .noise_distributions import Distribution, per_term
 
 
 class CGF:
-    """Cumulant generating function of X (float), with derivatives, for the saddlepoint method."""
+    """Cumulant generating function of X (float), with derivatives, for the saddlepoint method.
+
+    Phase 29.1 (P29-04): only atoms with positive float probability are kept, and the exponentials are shifted by the
+    maximum of t*x + log p(x) (log-sum-exp over positive atoms).  Before, the shift used max(t*x) over *all* support
+    points; when the largest support point had float probability 0 (underflow of a tail of order 1e-300) every
+    weight underflowed at large t, the normaliser became 0 and K'(t) was NaN.  B is now the largest |x| with
+    positive probability (the declared bound is kept as ``bound_declared``).  Mathematically the function is unchanged:
+    atoms with p = 0 do not contribute to sum p e^{tx}."""
 
     def __init__(self, X: Distribution):
-        self.x = X.support().astype(float)
-        self.p = X.pmf_float()
-        self.B = float(X.bound)
+        x = np.asarray(X.support(), dtype=float)
+        p = np.asarray(X.pmf_float(), dtype=float)
+        if p.shape != x.shape or not np.all(np.isfinite(p)) or np.any(p < 0) or not p.sum() > 0:
+            raise ValueError("CGF needs a finite non-negative pmf with positive total mass")
+        keep = p > 0
+        self.x = x[keep]
+        self.p = p[keep]
+        self.lp = np.log(self.p)
+        self.B = float(np.max(np.abs(self.x)))
+        self.bound_declared = float(X.bound)
+
+    def _z(self, t):
+        z = t * self.x + self.lp
+        return z, z.max()
 
     def _w(self, t):
-        a = t * self.x
-        a = a - a.max()
-        w = self.p * np.exp(a)
+        z, mx = self._z(t)
+        w = np.exp(z - mx)
         return w / w.sum()
 
     def K(self, t: float) -> float:
-        a = t * self.x
-        mx = a.max()
-        return float(mx + np.log(np.sum(self.p * np.exp(a - mx))))
+        z, mx = self._z(t)
+        return float(mx + np.log(np.sum(np.exp(z - mx))))
 
     def K1(self, t: float) -> float:
         return float(np.sum(self._w(t) * self.x))
