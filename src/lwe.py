@@ -55,7 +55,12 @@ def perfect_correctness_bound(q: int) -> int:
 def perfectly_correct(support, m: int, q: int) -> bool:
     """Exact test of perfect correctness for an arbitrary finite noise support (P13-06).
 
-    Theorem 3.5 gives: support within [-M*, M*]/m-scaled bound  (mB <= M*)  ==> perfect correctness, and the
+    `support` must be the set of values that e_i takes with POSITIVE probability (Phase 29.3 clarification): every value
+    listed is treated as attainable, and since r_i is uniform on {0, 1}, every enumerated sum is then attained with positive
+    probability, so the answer is exact; listing a zero-probability value can only turn True into False.
+
+    Theorem 4 of the manuscript ("Theorem 3.5" in Phase-13 drafts) gives: support within [-B, B] with mB <= M* ==> perfect
+    correctness (sufficient condition), and the
     converse holds when the positive-probability support of e is the full integer interval [-B, B], or more generally
     whenever +(M*+1) is an attainable value of S = sum_i r_i e_i.  Attainability of -(M*+1) is NOT sufficient in general:
     it implies a failure for q mod 4 in {0, 2, 3}, but for q = 1 (mod 4) we have -(M*+1) = -a0 in C0 and -a0 + h = b0 + 1

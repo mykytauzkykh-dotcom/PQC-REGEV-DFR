@@ -1,0 +1,13 @@
+{
+ "configurations": 180,
+ "exact_rational": 100,
+ "interval": 80,
+ "identical": 180,
+ "intersecting": 180,
+ "identical_to_committed_phase19_22": 180,
+ "perkey_56_identical_except_runtime": true,
+ "extremes_identical": [
+  true,
+  true
+ ]
+}
