@@ -22,3 +22,10 @@
 
 A formalisation counts as done only when the file compiles with a stated Lean/Mathlib version and its axioms
 (`#print axioms`) are audited.
+
+## Phase 25 update (2026-12-02)
+Lean 4 / Mathlib: not installed, no network installation possible — **no formal verification was performed**. Formalisation plan
+(unchanged priority order): (1) noise identity d − μh ≡ ⟨r,e⟩ in ZMod q; (2) decoding region C₀ by residue class (decidable, `decide`
+per class after reducing to q = 4k + r); (3) threshold Theorem 4(a) and (b), including the corrected remark (+(M*+1) attainable);
+(4) per-key formula S = T/2 + ½Σεᵢ|eᵢ| and the reflection for even q; (5) per-key moment identities. Interval/numerical certificates
+are not candidates for Lean; they would need Arb or a verified interval library.
