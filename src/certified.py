@@ -260,7 +260,10 @@ def _C(rnd, prec=DPREC):
 def _widen(c: Decimal, prec=DPREC):
     """[lo, hi] containing the true value of a correctly-rounded (half-even) transcendental result c >= 0."""
     r = Decimal(10) ** (1 - prec)
-    return _C(ROUND_FLOOR, prec).multiply(c, 1 - r), _C(ROUND_CEILING, prec).multiply(c, 1 + r)
+    F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
+    # Phase 22 fix: the factors 1 -+ r must be formed in the directed context; in the default 28-digit context
+    # 1 - 10^-79 rounds to 1 and the widening silently disappeared (found by mutation testing).
+    return F.multiply(c, F.subtract(1, r)), Cc.multiply(c, Cc.add(1, r))
 
 
 def _exp_neg_bracket(a_lo: Decimal, a_hi: Decimal, prec=DPREC):

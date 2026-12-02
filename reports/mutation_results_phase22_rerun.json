@@ -1,0 +1,77 @@
+{
+  "mutants": [
+    {
+      "file": "certified.py",
+      "description": "gamma_n too small",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "error recurrence: no doubling (the P13-07 defect)",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "P18-03: frac_down rounds to nearest",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "P18-02: repr(sigma) instead of exact sigma",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "P18-02: no widening of correctly rounded exp",
+      "killed": false
+    },
+    {
+      "file": "certified.py",
+      "description": "outside mass not multiplied by m",
+      "killed": false
+    },
+    {
+      "file": "certified.py",
+      "description": "P18-04: negative theta accepted",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "absolute error not multiplied by N",
+      "killed": false
+    },
+    {
+      "file": "noise_distributions.py",
+      "description": "P18-05: unnormalised law accepted",
+      "killed": true
+    },
+    {
+      "file": "lwe.py",
+      "description": "P18-05: negative m accepted",
+      "killed": true
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "asymmetric law accepted by bounds",
+      "killed": true
+    },
+    {
+      "file": "perkey.py",
+      "description": "per-key: wrong step of epsilon sums",
+      "killed": true
+    },
+    {
+      "file": "certified.py",
+      "description": "truncation term dropped from upper bound",
+      "killed": false
+    },
+    {
+      "file": "saddlepoint.py",
+      "description": "log bound halved (invalid bound)",
+      "killed": false
+    }
+  ],
+  "non_equivalent": 14,
+  "killed_non_equivalent": 9,
+  "mutation_score": 0.6428571428571429
+}

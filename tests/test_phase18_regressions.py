@@ -213,3 +213,35 @@ def test_interval_route_vs_pure_fraction_route_gaussian():
     assert (iv["upper"] - iv["lower"]) <= iv["upper"] * Fraction(1, 10 ** 40)
     v = ep.dfr_float(e, m, q)[0]
     assert Fraction(iv["lower_float_down"]) * (1 - Fraction(1, 10 ** 12)) <= Fraction(v) <= Fraction(iv["upper_float_up"]) * (1 + Fraction(1, 10 ** 12))
+
+
+def test_absolute_error_term_scales_with_number_of_terms():
+    """Kills the mutant that drops the factor N from the absolute error part (Phase-22 mutation survivor)."""
+    e, m, q = nd.cbd(2), 64, 97
+    S = C.float_power_certified(C.per_term_array(e, C.U_FRAC), m)
+    N = len(S.values)
+    fl = C.float_dfr_certified(e, m, q)
+    assert fl["upper_exact"] - Fraction(fl["value"]) >= N * (S.delta + C.TINY_FRAC)
+
+
+def test_widen_is_strict():
+    """Kills the mutant that removes the widening of correctly rounded exp/ln results (Phase-22 survivor)."""
+    for c in (Decimal(1), Decimal("0.3"), Decimal("1e-300")):
+        lo, hi = C._widen(c)
+        assert lo < c < hi
+
+
+def test_outside_mass_scaled_by_m():
+    """Kills the mutant that adds eps_out instead of m*eps_out (Phase-22 survivor)."""
+    e, m, q = nd.discrete_gaussian(1.0), 64, 1000
+    br = C.dgauss_bracket(1.0, e.params["tau"])
+    iv = C.interval_dfr(e, m, q)
+    assert iv["upper"] >= m * br["eps_out_hi"]
+
+
+def test_float_chernoff_bound_tight_case_not_halved():
+    """Tight case (mB = M* + 1): the union bound must stay above the exact DFR; kills the 'log bound halved' mutant."""
+    e, m, q = nd.cbd(2), 32, 257
+    ex = ep.dfr_exact(e, m, q)
+    lex = math.log(ex.numerator) - math.log(ex.denominator)
+    assert SP.log_dfr_bound("chernoff", e, m, q) >= lex - 1e-9

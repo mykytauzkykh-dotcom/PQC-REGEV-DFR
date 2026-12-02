@@ -1,0 +1,115 @@
+% Phase-23 body. derivations_body.tex (Phase 12) and derivations_revised.tex (Phase 16) are kept unchanged.
+\begin{definition}[Decoder]\label{def:dec}
+Let $q\ge 4$, $h=\lfloor q/2\rfloor$, $c=q-h$ and $|x|_q=\min_{k\in\mathbb Z}|x-kq|$.
+$\mathrm{Dec}_q(d)=0$ if $|d|_q<|d-h|_q$ and $1$ otherwise (ties decode to $1$).
+\end{definition}
+
+\begin{lemma}[Decoding region]\label{lem:region}
+With $a_0=\lceil c/2\rceil-1$ and $b_0=\lceil h/2\rceil-1$,
+$\mathrm{Dec}_q(x)=0 \iff x \bmod q\in C_0:=\{-a_0,\dots,b_0\}\bmod q$.
+\end{lemma}
+\noindent\emph{Residue classes.} Writing $q=4k+r$: $r=0$ gives $a_0=b_0=k-1$; $r=1$ gives $a_0=k$, $b_0=k-1$;
+$r\in\{2,3\}$ gives $a_0=b_0=k$. Hence $C_0$ is asymmetric \emph{only} for $q\equiv1\pmod 4$ (not for all odd $q$).
+\begin{proof}
+Use the representative $x\in[-c+1,h]$. If $0\le x\le h$ then $|x|_q=x$ and $|x-h|_q=h-x$, so
+$\mathrm{Dec}=0\iff 2x<h\iff x\le b_0$. If $-c+1\le x\le -1$ then $|x|_q=-x$ and, because
+$h-c\in\{0,-1\}$, $|x-h|_q=x+c$; hence $\mathrm{Dec}=0\iff -2x<c\iff -x\le a_0$.
+\end{proof}
+
+\begin{theorem}[Noise identity]\label{thm:identity}
+For Regev's scheme, $d-\mu h\equiv\langle r,e\rangle \pmod q$. In particular the decryption outcome,
+and hence every failure probability, is independent of $A$, $s$ and $n$.
+\end{theorem}
+\begin{proof}
+$d=\langle As+e,r\rangle+\mu h-\langle A^{\top}r,s\rangle=\langle e,r\rangle+\mu h \pmod q$.
+\end{proof}
+
+\begin{theorem}[Perfect-correctness threshold]\label{thm:threshold}
+Assume ties are decoded as $1$ (Definition~\ref{def:dec}); the value of $M^\ast$ is the same for ties decoded as $0$
+(checked for $4\le q\le 10^4$), although the region $C_0$ differs for $q\equiv3\pmod4$.
+Let $M^\ast=\lceil h/2\rceil-1=\lfloor (q-2)/4\rfloor$. If $\operatorname{supp}\chi\subseteq[-B,B]$ and
+$mB\le M^\ast$, decryption never fails. If moreover $\chi(k)>0$ for all $|k|\le B$ and $mB\ge M^\ast+1$,
+then $\mathrm{DFR}\ge \tfrac12\Pr[S=M^\ast+1]>0$.
+\end{theorem}
+\begin{proof}
+For $\mu=0$, $|S|\le M^\ast=b_0\le a_0$, so $S\in C_0$. For $\mu=1$,
+$b_0+1=\lceil h/2\rceil\le S+h\le h+\lfloor c/2\rfloor=q-a_0-1$, so $S+h\notin C_0$.
+Conversely $S=b_0+1$ has positive probability and is decoded as $1$ when $\mu=0$.
+The identity $\lceil\lfloor q/2\rfloor/2\rceil-1=\lfloor (q-2)/4\rfloor$ follows by checking $q\bmod 4$.
+\end{proof}
+\noindent\emph{Remark (support assumption).} The converse needs the full-interval assumption $\chi(k)>0$ for $|k|\le B$
+(or at least that $\pm(M^\ast+1)$ is an attainable subset sum). For $\chi$ uniform on $\{-4,0,4\}$ and $q=4$ every
+attainable $S$ is $\equiv0\pmod 4$, so $\mathrm{DFR}=0$ although $mB>M^\ast=0$. For a degenerate $\chi=\delta_0$ the DFR is
+$0$ for all $m,q$. The general case is decided exactly by enumerating attainable residues (code: \texttt{lwe.perfectly\_correct}).
+The threshold is the same if ties are decoded as $0$ (checked for $4\le q\le4000$).
+
+\begin{theorem}[Exact failure probability]\label{thm:exact}
+With $S=\sum_{i=1}^m r_ie_i$, $r_i\sim\mathrm{Bernoulli}(1/2)$, $e_i\sim\chi$ independent and
+$\mu$ uniform,
+\[
+\mathrm{DFR}=\tfrac12\Pr[S\bmod q\notin C_0]+\tfrac12\Pr[(S+h)\bmod q\in C_0],
+\]
+and $S$ is the $m$-fold convolution of $X=re$ with $\Pr[X=0]=\tfrac12+\tfrac12\chi(0)$ and
+$\Pr[X=x]=\tfrac12\chi(x)$ for $x\neq0$.
+\end{theorem}
+
+\begin{lemma}[Moments]\label{lem:moments}
+For symmetric $\chi$ with variance $\sigma^2$: $\operatorname{Var}X=\sigma^2/2$ and
+$\operatorname{kurt}X=2\operatorname{kurt}\chi$; the excess kurtosis of $S$ is $(\operatorname{kurt}X-3)/m$.
+For $\mathrm{CBD}(\eta)$, $\operatorname{kurt}\chi=3-1/\eta$, so $S$ is leptokurtic.
+\end{lemma}
+\noindent\emph{Caution.} Positive excess kurtosis does \emph{not} imply that the normal approximation underestimates tail
+probabilities. For $\chi=\mathrm{CBD}(1)$ (excess kurtosis of $X$ equal to $1$) and $m=128$, the normal tail at $t=mB=128$
+exceeds the exact tail by a factor $10^{2.66}$, because the exact law is cut off at $mB$.
+
+\begin{lemma}[Per-key structure]\label{lem:perkey}
+Fix $e\in\mathbb Z^m$ and let $T=\sum_ie_i$. Then $S=\sum_ir_ie_i$ has the law of $T/2+\tfrac12\sum_i\varepsilon_i|e_i|$ with
+$\varepsilon_i$ i.i.d.\ uniform on $\{\pm1\}$. Consequently $\mathrm{DFR}(e)$ depends on $e$ only through $T$ and the multiset
+$\{|e_i|\}$. This invariant is sufficient but not minimal: exhaustive enumeration (CBD(2), $m=5$, $q=11$) gives only 35 distinct
+values for 111 classes.
+\end{lemma}
+\begin{proof}
+Put $r_i=(1+\varepsilon_i)/2$. Then $S=T/2+\tfrac12\sum_i\varepsilon_ie_i$, and $\varepsilon_ie_i\overset{d}{=}\varepsilon_i|e_i|$
+because $\varepsilon_i$ is symmetric; independence across $i$ is preserved.
+\end{proof}
+
+\begin{proposition}[Reflection]\label{prop:reflect}
+Let $f(s)\in\{0,\frac12,1\}$ be the $\mu$-averaged failure weight of $s\bmod q$. If $q$ is even then $f(-s)=f(s)$ for all $s$,
+hence $\mathrm{DFR}(-e)=\mathrm{DFR}(e)$. For odd $q$ this fails in general (e.g.\ $q=11$: $f(3)=\tfrac12$, $f(-3)=1$).
+\end{proposition}
+\begin{proof}
+For even $q$, $a_0=b_0$ by Lemma~\ref{lem:region}, so $C_0=-C_0$, and $2h=q$ gives $-h\equiv h$; both terms of $f$ are
+therefore invariant under $s\mapsto-s$. The counterexample is a direct evaluation.
+\end{proof}
+
+\begin{proposition}[Per-key moments without enumeration]\label{prop:moments}
+For $k\ge1$, $\mathbb E_e[\mathrm{DFR}(e)^k]=\mathbb E\big[\prod_{j=1}^k f(S^{(j)})\big]$ with $S^{(j)}=\sum_i r^{(j)}_ie_i$ and
+independent $r^{(1)},\dots,r^{(k)}$ sharing the same $e$. Since $f$ is $q$-periodic, the right-hand side is obtained from the
+law of $(S^{(1)},\dots,S^{(k)})\bmod q$, computed by an $m$-step recursion on $\mathbb Z_q^k$ in $O(m\,q^k\,2^k\,|\operatorname{supp}\chi|)$
+operations.
+\end{proposition}
+\begin{proof}
+Given $e$ the $S^{(j)}$ are i.i.d.\ with $\mathbb E[f(S^{(j)})\mid e]=\mathrm{DFR}(e)$, so
+$\mathbb E[\prod_jf(S^{(j)})\mid e]=\mathrm{DFR}(e)^k$; take expectations. Periodicity of $f$ allows reduction modulo $q$
+coordinatewise, and the increments $(r^{(1)}_ie_i,\dots,r^{(k)}_ie_i)$ are i.i.d.\ over $i$.
+\end{proof}
+\noindent If $\max(\sum_{e_i>0}e_i,\sum_{e_i<0}|e_i|)\le M^\ast$ then every attainable $S$ lies in $[-M^\ast,M^\ast]$ and
+$\mathrm{DFR}(e)=0$ (Theorem~\ref{thm:threshold} applied to the attainable sums).
+
+\begin{proposition}[Importance sampling]\label{prop:is}
+Let $p_\theta(x)=p(x)e^{\theta x-K(\theta)}$ and $Q=\tfrac12p_\theta^{\otimes m}+\tfrac12p_{-\theta}^{\otimes m}$
+for symmetric $p$. Then $dP/dQ=e^{mK(\theta)}/\cosh(\theta S)\le e^{mK(\theta)}$, so the estimator
+$f(S)\,dP/dQ$ is unbiased with finite variance.
+\end{proposition}
+
+\begin{proposition}[Analytic upper bounds]\label{prop:bounds}
+Let $X$ be symmetric with $|X|\le B$ and $T(a)$ any upper bound on $\Pr[S\ge a]$. Then
+$\mathrm{DFR}\le\tfrac12[T(b_0+1)+T(a_0+1)]+\tfrac12[T(\lfloor c/2\rfloor+1)+T(\lfloor h/2\rfloor+1)]$.
+Admissible choices: Hoeffding $T(a)=\exp(-a^2/(2mB^2))$ (bounded, mean-zero summands) and Chernoff
+$T(a)=\exp(mK(\theta)-\theta a)$ for any $\theta\ge0$; for $\theta<0$ Markov's inequality does not apply.
+\end{proposition}
+\begin{proof}
+For $\mu=0$ the failure set $\{S\notin C_0\}$ is contained in $\{S\ge b_0+1\}\cup\{S\le-a_0-1\}$; for $\mu=1$ the set
+$\{S+h\in C_0\}$ is contained in $\{S\ge\lfloor c/2\rfloor+1\}\cup\{S\le-\lfloor h/2\rfloor-1\}$ (checked residue class by residue
+class); use the union bound and symmetry of $S$ for the left tails.
+\end{proof}

@@ -29,7 +29,7 @@ MUTANTS = [
  ("certified.py", "eps = (1 + a.eps) * (1 + b.eps) * (1 + g) - 1", "eps = max(a.eps, b.eps) + g", "error recurrence: no doubling (the P13-07 defect)"),
  ("certified.py", "    if Fraction(f) > x:\n        f = math.nextafter(f, -math.inf)", "    if False:\n        f = math.nextafter(f, -math.inf)", "P18-03: frac_down rounds to nearest"),
  ("certified.py", "w = Decimal(width)                                  # exact (D3)", "w = Decimal(repr(width))", "P18-02: repr(sigma) instead of exact sigma"),
- ("certified.py", "return _C(ROUND_FLOOR, prec).multiply(c, 1 - r), _C(ROUND_CEILING, prec).multiply(c, 1 + r)", "return c, c", "P18-02: no widening of correctly rounded exp"),
+ ("certified.py", "return F.multiply(c, F.subtract(1, r)), Cc.multiply(c, Cc.add(1, r))", "return c, c", "P18-02: no widening of correctly rounded exp"),
  ("certified.py", "upper = Fraction(num_hi, den) + m * eps_out", "upper = Fraction(num_hi, den) + eps_out", "outside mass not multiplied by m"),
  ("certified.py", "    if th < 0:", "    if th < -10:", "P18-04: negative theta accepted"),
  ("certified.py", "A = (1 + gN) * N * (S.delta + TINY_FRAC)", "A = (1 + gN) * (S.delta + TINY_FRAC)", "absolute error not multiplied by N"),

@@ -1,0 +1,15 @@
+KILLED   certified.py gamma_n too small
+KILLED   certified.py error recurrence: no doubling (the P13-07 defect)
+KILLED   certified.py P18-03: frac_down rounds to nearest
+KILLED   certified.py P18-02: repr(sigma) instead of exact sigma
+SURVIVED certified.py P18-02: no widening of correctly rounded exp
+SURVIVED certified.py outside mass not multiplied by m
+KILLED   certified.py P18-04: negative theta accepted
+SURVIVED certified.py absolute error not multiplied by N
+KILLED   noise_distributions.py P18-05: unnormalised law accepted
+KILLED   lwe.py P18-05: negative m accepted
+KILLED   saddlepoint.py asymmetric law accepted by bounds
+KILLED   perkey.py per-key: wrong step of epsilon sums
+SURVIVED certified.py truncation term dropped from upper bound
+SURVIVED saddlepoint.py log bound halved (invalid bound)
+score 0.6428571428571429

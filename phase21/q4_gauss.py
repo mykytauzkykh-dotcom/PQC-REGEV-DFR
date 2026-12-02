@@ -5,7 +5,7 @@ sys.path.insert(0, '.')
 import pandas as pd
 from src import noise_distributions as nd, certified as C, saddlepoint as SP
 import os
-rows = pd.read_csv('phase21/q4_gauss_run1.csv').to_dict('records')
+rows = pd.read_csv('phase21/q4_gauss.csv').to_dict('records')
 done = {(r['law'], r['m'], r['rho']) for r in rows}
 for s in (1.0, 2.0, 4.0):
     e = nd.discrete_gaussian(s, tail=1e-300); B = math.ceil(4 * s); name = "DG(%g)" % s
