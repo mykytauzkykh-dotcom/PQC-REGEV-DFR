@@ -31,6 +31,13 @@ and Chernoff bounds, direct Monte Carlo and importance sampling are — and wher
   refuted or partial.
 - Status: no independent human review; nothing published. See `PUBLICATION_READINESS_REPORT.md`, `REMAINING_BLOCKERS.md`.
 
+## Phases 18–23 (2 December 2026)
+Start with `PHASE18_23_FINAL_REPORT.md` and `PUBLICATION_READINESS_FINAL.md`. Manuscript: `REVISED_MANUSCRIPT_PHASE23.pdf/.docx`
+(AI-assisted working draft). Rigour: `RIGOROUS_NUMERICAL_PROOFS.md`, `CERTIFICATION_ASSUMPTIONS.md`, `CERTIFIED_DFR_RESULTS.json`.
+Mathematics: `THEOREM_BY_THEOREM_AUDIT.md`, `COUNTEREXAMPLES.json`, `PER_KEY_THEORY_EXTENDED.md`. Experiments: `PHASE21_*`.
+For the author: `AUTHOR_LEARNING_GUIDE_UK.md`, `AUTHOR_INDEPENDENT_TASKS_UK.md`. For a reviewer: `HUMAN_EXPERT_REVIEW_PACKAGE.zip`.
+Reproduce: `python reproduce_all.py --quick`.
+
 ## Phases 13–17 deliverables
 `PHASE13_EXTERNAL_AUDIT_RESPONSE.md`, `PHASE13_NUMERICAL_VERIFICATION.md`, `PHASE14_LITERATURE_REVIEW.md`,
 `SCIENTIFIC_NOVELTY_MATRIX.md`, `PHASE15_REPRODUCIBILITY_REPORT.md`, `INDEPENDENT_REFERENCE_IMPLEMENTATION/`,

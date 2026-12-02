@@ -1,0 +1,4 @@
+KILLED   certified.py outside mass not multiplied by m
+KILLED   certified.py absolute error not multiplied by N
+KILLED   certified.py truncation term dropped from upper bound
+score 1.0

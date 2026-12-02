@@ -1,6 +1,6 @@
 {
  "summary": {
-  "generated_seconds": 396.5,
+  "generated_seconds": 347.8,
   "rows": 318,
   "distinct_configurations": 180,
   "exact_rational_rows": 200,
@@ -130,7 +130,7 @@
     "float_route_lower": 0.0018401315704800047,
     "float_route_upper": 0.0018401315708741174,
     "float_route_brackets_cert": true,
-    "seconds": 45.55
+    "seconds": 40.01
    }
   ],
   "what_is_certified": {
@@ -138,9 +138,11 @@
    "float_rows_interval_certified": 118,
    "E5_positive_configs": 131,
    "E5_positive_with_certified_value": "131 (93 exact-law rows exact; 38 Gaussian rows interval-certified)",
+   "phase21_grid": "174 configurations exact (150) or interval-certified (24); 6 Gaussian not certifiable (truncation)",
    "analytic_bounds_certified": "Hoeffding and Chernoff for the 93 exact-law positive E5 configurations",
    "not_certified": "approximations (normal, LR variants, SPMF), MC/IS estimates, Hoeffding/Chernoff for Gaussian laws"
-  }
+  },
+  "regenerated": "2026-12-02 after the Phase-22 _widen fix"
  },
  "configurations": [
   {
@@ -156,7 +158,7 @@
    "float_route_lower": 1.788157544025632e-15,
    "float_route_upper": 1.788157544026954e-15,
    "float_route_brackets_cert": true,
-   "seconds": 0.48
+   "seconds": 0.45
   },
   {
    "label": "DG(0.707817)",
@@ -171,7 +173,7 @@
    "float_route_lower": 5.2722059590866084e-15,
    "float_route_upper": 5.272205959190792e-15,
    "float_route_brackets_cert": true,
-   "seconds": 1.91
+   "seconds": 1.6
   },
   {
    "label": "CBD(2)",
@@ -186,7 +188,7 @@
    "float_route_lower": 1.837360003622704e-08,
    "float_route_upper": 1.837360003625107e-08,
    "float_route_brackets_cert": true,
-   "seconds": 0.7
+   "seconds": 0.49
   },
   {
    "label": "DG(1)",
@@ -201,7 +203,7 @@
    "float_route_lower": 2.1085085412429713e-08,
    "float_route_upper": 2.1085085412750507e-08,
    "float_route_brackets_cert": true,
-   "seconds": 1.84
+   "seconds": 1.55
   },
   {
    "label": "CBD(3)",
@@ -216,7 +218,7 @@
    "float_route_lower": 4.130770626665287e-06,
    "float_route_upper": 4.130770626673036e-06,
    "float_route_brackets_cert": true,
-   "seconds": 0.82
+   "seconds": 0.68
   },
   {
    "label": "DG(1.22474)",
@@ -231,7 +233,7 @@
    "float_route_lower": 4.30309568354428e-06,
    "float_route_upper": 4.303095683612866e-06,
    "float_route_brackets_cert": true,
-   "seconds": 2.0
+   "seconds": 1.73
   },
   {
    "label": "CBD(4)",
@@ -246,7 +248,7 @@
    "float_route_lower": 6.492117612026313e-05,
    "float_route_upper": 6.492117612042183e-05,
    "float_route_brackets_cert": true,
-   "seconds": 1.43
+   "seconds": 1.31
   },
   {
    "label": "DG(1.41421)",
@@ -261,7 +263,7 @@
    "float_route_lower": 6.602876302362472e-05,
    "float_route_upper": 6.602876302508322e-05,
    "float_route_brackets_cert": true,
-   "seconds": 2.24
+   "seconds": 2.12
   },
   {
    "label": "CBD(5)",
@@ -276,7 +278,7 @@
    "float_route_lower": 0.000348251690239153,
    "float_route_upper": 0.0003482516902402022,
    "float_route_brackets_cert": true,
-   "seconds": 2.53
+   "seconds": 2.24
   },
   {
    "label": "DG(1.58114)",
@@ -291,7 +293,7 @@
    "float_route_lower": 0.0003511871961862892,
    "float_route_upper": 0.0003511871961950528,
    "float_route_brackets_cert": true,
-   "seconds": 2.32
+   "seconds": 1.87
   },
   {
    "label": "CBD(6)",
@@ -306,7 +308,7 @@
    "float_route_lower": 0.0010849768564434037,
    "float_route_upper": 0.0010849768564472895,
    "float_route_brackets_cert": true,
-   "seconds": 4.8
+   "seconds": 4.69
   },
   {
    "label": "DG(1.73205)",
@@ -321,7 +323,7 @@
    "float_route_lower": 0.00109005148647283,
    "float_route_upper": 0.0010900514864972848,
    "float_route_brackets_cert": true,
-   "seconds": 2.33
+   "seconds": 1.89
   },
   {
    "label": "CBD(7)",
@@ -336,7 +338,7 @@
    "float_route_lower": 0.0024701022050747194,
    "float_route_upper": 0.00247010220508497,
    "float_route_brackets_cert": true,
-   "seconds": 8.27
+   "seconds": 6.84
   },
   {
    "label": "DG(1.87083)",
@@ -351,7 +353,7 @@
    "float_route_lower": 0.002477032853636265,
    "float_route_upper": 0.002477032853705641,
    "float_route_brackets_cert": true,
-   "seconds": 2.63
+   "seconds": 2.28
   },
   {
    "label": "CBD(8)",
@@ -366,7 +368,7 @@
    "float_route_lower": 0.004613729678770226,
    "float_route_upper": 0.004613729678791995,
    "float_route_brackets_cert": true,
-   "seconds": 13.1
+   "seconds": 14.86
   },
   {
    "label": "DG(2)",
@@ -381,7 +383,7 @@
    "float_route_lower": 0.004621936937829733,
    "float_route_upper": 0.004621936937922742,
    "float_route_brackets_cert": true,
-   "seconds": 2.31
+   "seconds": 1.94
   },
   {
    "label": "CBD(2)",
@@ -471,7 +473,7 @@
    "float_route_lower": 0.0,
    "float_route_upper": 2.2357e-319,
    "float_route_brackets_cert": true,
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "label": "CBD(2)",
@@ -576,7 +578,7 @@
    "float_route_lower": 8.084842341883459e-26,
    "float_route_upper": 8.084842341885642e-26,
    "float_route_brackets_cert": true,
-   "seconds": 0.04
+   "seconds": 0.05
   },
   {
    "label": "CBD(2)",
@@ -606,7 +608,7 @@
    "float_route_lower": 6.996814906122635e-15,
    "float_route_upper": 6.996814906126811e-15,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "CBD(2)",
@@ -621,7 +623,7 @@
    "float_route_lower": 1.0819126032858019e-10,
    "float_route_upper": 1.0819126032868015e-10,
    "float_route_brackets_cert": true,
-   "seconds": 0.34
+   "seconds": 0.35
   },
   {
    "label": "CBD(2)",
@@ -636,7 +638,7 @@
    "float_route_lower": 3.883348411632523e-06,
    "float_route_upper": 3.8833484116403596e-06,
    "float_route_brackets_cert": true,
-   "seconds": 1.53
+   "seconds": 1.8
   },
   {
    "label": "CBD(2)",
@@ -651,7 +653,7 @@
    "float_route_lower": 6.166681299859222e-05,
    "float_route_upper": 6.166681299876751e-05,
    "float_route_brackets_cert": true,
-   "seconds": 2.9
+   "seconds": 2.79
   },
   {
    "label": "CBD(2)",
@@ -681,7 +683,7 @@
    "float_route_lower": 4.419765171576084e-13,
    "float_route_upper": 4.4197651715791366e-13,
    "float_route_brackets_cert": true,
-   "seconds": 0.23
+   "seconds": 0.24
   },
   {
    "label": "CBD(2)",
@@ -696,7 +698,7 @@
    "float_route_lower": 1.23578468599269e-07,
    "float_route_upper": 1.2357846859945048e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.88
+   "seconds": 0.76
   },
   {
    "label": "CBD(2)",
@@ -711,7 +713,7 @@
    "float_route_lower": 0.0001512975566443217,
    "float_route_upper": 0.00015129755664479794,
    "float_route_brackets_cert": true,
-   "seconds": 2.77
+   "seconds": 2.39
   },
   {
    "label": "CBD(2)",
@@ -726,7 +728,7 @@
    "float_route_lower": 0.007043644710375309,
    "float_route_upper": 0.00704364471042278,
    "float_route_brackets_cert": true,
-   "seconds": 11.34
+   "seconds": 9.15
   },
   {
    "label": "CBD(2)",
@@ -741,7 +743,7 @@
    "float_route_lower": 0.056197796246202414,
    "float_route_upper": 0.05619779624701332,
    "float_route_brackets_cert": true,
-   "seconds": 43.25
+   "seconds": 36.08
   },
   {
    "label": "CBD(4)",
@@ -756,7 +758,7 @@
    "float_route_lower": 0.12957873791493485,
    "float_route_upper": 0.1295787379152516,
    "float_route_brackets_cert": true,
-   "seconds": 0.44
+   "seconds": 0.36
   },
   {
    "label": "CBD(4)",
@@ -771,7 +773,7 @@
    "float_route_lower": 0.04734302730097186,
    "float_route_upper": 0.04734302730108759,
    "float_route_brackets_cert": true,
-   "seconds": 0.5
+   "seconds": 0.36
   },
   {
    "label": "CBD(4)",
@@ -786,7 +788,7 @@
    "float_route_lower": 0.0026328972045978343,
    "float_route_upper": 0.00263289720460427,
    "float_route_brackets_cert": true,
-   "seconds": 0.45
+   "seconds": 0.37
   },
   {
    "label": "CBD(4)",
@@ -801,7 +803,7 @@
    "float_route_lower": 1.960567127112353e-09,
    "float_route_upper": 1.9605671271171455e-09,
    "float_route_brackets_cert": true,
-   "seconds": 0.45
+   "seconds": 0.36
   },
   {
    "label": "CBD(4)",
@@ -816,7 +818,7 @@
    "float_route_lower": 1.6707068549828883e-15,
    "float_route_upper": 1.6707068549869722e-15,
    "float_route_brackets_cert": true,
-   "seconds": 0.49
+   "seconds": 0.46
   },
   {
    "label": "CBD(4)",
@@ -831,7 +833,7 @@
    "float_route_lower": 1.0124259913981797e-30,
    "float_route_upper": 1.0124259914006544e-30,
    "float_route_brackets_cert": true,
-   "seconds": 0.45
+   "seconds": 0.4
   },
   {
    "label": "CBD(4)",
@@ -846,7 +848,7 @@
    "float_route_lower": 1.3014095728101188e-51,
    "float_route_upper": 1.3014095728132998e-51,
    "float_route_brackets_cert": true,
-   "seconds": 0.45
+   "seconds": 0.41
   },
   {
    "label": "CBD(4)",
@@ -861,7 +863,7 @@
    "float_route_lower": 8.404932674959874e-105,
    "float_route_upper": 8.40493267498042e-105,
    "float_route_brackets_cert": true,
-   "seconds": 0.52
+   "seconds": 0.4
   },
   {
    "label": "CBD(4)",
@@ -876,7 +878,7 @@
    "float_route_lower": 1.1380215547157576e-172,
    "float_route_upper": 1.1380215547185393e-172,
    "float_route_brackets_cert": true,
-   "seconds": 0.51
+   "seconds": 0.37
   },
   {
    "label": "CBD(4)",
@@ -891,7 +893,7 @@
    "float_route_lower": 0.0,
    "float_route_upper": 8.8114123e-317,
    "float_route_brackets_cert": true,
-   "seconds": 0.56
+   "seconds": 0.37
   },
   {
    "label": "CBD(4)",
@@ -906,7 +908,7 @@
    "float_route_lower": 0.0,
    "float_route_upper": 8.8114123e-317,
    "float_route_brackets_cert": true,
-   "seconds": 0.49
+   "seconds": 0.37
   },
   {
    "label": "DG(1.81726)",
@@ -921,7 +923,7 @@
    "float_route_lower": 0.0018425525606483842,
    "float_route_upper": 0.0018425525606913815,
    "float_route_brackets_cert": true,
-   "seconds": 2.5
+   "seconds": 2.05
   },
   {
    "label": "DG(2.75065)",
@@ -936,7 +938,7 @@
    "float_route_lower": 0.0018411649524376556,
    "float_route_upper": 0.0018411649524943216,
    "float_route_brackets_cert": true,
-   "seconds": 3.36
+   "seconds": 2.67
   },
   {
    "label": "DG(3.68403)",
@@ -951,7 +953,7 @@
    "float_route_lower": 0.0018406965692313135,
    "float_route_upper": 0.0018406965693106177,
    "float_route_brackets_cert": true,
-   "seconds": 4.13
+   "seconds": 3.54
   },
   {
    "label": "DG(5.43765)",
@@ -966,7 +968,7 @@
    "float_route_lower": 0.0018403804209461737,
    "float_route_upper": 0.0018403804210592439,
    "float_route_brackets_cert": true,
-   "seconds": 6.31
+   "seconds": 5.88
   },
   {
    "label": "DG(7.29027)",
@@ -981,7 +983,7 @@
    "float_route_lower": 0.0018402593588605592,
    "float_route_upper": 0.0018402593590088954,
    "float_route_brackets_cert": true,
-   "seconds": 8.33
+   "seconds": 8.34
   },
   {
    "label": "DG(10.9107)",
@@ -996,7 +998,7 @@
    "float_route_lower": 0.001840179839598888,
    "float_route_upper": 0.0018401798398086807,
    "float_route_brackets_cert": true,
-   "seconds": 15.68
+   "seconds": 15.0
   },
   {
    "label": "DG(14.5169)",
@@ -1011,7 +1013,7 @@
    "float_route_lower": 0.0018401521948450473,
    "float_route_upper": 0.0018401521951116062,
    "float_route_brackets_cert": true,
-   "seconds": 22.13
+   "seconds": 19.53
   },
   {
    "label": "DG(21.7718)",
@@ -1026,7 +1028,7 @@
    "float_route_lower": 0.0018401315704800047,
    "float_route_upper": 0.0018401315708741174,
    "float_route_brackets_cert": true,
-   "seconds": 45.55
+   "seconds": 40.01
   },
   {
    "label": "DG(28.9419)",
@@ -1041,7 +1043,7 @@
    "float_route_lower": 0.0018401245662600684,
    "float_route_upper": 0.0018401245667797313,
    "float_route_brackets_cert": true,
-   "seconds": 67.11
+   "seconds": 57.18
   },
   {
    "label": "U(2)",
@@ -1056,7 +1058,7 @@
    "float_route_lower": 0.04934750313931147,
    "float_route_upper": 0.049347503139340936,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.11
   },
   {
    "label": "CBD(4)",
@@ -1071,7 +1073,7 @@
    "float_route_lower": 0.049484495538849094,
    "float_route_upper": 0.04948449553890395,
    "float_route_brackets_cert": true,
-   "seconds": 0.3
+   "seconds": 0.18
   },
   {
    "label": "DG(1.41421)",
@@ -1086,7 +1088,7 @@
    "float_route_lower": 0.04951675935819924,
    "float_route_upper": 0.04951675935871094,
    "float_route_brackets_cert": true,
-   "seconds": 0.67
+   "seconds": 0.54
   },
   {
    "label": "RG(1.38444)",
@@ -1101,7 +1103,7 @@
    "float_route_lower": 0.04951649048387114,
    "float_route_upper": 0.04951649048464681,
    "float_route_brackets_cert": true,
-   "seconds": 0.98
+   "seconds": 0.92
   },
   {
    "label": "U(2)",
@@ -1116,7 +1118,7 @@
    "float_route_lower": 0.012601412531904485,
    "float_route_upper": 0.012601412531912007,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1131,7 +1133,7 @@
    "float_route_lower": 0.012795390967898094,
    "float_route_upper": 0.012795390967912277,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1146,7 +1148,7 @@
    "float_route_lower": 0.012841045901415316,
    "float_route_upper": 0.012841045901548016,
    "float_route_brackets_cert": true,
-   "seconds": 0.66
+   "seconds": 0.53
   },
   {
    "label": "RG(1.38444)",
@@ -1161,7 +1163,7 @@
    "float_route_lower": 0.01284066606823305,
    "float_route_upper": 0.012840666068434198,
    "float_route_brackets_cert": true,
-   "seconds": 1.0
+   "seconds": 0.81
   },
   {
    "label": "U(2)",
@@ -1176,7 +1178,7 @@
    "float_route_lower": 0.002156367653397403,
    "float_route_upper": 0.0021563676533986904,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1191,7 +1193,7 @@
    "float_route_lower": 0.0022518424131925383,
    "float_route_upper": 0.0022518424131950346,
    "float_route_brackets_cert": true,
-   "seconds": 0.15
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1206,7 +1208,7 @@
    "float_route_lower": 0.0022744767860277157,
    "float_route_upper": 0.0022744767860512203,
    "float_route_brackets_cert": true,
-   "seconds": 0.66
+   "seconds": 0.53
   },
   {
    "label": "RG(1.38444)",
@@ -1221,7 +1223,7 @@
    "float_route_lower": 0.0022742883811409237,
    "float_route_upper": 0.0022742883811765497,
    "float_route_brackets_cert": true,
-   "seconds": 0.96
+   "seconds": 0.9
   },
   {
    "label": "U(2)",
@@ -1236,7 +1238,7 @@
    "float_route_lower": 0.0002296325001307102,
    "float_route_upper": 0.00022963250013084729,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1251,7 +1253,7 @@
    "float_route_lower": 0.00025326843324941146,
    "float_route_upper": 0.00025326843324969227,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1266,7 +1268,7 @@
    "float_route_lower": 0.00025899246024845354,
    "float_route_upper": 0.00025899246025113,
    "float_route_brackets_cert": true,
-   "seconds": 0.63
+   "seconds": 0.54
   },
   {
    "label": "RG(1.38444)",
@@ -1281,7 +1283,7 @@
    "float_route_lower": 0.00025894466922037307,
    "float_route_upper": 0.0002589446692244294,
    "float_route_brackets_cert": true,
-   "seconds": 1.04
+   "seconds": 0.86
   },
   {
    "label": "U(2)",
@@ -1296,7 +1298,7 @@
    "float_route_lower": 1.1487577770845253e-05,
    "float_route_upper": 1.148757777085211e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1311,7 +1313,7 @@
    "float_route_lower": 1.4073805563706555e-05,
    "float_route_upper": 1.4073805563722157e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1326,7 +1328,7 @@
    "float_route_lower": 1.4731085062331687e-05,
    "float_route_upper": 1.4731085062483916e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.71
+   "seconds": 0.58
   },
   {
    "label": "RG(1.38444)",
@@ -1341,7 +1343,7 @@
    "float_route_lower": 1.4725554620543824e-05,
    "float_route_upper": 1.4725554620774498e-05,
    "float_route_brackets_cert": true,
-   "seconds": 1.04
+   "seconds": 0.9
   },
   {
    "label": "U(2)",
@@ -1356,7 +1358,7 @@
    "float_route_lower": 1.1108048220042926e-07,
    "float_route_upper": 1.1108048220049557e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1371,7 +1373,7 @@
    "float_route_lower": 1.712361919446581e-07,
    "float_route_upper": 1.7123619194484793e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1386,7 +1388,7 @@
    "float_route_lower": 1.883663424047225e-07,
    "float_route_upper": 1.8836634240666905e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.65
+   "seconds": 0.56
   },
   {
    "label": "RG(1.38444)",
@@ -1401,7 +1403,7 @@
    "float_route_lower": 1.8821941114742567e-07,
    "float_route_upper": 1.8821941115037408e-07,
    "float_route_brackets_cert": true,
-   "seconds": 1.08
+   "seconds": 0.83
   },
   {
    "label": "U(2)",
@@ -1416,7 +1418,7 @@
    "float_route_lower": 4.746304504224121e-10,
    "float_route_upper": 4.746304504226954e-10,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1431,7 +1433,7 @@
    "float_route_lower": 1.055094045641085e-09,
    "float_route_upper": 1.0550940456422547e-09,
    "float_route_brackets_cert": true,
-   "seconds": 0.15
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1446,7 +1448,7 @@
    "float_route_lower": 1.2535577186332242e-09,
    "float_route_upper": 1.2535577186461782e-09,
    "float_route_brackets_cert": true,
-   "seconds": 0.73
+   "seconds": 0.54
   },
   {
    "label": "RG(1.38444)",
@@ -1461,7 +1463,7 @@
    "float_route_lower": 1.2518000822679525e-09,
    "float_route_upper": 1.2518000822875617e-09,
    "float_route_brackets_cert": true,
-   "seconds": 1.14
+   "seconds": 0.82
   },
   {
    "label": "U(2)",
@@ -1476,7 +1478,7 @@
    "float_route_lower": 3.448106136718404e-13,
    "float_route_upper": 3.448106136720463e-13,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1491,7 +1493,7 @@
    "float_route_lower": 1.433233669366442e-12,
    "float_route_upper": 1.433233669368031e-12,
    "float_route_brackets_cert": true,
-   "seconds": 0.17
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1506,7 +1508,7 @@
    "float_route_lower": 1.9350178022649287e-12,
    "float_route_upper": 1.9350178022849248e-12,
    "float_route_brackets_cert": true,
-   "seconds": 0.85
+   "seconds": 0.56
   },
   {
    "label": "RG(1.38444)",
@@ -1521,7 +1523,7 @@
    "float_route_lower": 1.9303238791435682e-12,
    "float_route_upper": 1.9303238791738064e-12,
    "float_route_brackets_cert": true,
-   "seconds": 1.08
+   "seconds": 0.86
   },
   {
    "label": "U(2)",
@@ -1536,7 +1538,7 @@
    "float_route_lower": 8.613384710101297e-17,
    "float_route_upper": 8.613384710106439e-17,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1551,7 +1553,7 @@
    "float_route_lower": 8.757647484482671e-16,
    "float_route_upper": 8.75764748449238e-16,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1566,7 +1568,7 @@
    "float_route_lower": 1.4115407796380325e-15,
    "float_route_upper": 1.4115407796526193e-15,
    "float_route_brackets_cert": true,
-   "seconds": 0.62
+   "seconds": 0.55
   },
   {
    "label": "RG(1.38444)",
@@ -1581,7 +1583,7 @@
    "float_route_lower": 1.4061331987821434e-15,
    "float_route_upper": 1.4061331988041703e-15,
    "float_route_brackets_cert": true,
-   "seconds": 1.05
+   "seconds": 0.84
   },
   {
    "label": "U(2)",
@@ -1596,7 +1598,7 @@
    "float_route_lower": 2.836588360778453e-19,
    "float_route_upper": 2.836588360780147e-19,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(4)",
@@ -1611,7 +1613,7 @@
    "float_route_lower": 5.880163213126048e-18,
    "float_route_upper": 5.880163213132567e-18,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(1.41421)",
@@ -1626,7 +1628,7 @@
    "float_route_lower": 1.087828691137587e-17,
    "float_route_upper": 1.0878286911488286e-17,
    "float_route_brackets_cert": true,
-   "seconds": 0.67
+   "seconds": 0.57
   },
   {
    "label": "RG(1.38444)",
@@ -1641,7 +1643,7 @@
    "float_route_lower": 1.08248102327246e-17,
    "float_route_upper": 1.0824810232894169e-17,
    "float_route_brackets_cert": true,
-   "seconds": 1.12
+   "seconds": 0.84
   },
   {
    "label": "U(3)",
@@ -1656,7 +1658,7 @@
    "float_route_lower": 0.12964472456157494,
    "float_route_upper": 0.12964472456168552,
    "float_route_brackets_cert": true,
-   "seconds": 0.16
+   "seconds": 0.12
   },
   {
    "label": "CBD(8)",
@@ -1671,7 +1673,7 @@
    "float_route_lower": 0.12945082358259227,
    "float_route_upper": 0.12945082358286822,
    "float_route_brackets_cert": true,
-   "seconds": 1.2
+   "seconds": 0.93
   },
   {
    "label": "DG(2)",
@@ -1686,7 +1688,7 @@
    "float_route_lower": 0.129429473919292,
    "float_route_upper": 0.12942947392046555,
    "float_route_brackets_cert": true,
-   "seconds": 0.77
+   "seconds": 0.64
   },
   {
    "label": "RG(1.97906)",
@@ -1701,7 +1703,7 @@
    "float_route_lower": 0.12942956275439207,
    "float_route_upper": 0.12942956275637177,
    "float_route_brackets_cert": true,
-   "seconds": 1.28
+   "seconds": 1.03
   },
   {
    "label": "U(3)",
@@ -1716,7 +1718,7 @@
    "float_route_lower": 0.04075036630199663,
    "float_route_upper": 0.04075036630203138,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(8)",
@@ -1731,7 +1733,7 @@
    "float_route_lower": 0.04092750684244018,
    "float_route_upper": 0.04092750684252743,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(2)",
@@ -1746,7 +1748,7 @@
    "float_route_lower": 0.04094697232893284,
    "float_route_upper": 0.040946972329304096,
    "float_route_brackets_cert": true,
-   "seconds": 0.69
+   "seconds": 0.58
   },
   {
    "label": "RG(1.97906)",
@@ -1761,7 +1763,7 @@
    "float_route_lower": 0.0409468912433107,
    "float_route_upper": 0.04094689124393699,
    "float_route_brackets_cert": true,
-   "seconds": 1.17
+   "seconds": 0.97
   },
   {
    "label": "U(3)",
@@ -1776,7 +1778,7 @@
    "float_route_lower": 0.009127413890007449,
    "float_route_upper": 0.009127413890015234,
    "float_route_brackets_cert": true,
-   "seconds": 0.16
+   "seconds": 0.1
   },
   {
    "label": "CBD(8)",
@@ -1791,7 +1793,7 @@
    "float_route_lower": 0.009318823937901443,
    "float_route_upper": 0.009318823937921309,
    "float_route_brackets_cert": true,
-   "seconds": 0.17
+   "seconds": 0.1
   },
   {
    "label": "DG(2)",
@@ -1806,7 +1808,7 @@
    "float_route_lower": 0.00933987021966981,
    "float_route_upper": 0.009339870219754496,
    "float_route_brackets_cert": true,
-   "seconds": 0.71
+   "seconds": 0.61
   },
   {
    "label": "RG(1.97906)",
@@ -1821,7 +1823,7 @@
    "float_route_lower": 0.009339782601211396,
    "float_route_upper": 0.00933978260135425,
    "float_route_brackets_cert": true,
-   "seconds": 1.18
+   "seconds": 1.07
   },
   {
    "label": "U(3)",
@@ -1866,7 +1868,7 @@
    "float_route_lower": 0.002005818216701621,
    "float_route_upper": 0.002005818216719808,
    "float_route_brackets_cert": true,
-   "seconds": 0.74
+   "seconds": 0.76
   },
   {
    "label": "RG(1.97906)",
@@ -1881,7 +1883,7 @@
    "float_route_lower": 0.002005774221314726,
    "float_route_upper": 0.0020057742213454048,
    "float_route_brackets_cert": true,
-   "seconds": 1.19
+   "seconds": 0.93
   },
   {
    "label": "U(3)",
@@ -1896,7 +1898,7 @@
    "float_route_lower": 0.00017110918115038133,
    "float_route_upper": 0.00017110918115052727,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.11
   },
   {
    "label": "CBD(8)",
@@ -1911,7 +1913,7 @@
    "float_route_lower": 0.0001917344465165746,
    "float_route_upper": 0.00019173444651698335,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.11
   },
   {
    "label": "DG(2)",
@@ -1926,7 +1928,7 @@
    "float_route_lower": 0.00019407244960965893,
    "float_route_upper": 0.0001940724496114186,
    "float_route_brackets_cert": true,
-   "seconds": 0.73
+   "seconds": 0.62
   },
   {
    "label": "RG(1.97906)",
@@ -1941,7 +1943,7 @@
    "float_route_lower": 0.0001940626958175325,
    "float_route_upper": 0.00019406269582050072,
    "float_route_brackets_cert": true,
-   "seconds": 1.19
+   "seconds": 1.04
   },
   {
    "label": "U(3)",
@@ -1956,7 +1958,7 @@
    "float_route_lower": 1.0338708361839361e-05,
    "float_route_upper": 1.0338708361848177e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.13
   },
   {
    "label": "CBD(8)",
@@ -1971,7 +1973,7 @@
    "float_route_lower": 1.289432927113466e-05,
    "float_route_upper": 1.2894329271162149e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(2)",
@@ -1986,7 +1988,7 @@
    "float_route_lower": 1.3197235410870455e-05,
    "float_route_upper": 1.3197235410990114e-05,
    "float_route_brackets_cert": true,
-   "seconds": 0.71
+   "seconds": 0.67
   },
   {
    "label": "RG(1.97906)",
@@ -2001,7 +2003,7 @@
    "float_route_lower": 1.3195966963751312e-05,
    "float_route_upper": 1.3195966963953146e-05,
    "float_route_brackets_cert": true,
-   "seconds": 1.15
+   "seconds": 0.99
   },
   {
    "label": "U(3)",
@@ -2016,7 +2018,7 @@
    "float_route_lower": 1.5577756747820095e-07,
    "float_route_upper": 1.5577756747833377e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.11
   },
   {
    "label": "CBD(8)",
@@ -2031,7 +2033,7 @@
    "float_route_lower": 2.4177630021803026e-07,
    "float_route_upper": 2.417763002185457e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "label": "DG(2)",
@@ -2046,7 +2048,7 @@
    "float_route_lower": 2.5300830259662846e-07,
    "float_route_upper": 2.5300830259892243e-07,
    "float_route_brackets_cert": true,
-   "seconds": 0.71
+   "seconds": 0.63
   },
   {
    "label": "RG(1.97906)",
@@ -2061,7 +2063,7 @@
    "float_route_lower": 2.5296085910069835e-07,
    "float_route_upper": 2.529608591045675e-07,
    "float_route_brackets_cert": true,
-   "seconds": 1.39
+   "seconds": 1.02
   },
   {
    "label": "U(3)",
@@ -2076,7 +2078,7 @@
    "float_route_lower": 6.760354792901028e-10,
    "float_route_upper": 6.760354792906794e-10,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.1
   },
   {
    "label": "CBD(8)",
@@ -2091,7 +2093,7 @@
    "float_route_lower": 1.5326227498233333e-09,
    "float_route_upper": 1.5326227498266007e-09,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(2)",
@@ -2106,7 +2108,7 @@
    "float_route_lower": 1.6650854289167605e-09,
    "float_route_upper": 1.6650854289318577e-09,
    "float_route_brackets_cert": true,
-   "seconds": 0.84
+   "seconds": 0.67
   },
   {
    "label": "RG(1.97906)",
@@ -2121,7 +2123,7 @@
    "float_route_lower": 1.6645170055943083e-09,
    "float_route_upper": 1.6645170056197677e-09,
    "float_route_brackets_cert": true,
-   "seconds": 1.15
+   "seconds": 1.05
   },
   {
    "label": "U(3)",
@@ -2136,7 +2138,7 @@
    "float_route_lower": 4.197160862294987e-13,
    "float_route_upper": 4.1971608622985666e-13,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(8)",
@@ -2151,7 +2153,7 @@
    "float_route_lower": 1.8551512076292485e-12,
    "float_route_upper": 1.8551512076332034e-12,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "DG(2)",
@@ -2166,7 +2168,7 @@
    "float_route_lower": 2.1491047914660218e-12,
    "float_route_upper": 2.1491047914855074e-12,
    "float_route_brackets_cert": true,
-   "seconds": 0.68
+   "seconds": 0.64
   },
   {
    "label": "RG(1.97906)",
@@ -2181,7 +2183,7 @@
    "float_route_lower": 2.1478073125146812e-12,
    "float_route_upper": 2.1478073125475326e-12,
    "float_route_brackets_cert": true,
-   "seconds": 1.19
+   "seconds": 1.06
   },
   {
    "label": "U(3)",
@@ -2211,7 +2213,7 @@
    "float_route_lower": 1.9111194315170633e-17,
    "float_route_upper": 1.9111194315211377e-17,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.14
   },
   {
    "label": "DG(2)",
@@ -2226,7 +2228,7 @@
    "float_route_lower": 2.554967695837636e-17,
    "float_route_upper": 2.5549676958608015e-17,
    "float_route_brackets_cert": true,
-   "seconds": 0.74
+   "seconds": 0.63
   },
   {
    "label": "RG(1.97906)",
@@ -2241,7 +2243,7 @@
    "float_route_lower": 2.551937828020457e-17,
    "float_route_upper": 2.5519378280594895e-17,
    "float_route_brackets_cert": true,
-   "seconds": 1.23
+   "seconds": 0.99
   },
   {
    "label": "U(5)",
@@ -2256,7 +2258,7 @@
    "float_route_lower": 0.1207717591674992,
    "float_route_upper": 0.12077175916766399,
    "float_route_brackets_cert": true,
-   "seconds": 0.21
+   "seconds": 0.18
   },
   {
    "label": "CBD(20)",
@@ -2271,7 +2273,7 @@
    "float_route_lower": 0.12060853563896809,
    "float_route_upper": 0.12060853563959542,
    "float_route_brackets_cert": true,
-   "seconds": 27.66
+   "seconds": 25.42
   },
   {
    "label": "DG(3.16228)",
@@ -2286,7 +2288,7 @@
    "float_route_lower": 0.12060162498463792,
    "float_route_upper": 0.12060162498682506,
    "float_route_brackets_cert": true,
-   "seconds": 1.15
+   "seconds": 1.05
   },
   {
    "label": "RG(3.14907)",
@@ -2301,7 +2303,7 @@
    "float_route_lower": 0.12060163649414089,
    "float_route_upper": 0.12060163649790358,
    "float_route_brackets_cert": true,
-   "seconds": 1.69
+   "seconds": 1.37
   },
   {
    "label": "U(5)",
@@ -2316,7 +2318,7 @@
    "float_route_lower": 0.04929169510364265,
    "float_route_upper": 0.049291695103709905,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2331,7 +2333,7 @@
    "float_route_lower": 0.049444587264935475,
    "float_route_upper": 0.04944458726519266,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2346,7 +2348,7 @@
    "float_route_lower": 0.04945105336535198,
    "float_route_upper": 0.04945105336624879,
    "float_route_brackets_cert": true,
-   "seconds": 1.06
+   "seconds": 0.94
   },
   {
    "label": "RG(3.14907)",
@@ -2361,7 +2363,7 @@
    "float_route_lower": 0.04945104258807408,
    "float_route_upper": 0.04945104258961692,
    "float_route_brackets_cert": true,
-   "seconds": 1.59
+   "seconds": 1.48
   },
   {
    "label": "U(5)",
@@ -2376,7 +2378,7 @@
    "float_route_lower": 0.013183314749669196,
    "float_route_upper": 0.013183314749687182,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2391,7 +2393,7 @@
    "float_route_lower": 0.013401153659138567,
    "float_route_upper": 0.013401153659208272,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2406,7 +2408,7 @@
    "float_route_lower": 0.01341036158168331,
    "float_route_upper": 0.013410361581926511,
    "float_route_brackets_cert": true,
-   "seconds": 1.08
+   "seconds": 1.06
   },
   {
    "label": "RG(3.14907)",
@@ -2421,7 +2423,7 @@
    "float_route_lower": 0.013410346240069461,
    "float_route_upper": 0.013410346240487855,
    "float_route_brackets_cert": true,
-   "seconds": 1.66
+   "seconds": 1.55
   },
   {
    "label": "U(5)",
@@ -2436,7 +2438,7 @@
    "float_route_lower": 0.002006994987841441,
    "float_route_upper": 0.002006994987844179,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2451,7 +2453,7 @@
    "float_route_lower": 0.0021091501324271445,
    "float_route_upper": 0.002109150132438115,
    "float_route_brackets_cert": true,
-   "seconds": 0.16
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2466,7 +2468,7 @@
    "float_route_lower": 0.002113500296453263,
    "float_route_upper": 0.0021135002964915916,
    "float_route_brackets_cert": true,
-   "seconds": 1.07
+   "seconds": 1.06
   },
   {
    "label": "RG(3.14907)",
@@ -2481,7 +2483,7 @@
    "float_route_lower": 0.0021134930477471497,
    "float_route_upper": 0.002113493047813089,
    "float_route_brackets_cert": true,
-   "seconds": 1.88
+   "seconds": 1.49
   },
   {
    "label": "U(5)",
@@ -2496,7 +2498,7 @@
    "float_route_lower": 0.0001250953268094289,
    "float_route_upper": 0.0001250953268095996,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "label": "CBD(20)",
@@ -2511,7 +2513,7 @@
    "float_route_lower": 0.00014228470881815522,
    "float_route_upper": 0.0001422847088188953,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "label": "DG(3.16228)",
@@ -2526,7 +2528,7 @@
    "float_route_lower": 0.0001430367891630022,
    "float_route_upper": 0.0001430367891655962,
    "float_route_brackets_cert": true,
-   "seconds": 1.11
+   "seconds": 0.95
   },
   {
    "label": "RG(3.14907)",
@@ -2541,7 +2543,7 @@
    "float_route_lower": 0.00014303553490433528,
    "float_route_upper": 0.0001430355349087979,
    "float_route_brackets_cert": true,
-   "seconds": 1.76
+   "seconds": 1.38
   },
   {
    "label": "U(5)",
@@ -2556,7 +2558,7 @@
    "float_route_lower": 4.2177351685785065e-06,
    "float_route_upper": 4.217735168584261e-06,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2571,7 +2573,7 @@
    "float_route_lower": 5.532613793691694e-06,
    "float_route_upper": 5.532613793720471e-06,
    "float_route_brackets_cert": true,
-   "seconds": 0.17
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2586,7 +2588,7 @@
    "float_route_lower": 5.593506342216349e-06,
    "float_route_upper": 5.593506342317788e-06,
    "float_route_brackets_cert": true,
-   "seconds": 1.2
+   "seconds": 0.94
   },
   {
    "label": "RG(3.14907)",
@@ -2601,7 +2603,7 @@
    "float_route_lower": 5.5934045871189305e-06,
    "float_route_upper": 5.593404587293441e-06,
    "float_route_brackets_cert": true,
-   "seconds": 1.67
+   "seconds": 1.41
   },
   {
    "label": "U(5)",
@@ -2616,7 +2618,7 @@
    "float_route_lower": 4.261613879533525e-08,
    "float_route_upper": 4.261613879539339e-08,
    "float_route_brackets_cert": true,
-   "seconds": 0.14
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2631,7 +2633,7 @@
    "float_route_lower": 7.303165036937177e-08,
    "float_route_upper": 7.303165036975164e-08,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2646,7 +2648,7 @@
    "float_route_lower": 7.46070481627472e-08,
    "float_route_upper": 7.460704816410024e-08,
    "float_route_brackets_cert": true,
-   "seconds": 1.21
+   "seconds": 0.98
   },
   {
    "label": "RG(3.14907)",
@@ -2661,7 +2663,7 @@
    "float_route_lower": 7.46044045502233e-08,
    "float_route_upper": 7.46044045525509e-08,
    "float_route_brackets_cert": true,
-   "seconds": 1.74
+   "seconds": 1.48
   },
   {
    "label": "U(5)",
@@ -2676,7 +2678,7 @@
    "float_route_lower": 8.458942897013983e-11,
    "float_route_upper": 8.458942897025525e-11,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.14
   },
   {
    "label": "CBD(20)",
@@ -2691,7 +2693,7 @@
    "float_route_lower": 2.3511883597658126e-10,
    "float_route_upper": 2.3511883597780425e-10,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "label": "DG(3.16228)",
@@ -2706,7 +2708,7 @@
    "float_route_lower": 2.446321122561349e-10,
    "float_route_upper": 2.446321122605714e-10,
    "float_route_brackets_cert": true,
-   "seconds": 1.07
+   "seconds": 0.99
   },
   {
    "label": "RG(3.14907)",
@@ -2721,7 +2723,7 @@
    "float_route_lower": 2.446160213991098e-10,
    "float_route_upper": 2.446160214067417e-10,
    "float_route_brackets_cert": true,
-   "seconds": 1.65
+   "seconds": 1.42
   },
   {
    "label": "U(5)",
@@ -2736,7 +2738,7 @@
    "float_route_lower": 4.7024830218808816e-14,
    "float_route_upper": 4.702483021887297e-14,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2751,7 +2753,7 @@
    "float_route_lower": 2.7566479847610754e-13,
    "float_route_upper": 2.7566479847754137e-13,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2766,7 +2768,7 @@
    "float_route_lower": 2.9481367173516496e-13,
    "float_route_upper": 2.9481367174051144e-13,
    "float_route_brackets_cert": true,
-   "seconds": 1.16
+   "seconds": 0.94
   },
   {
    "label": "RG(3.14907)",
@@ -2781,7 +2783,7 @@
    "float_route_lower": 2.9478087983011347e-13,
    "float_route_upper": 2.947808798393104e-13,
    "float_route_brackets_cert": true,
-   "seconds": 1.69
+   "seconds": 1.4
   },
   {
    "label": "U(5)",
@@ -2796,7 +2798,7 @@
    "float_route_lower": 7.041111326928299e-19,
    "float_route_upper": 7.041111326937906e-19,
    "float_route_brackets_cert": true,
-   "seconds": 0.12
+   "seconds": 0.1
   },
   {
    "label": "CBD(20)",
@@ -2811,7 +2813,7 @@
    "float_route_lower": 1.659635845146015e-17,
    "float_route_upper": 1.6596358451546476e-17,
    "float_route_brackets_cert": true,
-   "seconds": 0.13
+   "seconds": 0.11
   },
   {
    "label": "DG(3.16228)",
@@ -2826,7 +2828,7 @@
    "float_route_lower": 1.8652807701809162e-17,
    "float_route_upper": 1.8652807702147436e-17,
    "float_route_brackets_cert": true,
-   "seconds": 1.07
+   "seconds": 0.91
   },
   {
    "label": "RG(3.14907)",
@@ -2841,7 +2843,7 @@
    "float_route_lower": 1.8649204717324227e-17,
    "float_route_upper": 1.8649204717906067e-17,
    "float_route_brackets_cert": true,
-   "seconds": 1.71
+   "seconds": 1.64
   }
  ]
 }

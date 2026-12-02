@@ -1,0 +1,42 @@
+{
+  "generated": "2026-12-02T08:38:30+02:00",
+  "git_commit": "2de8dfdc366addc50b60152a763634cfe47a84fd",
+  "command": "python3 -m pytest -q tests INDEPENDENT_REFERENCE_IMPLEMENTATION",
+  "pytest_exit_code": 0,
+  "seconds": 61.0,
+  "collected": 915,
+  "passed": 915,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "skipped_counted_as_passed": false,
+  "per_module": {
+    "tests": {
+      "tests": 635,
+      "failed": 0,
+      "skipped": 0
+    },
+    "INDEPENDENT_REFERENCE_IMPLEMENTATION": {
+      "tests": 280,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "coverage_src_percent": 96.2,
+  "coverage_note": "line coverage of src/ via sys.monitoring (tools/line_coverage.py)",
+  "mutation": {
+    "phase22": "14 targeted mutants; round 1: 9 killed; after test fixes and the _widen bug fix, rounds 2-3: all 14 killed",
+    "logs": [
+      "phase18_23/mutation_phase22_round1.log",
+      "phase18_23/mutation_phase22_round2.log",
+      "phase18_23/mutation_phase22_round3.log"
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "cpu_count": 2
+  }
+}

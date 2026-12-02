@@ -217,11 +217,13 @@ def test_interval_route_vs_pure_fraction_route_gaussian():
 
 def test_absolute_error_term_scales_with_number_of_terms():
     """Kills the mutant that drops the factor N from the absolute error part (Phase-22 mutation survivor)."""
-    e, m, q = nd.cbd(2), 64, 97
+    # computed value exactly 0 (perfectly correct parameters), so the upper bound is the absolute-error term alone
+    e, m, q = nd.cbd(1), 4, 97
     S = C.float_power_certified(C.per_term_array(e, C.U_FRAC), m)
     N = len(S.values)
     fl = C.float_dfr_certified(e, m, q)
-    assert fl["upper_exact"] - Fraction(fl["value"]) >= N * (S.delta + C.TINY_FRAC)
+    assert fl["value"] == 0.0
+    assert fl["upper_exact"] >= N * (S.delta + C.TINY_FRAC)
 
 
 def test_widen_is_strict():
@@ -233,10 +235,11 @@ def test_widen_is_strict():
 
 def test_outside_mass_scaled_by_m():
     """Kills the mutant that adds eps_out instead of m*eps_out (Phase-22 survivor)."""
-    e, m, q = nd.discrete_gaussian(1.0), 64, 1000
+    # window part of the DFR is exactly 0 here (|S| <= 2*tau < M*), so the upper bound is the outside-mass term alone
+    e, m, q = nd.discrete_gaussian(1.0), 2, 1000
     br = C.dgauss_bracket(1.0, e.params["tau"])
     iv = C.interval_dfr(e, m, q)
-    assert iv["upper"] >= m * br["eps_out_hi"]
+    assert iv["lower"] == 0 and iv["upper"] == m * br["eps_out_hi"]
 
 
 def test_float_chernoff_bound_tight_case_not_halved():

@@ -1,0 +1,6 @@
+KILLED   certified.py P18-02: no widening of correctly rounded exp
+SURVIVED certified.py outside mass not multiplied by m
+SURVIVED certified.py absolute error not multiplied by N
+SURVIVED certified.py truncation term dropped from upper bound
+KILLED   saddlepoint.py log bound halved (invalid bound)
+score 0.4

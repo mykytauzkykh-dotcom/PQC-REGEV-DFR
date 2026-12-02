@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 0.3.0 — 2026-12-02 (branch `research/phases18-23`; not published)
+**Phase 18** — baseline verified (archive SHA-256, git fsck, master unchanged, 806 tests); P18-01…05 reproduced and fixed: exact-rational
+error bookkeeping, directed-rounding Gaussian brackets at the exact float σ, outward float conversions, Chernoff θ ≥ 0, input
+validation; P18-06 (mapping to the original P13 audit) UNVERIFIED; new defects: non-round-trip CSV parsing, interval precision limit.
+**Phase 19** — re-certification (200 exact, 118 float rows, E3b, extremes 10⁻³⁵⁸/10⁻⁶⁹⁰), certified Hoeffding/Chernoff for 93
+exact-law configurations, proofs and assumptions; Arb/MPFR not available (documented, not claimed).
+**Phase 20** — theorem-by-theorem audit with exhaustive counterexample search; reflection property (q even); literature access log
+(DT2026 read; CK2026, WWJ2024, Zhou2026, Xiao2026, Cam2026 still abstract-only); novelty matrix; no formal verification.
+**Phase 21** — frozen protocol (+ amendments A1–A4); exact per-key laws (56 configurations), moment recursion, K-key sampling error;
+CC1/CC2 robust on 172 new evaluable configurations; normal approximation off by up to 708 orders.
+**Phase 22** — Ukrainian learning guide, 55+ tasks with separate solutions, authorship record, reproduction script (Windows/Linux),
+lock file, property/boundary tests; mutation testing found an ineffective widening step in the decimal brackets (fixed).
+**Phase 23** — AI-assisted working-draft manuscript (tex/pdf/docx/bib), expert review package, final readiness assessment.
+915 tests pass, 0 skipped; line coverage of src/ 95.4%. H0–H6 and all original data/verdicts unchanged.
+
 ## 0.2.0 — 2026-12-01 (branch `research/phases13-17`; not published)
 **Phase 13 — external audit remediation** (`PHASE13_EXTERNAL_AUDIT_RESPONSE.md`)
 - Verdicts for P13-01 … P13-14 with counterexamples and regression tests (`tests/test_phase13_regressions.py`, `tests/test_certified.py`).
