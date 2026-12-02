@@ -41,3 +41,12 @@ Algorithmic properties (proved mathematically) are separated from implementation
   τ = 12; truncated and untruncated pmfs of both Gaussian kinds; outside mass): all reference values lie inside the brackets.
   This is a consistency check, **not** a proof of inclusion. mpmath, Arb and MPFR are not installed in this environment.
 * Per-key zero mass P0: rigorous under A1–A3 (28 configurations) or exact under A1 (28); see `PERKEY_CERTIFICATION_REPORT.md`.
+
+## Phase 29.2 (2 December 2026): A5 removed
+* A5 is **no longer used**. The Phase-18 erfc bracket was shown to fail (y = 500.1234567890…, prec = 120; also y = 100.… at prec = 80).
+  Gaussian brackets, erfc, π, exp and the log10 brackets of the extreme values are now computed by `src/rigorous_interval.py`
+  (exact rationals, outward dyadic rounding; proofs in `A5_RIGOROUS_PROOF.md`), i.e. under **A1 only**.
+* A4 (decimal) is no longer used by DFR certificates; it remains for the certified Chernoff bounds (`log_chernoff_certified`) and the
+  Phase-19 `log10_bracket` display function.
+* A2–A3 remain for the float route and for the per-key float sums (28 configurations; the other 28 are exact).
+* Recertification of all 180 configurations: identical float64 bounds (`RECERTIFICATION_COMPARISON.csv`).

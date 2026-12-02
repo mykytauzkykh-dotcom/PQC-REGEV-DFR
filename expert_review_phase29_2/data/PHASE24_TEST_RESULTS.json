@@ -1,0 +1,182 @@
+{
+ "S1_region_table_ties1": {
+  "violations": 0,
+  "checks": 1997,
+  "examples": []
+ },
+ "S1_production_vs_ref2_decoder": {
+  "violations": 0,
+  "checks": 1997,
+  "examples": []
+ },
+ "S1_region_table_ties0": {
+  "violations": 0,
+  "checks": 1997,
+  "examples": []
+ },
+ "S2b_converse_full_support": {
+  "violations": 0,
+  "checks": 288,
+  "examples": []
+ },
+ "S2c_remark_plus_attainable_implies_failure": {
+  "violations": 0,
+  "checks": 566,
+  "examples": []
+ },
+ "S2d_remark_minus_attainable_implies_failure": {
+  "violations": 6,
+  "checks": 510,
+  "examples": [
+   [
+    "minus_only",
+    5,
+    1,
+    "q mod 4 = 1"
+   ],
+   [
+    "minus_only",
+    9,
+    2,
+    "q mod 4 = 1"
+   ],
+   [
+    "minus_only",
+    13,
+    3,
+    "q mod 4 = 1"
+   ],
+   [
+    "minus_only",
+    17,
+    4,
+    "q mod 4 = 1"
+   ],
+   [
+    "minus_only",
+    21,
+    5,
+    "q mod 4 = 1"
+   ]
+  ]
+ },
+ "S2e_production_perfectly_correct_vs_ref2": {
+  "violations": 0,
+  "checks": 1850,
+  "examples": []
+ },
+ "S2a_sufficiency_any_law": {
+  "violations": 0,
+  "checks": 1126,
+  "examples": []
+ },
+ "S3_exact_formula_vs_bruteforce": {
+  "violations": 0,
+  "checks": 238,
+  "examples": []
+ },
+ "S4_moments_mean_zero": {
+  "violations": 0,
+  "checks": 5,
+  "examples": []
+ },
+ "S4_moments_nonzero_mean_(outside_hypothesis)": {
+  "violations": 3,
+  "checks": 3,
+  "examples": [
+   [
+    "asym_0_1",
+    "3/16",
+    "1/8"
+   ],
+   [
+    "asym_m1_0_2",
+    "29/36",
+    "7/9"
+   ],
+   [
+    "minus_only",
+    "3/16",
+    "1/8"
+   ]
+  ]
+ },
+ "S4_moments_degenerate_excluded": {
+  "violations": 0,
+  "checks": 1,
+  "examples": []
+ },
+ "S6_reflection_even_q": {
+  "violations": 0,
+  "checks": 4148,
+  "examples": []
+ },
+ "S5_perkey_invariance": {
+  "violations": 0,
+  "checks": 72,
+  "examples": []
+ },
+ "S6_reflection_odd_q_counterexamples_found": {
+  "count": 158,
+  "example": [
+   [
+    5,
+    [
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   [
+    5,
+    [
+     -1,
+     -1,
+     0
+    ]
+   ]
+  ]
+ },
+ "S7_moments_mod_q_vs_bruteforce": {
+  "violations": 0,
+  "checks": 16,
+  "examples": []
+ },
+ "S7b_zero_condition": {
+  "violations": 0,
+  "checks": 6666,
+  "examples": []
+ },
+ "S8_IS_unbiased_symmetric": {
+  "violations": 0,
+  "checks": 2,
+  "examples": []
+ },
+ "S8_IS_cosh_formula_with_asymmetric_law_(outside_hypothesis)": {
+  "violations": 2,
+  "checks": 2,
+  "examples": [
+   [
+    "asym_0_1",
+    "0.631637420935826600",
+    "0.46875"
+   ],
+   [
+    "asym_m1_0_2",
+    "0.606104219485440606",
+    "0.407021604938271604"
+   ]
+  ]
+ },
+ "S9_bound_containment": {
+  "violations": 0,
+  "checks": 1997,
+  "examples": []
+ },
+ "S9b_thresholds_attained": {
+  "violations": 0,
+  "checks": 1997,
+  "examples": []
+ },
+ "_seconds": 50.3
+}

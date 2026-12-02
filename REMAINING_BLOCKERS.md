@@ -1,4 +1,4 @@
-# Remaining blockers (updated Phase 29.1, 2 December 2026; earlier rows kept)
+# Remaining blockers (updated Phase 29.2, 2 December 2026; earlier rows kept)
 
 | ID | Blocker | Severity | Who can resolve it | How |
 |---|---|---|---|---|
@@ -51,3 +51,13 @@ Items resolved in Phases 13–16 are listed in `PHASE13_EXTERNAL_AUDIT_RESPONSE.
 | B20 (new) | The external audit's own figures (1518 tests in 83.61 s, 324/192/300 checks, mpmath at 180 digits) could not be reproduced as such: no mpmath here and the audit's scripts were not provided. Equivalent checks were rerun. Minor. |
 | B21 (new) | Per-key quantiles other than 0, variance and CV are float64 estimates without certified error bounds. Minor. |
 | B22 (new) | Windows reproduction and a clean dependency installation are still untested. Minor. |
+
+
+## Status after Phase 29.2
+| ID | Change |
+|---|---|
+| B1, B19 | **unchanged, critical**: no human has checked any proof (now including `A5_RIGOROUS_PROOF.md`) or any code; the author has ticked no checklist item. |
+| B6/B11/B12 | **partly resolved**: A5 removed; Gaussian certificates rely on A1 and written proofs only. Still no Arb/MPFR/python-flint cross-check and no formal verification; the new interval code needs independent human review (one real defect class — rounding direction in squaring — is guarded only by the proof, see mutation report). |
+| B2 | partly: Zhou 2026 full text processed by an automated summariser (not read by a human); CK2026, Xiao2026, Cam2026 PDFs still refused; Daniels 1987, Butler 2007 still unread; Fung & Robinson 2006 identified (abstract). |
+| B23 (new) | The 6 DG rows certified in Phase 29.2 are exploratory: approximations used a window with outside mass ≈ 1e-300, the reference is for the untruncated law; the effect of the difference is not bounded. Minor. |
+| B24 (new) | Two surviving mutants in `rigorous_interval.py` (one equivalent, one masked) — tests cannot replace the proof there. Minor. |

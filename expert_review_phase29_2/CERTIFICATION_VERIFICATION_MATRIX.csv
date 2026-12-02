@@ -1,0 +1,19 @@
+item,object_certified,count,method_production,independent_check_phase25,result,status,remaining_assumptions
+E3b DG m=256 q=3079,untruncated D_{Z,sigma_float} with sigma_float=21.7718177927337990240630460903048515319824218750 (exact binary value),1,interval arithmetic + directed-rounding Gaussian bracket,variance of bracket = target 474.01205 (float64 target); truncation mass*m <= 3.5e-60 << bracket width; float value of truncated law inside bracket,"[0.0018401315706770406, 0.0018401315706770408]",confirmed conditional,A1-A5
+CBD(4) m=256 q=3079 (~1e-358),CBD(4) exact law,1,exact rational (production dfr_exact),INDEPENDENT_REFERENCE_IMPLEMENTATION/refimpl.py sequential Fraction convolution: identical rational,"log10 in [-358.15491795050525, -358.1549179505052]",confirmed (exact; no assumptions),none
+CBD(4) m=256 q=4093 (~1e-690),CBD(4) exact law,1,exact rational,independent sequential Fraction convolution: identical rational,"log10 in [-690.5619626490369, -690.5619626490368]",confirmed (exact; no assumptions),none
+Exact-rational rows of CERTIFICATION_COMPARISON.csv,finite exact laws,200,exact rational,Phase 18-23 refimpl comparison (Phase 22); m=32 Phase-21 subset re-done in Phase 25,all identical,confirmed (exact),none
+Float/interval rows (118),Gaussian laws (untruncated) and float-reported values,118,interval certificate with Fraction error bound,not re-run in an independent library (Arb/MPFR unavailable); float route brackets certificate in all 118,all brackets contain float route,conditional,A1-A5
+Reported values inside certificate,historical CSV values,121 of 318,comparison,—,121 inside; 137 outside but within reported bound or last-float rounding; 9 reported as 0 but positive (underflow in old float pipeline),documented discrepancy (historical data unchanged),—
+Historical certificates with repr(sigma) (Phase 17),wrong object (sigma decimal repr not the float used),595,old pipeline,Phase 18 established all 595 exclude the rigorous bracket of the actual law,invalid as certificates of the experiment's law,superseded (kept for history),—
+Phase-21 configurations,finite laws m=32 (50 rows) + others,180 rows (174 planned configurations + rows of fixes),exact or float+bound,50 finite m=32 rows recomputed independently: 50/50 agree with CSV log10 brackets; Gaussian rows not independently recomputed,partial,partially confirmed,A1-A5 for Gaussian rows
+Saddlepoint NaN rows,DG(1) m=32 q=466 and q=502,2,—,not fixed (see Phase 27),no value,open,—
+CSV round trip,data/raw,64864 float values,repr(float),all written values are shortest repr,0 non-round-trip values; reading requires float_precision='round_trip' (P18-N1),confirmed,—
+A2 IEEE-754 double with subnormals and round-to-nearest-even,platform,—,assumed,checked behaviour: 2^-1074>0; ties to even,consistent (not a proof of the platform),assumption,A2
+A3 numpy convolution error <= gamma_n * exact,np.convolve,—,assumed (summation order not documented),200 random tests: max error/gamma_n = 0.43,consistent (empirical only),assumption,A3
+A4 decimal exp correctly rounded,Python decimal,—,assumed (documented in Python docs as correctly rounded),300 random arguments at 60 digits vs 200 digits: 0 mismatches,consistent (empirical only),assumption,A4
+A5 erfc bracket formulas,_erfc_bracket,—,series y<6 / continued fraction y>=6 with tail bounds,relative bracket widths 1e-82 ... 1e-116 at sample points; no independent erfc (mpmath unavailable),not independently verified,assumption,A5
+Arb (python-flint),—,—,—,NOT available (no network install),—,not performed,—
+MPFR (gmpy2),—,—,—,NOT available,—,not performed,—
+mpmath / SymPy / SageMath,—,—,—,NOT available,—,not performed,—
+Lean 4,—,—,—,NOT available,—,not performed,—

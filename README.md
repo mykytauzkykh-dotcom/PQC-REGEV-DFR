@@ -9,6 +9,12 @@
 Author: Mykyta Uzkykh, Kharkiv Private Lyceum "Kharkiv Collegium", Kharkiv, Ukraine · ORCID [0009-0001-7704-8083](https://orcid.org/0009-0001-7704-8083)
 Follows: MATHCRYPT 6.0 (DOI [10.5281/zenodo.24540765](https://doi.org/10.5281/zenodo.24540765)); MATHCRYPT 6.0/7.0 are not modified by this project.
 
+## Phase 29.2 status (2 December 2026)
+- Audit point on `_erfc_bracket` confirmed (fails at y = 500.1234567890…, prec = 120). Assumption A5 removed: Gaussian brackets,
+  erfc, π, exp and log10 now use proved dyadic interval arithmetic (`src/rigorous_interval.py`, `A5_RIGOROUS_PROOF.md`).
+  All 180 certificates recomputed — identical float bounds; no conclusion changed. 6 remaining DG grid rows certified (exploratory).
+- Novelty still not established; no human review. Manuscript `REVISED_MANUSCRIPT_PHASE29.2.*`.
+
 ## Phase 29.1 status (2 December 2026)
 - External AI audit (P29-01…P29-06) reproduced and addressed: see `EXTERNAL_AUDIT_RESPONSE_PHASE29.1.md`. One further rigour
   fix in the float-route lower bound. No scientific conclusion changed; novelty still not established; no human review yet.
@@ -39,9 +45,9 @@ and Chernoff bounds, direct Monte Carlo and importance sampling are — and wher
   Just above the threshold the normal approximation is off by up to 199 orders of magnitude.
 - Hoeffding bounds: up to 635 orders of magnitude loose; Chernoff: at most a factor ≈ 41.
 - Certification (scope corrected in Phase 29.1): of 180 distinct DFR configurations of E1–E5, 100 are exact rationals (no
-  assumptions) and 80 discrete-Gaussian ones are enclosed in integer-interval certificates that rely on stated
-  floating-point/decimal assumptions A1–A5; the 118 reported float values lie within their stated bounds of those
-  certificates. Monte Carlo, importance sampling and analytic approximations are **not** certified. 595 certificates
+  assumptions) and 80 others (47 discrete Gaussian, 30 rounded Gaussian, 3 large binomial) are enclosed in integer-interval certificates that rely on stated
+  floating-point/decimal assumptions A1–A5 (since Phase 29.2: exact rational interval arithmetic, A1 only); the 118 reported
+  float values lie within their stated bounds of those certificates. Monte Carlo, importance sampling and analytic approximations are **not** certified. 595 certificates
   of an earlier phase used the wrong σ and are invalid (kept as history).
 - Importance sampling (two-sided tilting): coverage 0.9475 over 400 intervals; variance reductions up to 7·10¹³.
 - Per-key DFR (exact reduction, float64 evaluation; zero mass bounded rigorously in Phase 29.1): for CBD(1) the mean exceeds the median by 10^17.6; the mean of 1000 sampled keys typically

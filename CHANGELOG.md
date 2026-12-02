@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.4.2 — 2026-12-02 (branch `research/phase29.2-rigorous-certification`; not published)
+- Audit point: Phase-18 `_erfc_bracket` violates inclusion at y = 500.(1234567890×17), prec = 120 — CONFIRMED (also y = 100.… at prec 80).
+- New `src/rigorous_interval.py` (dyadic interval arithmetic, A1 only): exp, π, √, erfc (series + repeated-integral continued
+  fraction), ln/log10; `dgauss_bracket`, `rgauss_bracket`, `_erfc_bracket`, `_pi_bracket` replaced (old kept as `*_phase18`).
+  Proofs: `A5_RIGOROUS_PROOF.md`. A5 removed; A4 no longer used by DFR certificates.
+- Recertification of all 180 configurations: identical float bounds (`RECERTIFICATION_COMPARISON.csv`); extreme values' log10 brackets
+  proved; per-key rerun identical; 6 DG grid rows certified (exploratory).
+- 86 new tests (adversarial, differential, exact-rational exp check, early-termination/zero-guard hooks); mutation 16/14.
+- Theorem audit, novelty matrix, erfc report, manuscript `REVISED_MANUSCRIPT_PHASE29.2.*`.
+
 ## 0.4.1 — 2026-12-02 (branch `research/phase29.1-external-audit`; not published)
 External AI audit of Phase 29 (P29-01…P29-06), each point reproduced before any change (`EXTERNAL_AUDIT_RESPONSE_PHASE29.1.md`).
 - P29-01: docstring of `lwe.perfectly_correct` corrected (−(M*+1) suffices only for q ≢ 1 mod 4); 241 regression tests.
