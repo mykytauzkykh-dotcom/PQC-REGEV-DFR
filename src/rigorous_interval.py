@@ -263,3 +263,38 @@ def erfc_interval(y, p: int = 256) -> I:
         N *= 2
     res = e / (sp * K)
     return I(rd(res.lo, p), ru(res.hi, p), p)
+
+
+# ------------------------------------------------------------------------------------------------ ln, log10
+def _atanh_exact(z: Fr, eps: Fr):
+    """Exact rational [S_n, S_n + tail] containing atanh(z), 0 <= z < 1: sum z^(2k+1)/(2k+1) with positive terms and
+    tail <= z^(2n+3) / ((2n+3)(1 - z^2))."""
+    s = Fr(0); t = z; k = 0
+    while True:
+        s += t / (2 * k + 1)
+        k += 1
+        t = t * z * z
+        tail = t / ((2 * k + 1) * (1 - z * z))
+        if tail < eps:
+            return s, s + tail
+
+
+def ln_interval(x, p: int = 256) -> I:
+    """Enclosure of ln(x) for an exact rational x > 0: x = m 2^e, 1 <= m < 2, ln m = 2 atanh((m-1)/(m+1)),
+    ln 2 = 2 atanh(1/3)."""
+    x = Fr(x)
+    if x <= 0:
+        raise ValueError("x must be > 0")
+    e = _ilog2(x)
+    m = x / Fr(2) ** e
+    eps = Fr(1, 1 << (p + 20))
+    a0, a1 = _atanh_exact((m - 1) / (m + 1), eps)
+    b0, b1 = _atanh_exact(Fr(1, 3), eps / (abs(e) + 1))
+    lo = 2 * a0 + 2 * e * (b0 if e >= 0 else b1)
+    hi = 2 * a1 + 2 * e * (b1 if e >= 0 else b0)
+    return I(rd(lo, p), ru(hi, p), p)
+
+
+def log10_interval(x, p: int = 256) -> I:
+    """Enclosure of log10(x) = ln(x)/ln(10) for an exact rational x > 0."""
+    return ln_interval(x, p + 16) / ln_interval(10, p + 16)

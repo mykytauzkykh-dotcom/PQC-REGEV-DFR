@@ -238,3 +238,22 @@ def test_exp_against_exact_rational_enclosure(monkeypatch, guard):
         assert (U - L) / U < F(1, 10 ** 300)
         iv = RI.exp_neg_point(a, 200)
         assert iv.lo <= U and L <= iv.hi, (guard, a)
+
+
+# ------------------------------------------------------------------ ln / log10 (used for the extreme-value brackets)
+@pytest.mark.parametrize("k", [-700, -358, -1, 0, 1, 5, 300])
+def test_log10_of_powers_of_ten_contains_integer(k):
+    iv = RI.log10_interval(F(10) ** k, 200)
+    assert iv.lo <= k <= iv.hi and iv.hi - iv.lo < F(1, 10 ** 50)
+
+
+def test_ln_matches_exp_inverse():
+    for a in (F(1, 7), F(3, 2), F(25), F(1000, 3)):
+        x = RI.exp_neg_point(a, 300)                    # x ~ exp(-a); ln(x) must enclose -a up to the width of x
+        lo = RI.ln_interval(x.lo, 300); hi = RI.ln_interval(x.hi, 300)
+        assert lo.lo <= -a <= hi.hi
+
+
+def test_ln_rejects_nonpositive():
+    with pytest.raises(ValueError):
+        RI.ln_interval(F(0))

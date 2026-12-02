@@ -1,0 +1,265 @@
+1 ('CBD(1)', 0.5, 256, 257) exact_rational -14.747594220726274
+2 ('DG(0.707817)', 0.5, 256, 257) interval_certificate -14.2780076323347
+3 ('CBD(2)', 1.0, 256, 257) exact_rational -7.735805741751174
+4 ('DG(1)', 1.0, 256, 257) interval_certificate -7.676024635382263
+5 ('CBD(3)', 1.5, 256, 257) exact_rational -5.3839689198473195
+6 ('DG(1.22474)', 1.5, 256, 257) interval_certificate -5.366218996843741
+7 ('CBD(4)', 2.0, 256, 257) exact_rational -4.187613621040076
+8 ('DG(1.41421)', 2.0, 256, 257) interval_certificate -4.180266838676231
+9 ('CBD(5)', 2.5, 256, 257) exact_rational -3.458106767050492
+10 ('DG(1.58114)', 2.5, 256, 257) interval_certificate -3.4544613262656605
+11 ('CBD(6)', 3.0, 256, 257) exact_rational -2.96457952561755
+12 ('DG(1.73205)', 3.0, 256, 257) interval_certificate -2.9625529885105015
+13 ('CBD(7)', 3.5, 256, 257) exact_rational -2.6072850766254034
+14 ('DG(1.87083)', 3.5, 256, 257) interval_certificate -2.6060682331907454
+15 ('CBD(8)', 4.0, 256, 257) exact_rational -2.3359478546464993
+16 ('DG(2)', 4.0, 256, 257) interval_certificate -2.3351759843695015
+17 ('CBD(2)', 1.0, 8, 257) exact_rational -inf
+18 ('CBD(2)', 1.0, 16, 257) exact_rational -inf
+19 ('CBD(2)', 1.0, 24, 257) exact_rational -inf
+20 ('CBD(2)', 1.0, 28, 257) exact_rational -inf
+21 ('CBD(2)', 1.0, 30, 257) exact_rational -inf
+22 ('CBD(2)', 1.0, 31, 257) exact_rational -inf
+23 ('CBD(2)', 1.0, 32, 257) exact_rational -48.465829301900975
+24 ('CBD(2)', 1.0, 33, 257) exact_rational -45.983938993241615
+25 ('CBD(2)', 1.0, 34, 257) exact_rational -44.16548466636489
+26 ('CBD(2)', 1.0, 36, 257) exact_rational -41.34560730578744
+27 ('CBD(2)', 1.0, 40, 257) exact_rational -37.2484189090035
+28 ('CBD(2)', 1.0, 48, 257) exact_rational -31.751348116320703
+29 ('CBD(2)', 1.0, 64, 257) exact_rational -25.09232844461561
+30 ('CBD(2)', 1.0, 96, 257) exact_rational -18.02573474180793
+31 ('CBD(2)', 1.0, 128, 257) exact_rational -14.155099614770426
+32 ('CBD(2)', 1.0, 192, 257) exact_rational -9.965807820045985
+33 ('CBD(2)', 1.0, 384, 257) exact_rational -5.410793643071498
+34 ('CBD(2)', 1.0, 512, 257) exact_rational -4.2099484957581
+35 ('CBD(2)', 1.0, 80, 257) exact_rational -20.93908448320631
+36 ('CBD(2)', 1.0, 150, 257) exact_rational -12.354600804722693
+37 ('CBD(2)', 1.0, 291, 257) exact_rational -6.908057190922448
+38 ('CBD(2)', 1.0, 573, 257) interval_certificate -3.8201680854887314
+39 ('CBD(2)', 1.0, 1136, 257) interval_certificate -2.15220255846919
+40 ('CBD(2)', 1.0, 2264, 257) interval_certificate -1.25028071462138
+41 ('CBD(4)', 2.0, 256, 97) exact_rational -0.8874662543581268
+42 ('CBD(4)', 2.0, 256, 127) exact_rational -1.3247439750065038
+43 ('CBD(4)', 2.0, 256, 193) exact_rational -2.5795660965893443
+44 ('CBD(4)', 2.0, 256, 389) exact_rational -8.707618283465058
+45 ('CBD(4)', 2.0, 256, 521) exact_rational -14.777099745457246
+46 ('CBD(4)', 2.0, 256, 769) exact_rational -29.994636713991415
+47 ('CBD(4)', 2.0, 256, 1031) exact_rational -50.88558600303938
+48 ('CBD(4)', 2.0, 256, 1543) exact_rational -104.07546576098788
+49 ('CBD(4)', 2.0, 256, 2053) exact_rational -171.94384951210083
+50 ('CBD(4)', 2.0, 256, 3079) exact_rational -358.15491795050525
+51 ('CBD(4)', 2.0, 256, 4093) exact_rational -690.5619626490369
+52 ('DG(1.81726)', 3.30245, 256, 257) interval_certificate -2.7345801146041593
+53 ('DG(2.75065)', 7.56605, 256, 389) interval_certificate -2.734907300721092
+54 ('DG(3.68403)', 13.57205, 256, 521) interval_certificate -2.7350177971299825
+55 ('DG(5.43765)', 29.56805, 256, 769) interval_certificate -2.735092395650521
+56 ('DG(7.29027)', 53.14805, 256, 1031) interval_certificate -2.735120964916325
+57 ('DG(10.9107)', 119.04245, 256, 1543) interval_certificate -2.7351397315696264
+58 ('DG(14.5169)', 210.74045, 256, 2053) interval_certificate -2.7351462559547217
+59 ('DG(21.7718)', 474.01205, 256, 3079) interval_certificate -2.735151123525148
+60 ('DG(28.9419)', 837.63245, 256, 4093) interval_certificate -2.7351527765985675
+61 ('U(2)', 2.0, 128, 89) exact_rational -1.3067348166568693
+62 ('CBD(4)', 2.0, 128, 89) exact_rational -1.3055308527163236
+63 ('DG(1.41421)', 2.0, 128, 89) interval_certificate -1.305247785611385
+64 ('RG(1.38444)', 2.0, 128, 89) interval_certificate -1.3052501438209823
+65 ('U(2)', 2.0, 128, 113) exact_rational -1.8995807707213321
+66 ('CBD(4)', 2.0, 128, 113) exact_rational -1.892946439545478
+67 ('DG(1.41421)', 2.0, 128, 113) interval_certificate -1.8913996015986896
+68 ('RG(1.38444)', 2.0, 128, 113) interval_certificate -1.8914124480507133
+69 ('U(2)', 2.0, 128, 139) exact_rational -2.666277191430724
+70 ('CBD(4)', 2.0, 128, 139) exact_rational -2.6474620052394444
+71 ('DG(1.41421)', 2.0, 128, 139) interval_certificate -2.6431184913450814
+72 ('RG(1.38444)', 2.0, 128, 139) interval_certificate -2.6431544673504903
+73 ('U(2)', 2.0, 128, 167) exact_rational -3.638966645766304
+74 ('CBD(4)', 2.0, 128, 167) exact_rational -3.596418936225403
+75 ('DG(1.41421)', 2.0, 128, 167) interval_certificate -3.5867128788514555
+76 ('RG(1.38444)', 2.0, 128, 167) interval_certificate -3.5867930251794946
+77 ('U(2)', 2.0, 128, 199) exact_rational -4.939771535424236
+78 ('CBD(4)', 2.0, 128, 199) exact_rational -4.851588453251018
+79 ('DG(1.41421)', 2.0, 128, 199) interval_certificate -4.831765262711971
+80 ('RG(1.38444)', 2.0, 128, 199) interval_certificate -4.831928339043019
+81 ('U(2)', 2.0, 128, 241) exact_rational -6.9543622436449954
+82 ('CBD(4)', 2.0, 128, 241) exact_rational -6.766404438836852
+83 ('DG(1.41421)', 2.0, 128, 241) interval_certificate -6.724996695032119
+84 ('RG(1.38444)', 2.0, 128, 241) interval_certificate -6.72533558962217
+85 ('U(2)', 2.0, 128, 283) exact_rational -9.323644402599374
+86 ('CBD(4)', 2.0, 128, 283) exact_rational -8.976708827870668
+87 ('DG(1.41421)', 2.0, 128, 283) interval_certificate -8.901855664649814
+88 ('RG(1.38444)', 2.0, 128, 283) interval_certificate -8.90246502423761
+89 ('U(2)', 2.0, 128, 331) exact_rational -12.462419374552042
+90 ('CBD(4)', 2.0, 128, 331) exact_rational -11.843682997988035
+91 ('DG(1.41421)', 2.0, 128, 331) interval_certificate -11.713315035092508
+92 ('RG(1.38444)', 2.0, 128, 331) interval_certificate -11.714369816831327
+93 ('U(2)', 2.0, 128, 379) exact_rational -16.064826154926642
+94 ('CBD(4)', 2.0, 128, 379) exact_rational -15.057612540146753
+95 ('DG(1.41421)', 2.0, 128, 379) interval_certificate -14.850306570496791
+96 ('RG(1.38444)', 2.0, 128, 379) interval_certificate -14.851973537949968
+97 ('U(2)', 2.0, 128, 409) exact_rational -18.547203683454413
+98 ('CBD(4)', 2.0, 128, 409) exact_rational -17.23061061923378
+99 ('DG(1.41421)', 2.0, 128, 409) interval_certificate -16.963439490987977
+100 ('RG(1.38444)', 2.0, 128, 409) interval_certificate -16.965579708421817
+101 ('U(3)', 4.0, 128, 97) exact_rational -0.8872451506292002
+102 ('CBD(8)', 4.0, 128, 97) exact_rational -0.8878951821831665
+103 ('DG(2)', 4.0, 128, 97) interval_certificate -0.8879668140599621
+104 ('RG(1.97906)', 4.0, 128, 97) interval_certificate -0.8879665159767343
+105 ('U(3)', 4.0, 128, 131) exact_rational -1.3898684830656394
+106 ('CBD(8)', 4.0, 128, 131) exact_rational -1.3879847102174283
+107 ('DG(2)', 4.0, 128, 131) interval_certificate -1.387778204999249
+108 ('RG(1.97906)', 4.0, 128, 131) interval_certificate -1.38777906501443
+109 ('U(3)', 4.0, 128, 167) exact_rational -2.0396522555865966
+110 ('CBD(8)', 4.0, 128, 167) exact_rational -2.030638893386751
+111 ('DG(2)', 4.0, 128, 167) interval_certificate -2.0296591583795913
+112 ('RG(1.97906)', 4.0, 128, 167) interval_certificate -2.029663232566703
+113 ('U(3)', 4.0, 128, 199) exact_rational -2.721278208424637
+114 ('CBD(8)', 4.0, 128, 199) exact_rational -2.700001847544827
+115 ('DG(2)', 4.0, 128, 199) interval_certificate -2.6977084287716107
+116 ('RG(1.97906)', 4.0, 128, 199) interval_certificate -2.697717954640125
+117 ('U(3)', 4.0, 128, 241) exact_rational -3.766726687033975
+118 ('CBD(8)', 4.0, 128, 241) exact_rational -3.717299855884348
+119 ('DG(2)', 4.0, 128, 241) interval_certificate -3.7120361123774654
+120 ('RG(1.97906)', 4.0, 128, 241) interval_certificate -3.7120579399181395
+121 ('U(3)', 4.0, 128, 283) exact_rational -4.985533715242354
+122 ('CBD(8)', 4.0, 128, 283) exact_rational -4.889601243787009
+123 ('DG(2)', 4.0, 128, 283) interval_certificate -4.879517036334001
+124 ('RG(1.97906)', 4.0, 128, 283) interval_certificate -4.879558780383034
+125 ('U(3)', 4.0, 128, 337) exact_rational -6.807495082105267
+126 ('CBD(8)', 4.0, 128, 337) exact_rational -6.616586272494546
+127 ('DG(2)', 4.0, 128, 337) interval_certificate -6.596865226993209
+128 ('RG(1.97906)', 4.0, 128, 337) interval_certificate -6.596946672463657
+129 ('U(3)', 4.0, 128, 397) exact_rational -9.170030511076556
+130 ('CBD(8)', 4.0, 128, 397) exact_rational -8.814564732185234
+131 ('DG(2)', 4.0, 128, 397) interval_certificate -8.778563479659978
+132 ('RG(1.97906)', 4.0, 128, 397) interval_certificate -8.77871176349706
+133 ('U(3)', 4.0, 128, 467) exact_rational -12.377044385501629
+134 ('CBD(8)', 4.0, 128, 467) exact_rational -11.73162068660766
+135 ('DG(2)', 4.0, 128, 467) interval_certificate -11.667742407565745
+136 ('RG(1.97906)', 4.0, 128, 467) interval_certificate -11.668004683334734
+137 ('U(3)', 4.0, 128, 571) exact_rational -18.036175163130046
+138 ('CBD(8)', 4.0, 128, 571) exact_rational -16.718712171747203
+139 ('DG(2)', 4.0, 128, 571) interval_certificate -16.592614586567674
+140 ('RG(1.97906)', 4.0, 128, 571) interval_certificate -16.593129910385077
+141 ('U(5)', 10.0, 128, 157) exact_rational -0.918034607697955
+142 ('CBD(20)', 10.0, 128, 157) exact_rational -0.9186219554640065
+143 ('DG(3.16228)', 10.0, 128, 157) interval_certificate -0.9186468404746297
+144 ('RG(3.14907)', 10.0, 128, 157) interval_certificate -0.9186467990253091
+145 ('U(5)', 10.0, 128, 199) exact_rational -1.3072262465335598
+146 ('CBD(20)', 10.0, 128, 199) exact_rational -1.3058812439975904
+147 ('DG(3.16228)', 10.0, 128, 199) interval_certificate -1.3058244529832446
+148 ('RG(3.14907)', 10.0, 128, 199) interval_certificate -1.3058245476298145
+149 ('U(5)', 10.0, 128, 251) exact_rational -1.8799753790820155
+150 ('CBD(20)', 10.0, 128, 251) exact_rational -1.872857813109332
+151 ('DG(3.16228)', 10.0, 128, 251) interval_certificate -1.8725595121658871
+152 ('RG(3.14907)', 10.0, 128, 251) interval_certificate -1.8725600090014105
+153 ('U(5)', 10.0, 128, 313) exact_rational -2.6974537120939437
+154 ('CBD(20)', 10.0, 128, 313) exact_rational -2.6758925054352805
+155 ('DG(3.16228)', 10.0, 128, 313) interval_certificate -2.6749976869140637
+156 ('RG(3.14907)', 10.0, 128, 313) interval_certificate -2.6749991764205827
+157 ('U(5)', 10.0, 128, 389) exact_rational -3.902758913957653
+158 ('CBD(20)', 10.0, 128, 389) exact_rational -3.8468417705591955
+159 ('DG(3.16228)', 10.0, 128, 389) interval_certificate -3.844552247316885
+160 ('RG(3.14907)', 10.0, 128, 389) interval_certificate -3.8445560555651244
+161 ('U(5)', 10.0, 128, 467) exact_rational -5.374920693073193
+162 ('CBD(20)', 10.0, 128, 467) exact_rational -5.257069644825847
+163 ('DG(3.16228)', 10.0, 128, 467) interval_certificate -5.252315865152512
+164 ('RG(3.14907)', 10.0, 128, 467) interval_certificate -5.2523237657538
+165 ('U(5)', 10.0, 128, 557) exact_rational -7.370425901778824
+166 ('CBD(20)', 10.0, 128, 557) exact_rational -7.136488885059013
+167 ('DG(3.16228)', 10.0, 128, 557) interval_certificate -7.127220142582405
+168 ('RG(3.14907)', 10.0, 128, 557) interval_certificate -7.127235531563599
+169 ('U(5)', 10.0, 128, 661) exact_rational -10.07268390678085
+170 ('CBD(20)', 10.0, 128, 661) exact_rational -9.628712577028729
+171 ('DG(3.16228)', 10.0, 128, 661) interval_certificate -9.611486534784513
+172 ('RG(3.14907)', 10.0, 128, 661) interval_certificate -9.611515101760013
+173 ('U(5)', 10.0, 128, 769) exact_rational -13.327672763776599
+174 ('CBD(20)', 10.0, 128, 769) exact_rational -12.559618688385818
+175 ('DG(3.16228)', 10.0, 128, 769) interval_certificate -12.530452380302053
+176 ('RG(3.14907)', 10.0, 128, 769) interval_certificate -12.530500689237593
+177 ('U(5)', 10.0, 128, 907) exact_rational -18.152358789002225
+178 ('CBD(20)', 10.0, 128, 907) exact_rational -16.779987193761794
+179 ('DG(3.16228)', 10.0, 128, 907) interval_certificate -16.729255787034976
+180 ('RG(3.14907)', 10.0, 128, 907) interval_certificate -16.72933968364702
+{
+ "generated_seconds": 494.0,
+ "rows": 318,
+ "distinct_configurations": 180,
+ "exact_rational_rows": 200,
+ "float_rows": 118,
+ "rows_reported_inside_certificate": 121,
+ "rows_outside_but_within_reported_bound_or_last_rounding": 137,
+ "rows_reported_zero_but_positive": [
+  {
+   "file": "E3a_modulus_fixed_noise.csv",
+   "label": "CBD(4)",
+   "m": 256,
+   "q": 3079,
+   "log10_lower_lo": -358.15491795050525,
+   "log10_upper_hi": -358.1549179505052
+  },
+  {
+   "file": "E3a_modulus_fixed_noise.csv",
+   "label": "CBD(4)",
+   "m": 256,
+   "q": 4093,
+   "log10_lower_lo": -690.5619626490369,
+   "log10_upper_hi": -690.5619626490368
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(2)",
+   "m": 16,
+   "q": 257,
+   "log10_lower_lo": -Infinity,
+   "log10_upper_hi": -Infinity
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(2)",
+   "m": 24,
+   "q": 257,
+   "log10_lower_lo": -Infinity,
+   "log10_upper_hi": -Infinity
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(2)",
+   "m": 28,
+   "q": 257,
+   "log10_lower_lo": -Infinity,
+   "log10_upper_hi": -Infinity
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(2)",
+   "m": 30,
+   "q": 257,
+   "log10_lower_lo": -Infinity,
+   "log10_upper_hi": -Infinity
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(2)",
+   "m": 31,
+   "q": 257,
+   "log10_lower_lo": -Infinity,
+   "log10_upper_hi": -Infinity
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(4)",
+   "m": 256,
+   "q": 3079,
+   "log10_lower_lo": -358.15491795050525,
+   "log10_upper_hi": -358.1549179505052
+  },
+  {
+   "file": "E5_exact_vs_approx.csv",
+   "label": "CBD(4)",
+   "m": 256,
+   "q": 4093,
+   "log10_lower_lo": -690.5619626490369,
+   "log10_upper_hi": -690.5619626490368
+  }
+ ],
+ "float_route_brackets_certificate_all": true,
+ "max_log10_width": 1.1368683772161603e-13
+}

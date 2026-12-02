@@ -1,0 +1,15 @@
+{
+ "configurations": 180,
+ "exact_rational": 100,
+ "interval": 80,
+ "depended_on_A5": 30,
+ "depended_on_A4_transcendental": 77,
+ "identical_float_bounds": 180,
+ "intersecting": 180,
+ "not_identical": [],
+ "float_route_brackets_all": true,
+ "rows_318_reported_inside_certificate_old_new": [
+  121,
+  121
+ ]
+}

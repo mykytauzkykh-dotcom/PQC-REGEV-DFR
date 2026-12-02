@@ -1,0 +1,30 @@
+[
+ {
+  "law": "CBD(4)",
+  "m": 256,
+  "q": 3079,
+  "rigorous_log10_lo": -358.1549179505052,
+  "rigorous_log10_hi": -358.1549179505052,
+  "rigorous_width": 1.458519205748705e-62,
+  "phase19_log10_bracket": [
+   -358.15491795050525,
+   -358.1549179505052
+  ],
+  "phase19_bracket_contains_rigorous": true,
+  "seconds": 0.9
+ },
+ {
+  "law": "CBD(4)",
+  "m": 256,
+  "q": 4093,
+  "rigorous_log10_lo": -690.5619626490369,
+  "rigorous_log10_hi": -690.5619626490369,
+  "rigorous_width": 2.91703841149741e-62,
+  "phase19_log10_bracket": [
+   -690.5619626490369,
+   -690.5619626490368
+  ],
+  "phase19_bracket_contains_rigorous": true,
+  "seconds": 0.0
+ }
+]
