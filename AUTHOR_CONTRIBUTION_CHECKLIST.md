@@ -45,3 +45,15 @@ commissioning the audit remediation. Everything in A–C becomes yours only afte
 - [ ] Counterexample tasks E1–E5 done. Date: ____
 - [ ] Own proofs (section Д) written and checked by a named human (with permission). Date / reviewer: ____
 - [ ] Run `python reproduce_all.py --quick` on own computer (Windows or Linux) and keep the output. Date: ____
+
+## G. Фази 24–29 (додано 2026-12-02; жоден пункт не позначено — автор позначає сам, з датою і коментарем)
+- [ ] Перевірив(ла) контрприклад до примітки після теореми 4 (q = 5) вручну.
+- [ ] Перевірив(ла) загальне доведення включення у твердженні 11.
+- [ ] Запустив(ла) `python reproduce_all.py --quick` на власному комп'ютері; результат: ______
+- [ ] Прочитав(ла) повністю принаймні одну з найближчих статей (назва: ______).
+- [ ] Розв'язав(ла) задачі 56–65 самостійно.
+- [ ] Відповів(ла) усно на ≥ 30 питань з `AUTHOR_ORAL_DEFENCE_QUESTIONS_UK.md` перед людиною-наставником.
+- [ ] Прочитав(ла) `AI_USE_AND_AUTHORSHIP_DISCLOSURE.md` і погоджуюся з описом розподілу роботи.
+- [ ] Обговорив(ла) рукопис із людиною-експертом (хто: ______, коли: ______).
+
+Станом на 2026-12-02 жоден пункт розділів A–G не позначено; автор не оголошується підготовленим.

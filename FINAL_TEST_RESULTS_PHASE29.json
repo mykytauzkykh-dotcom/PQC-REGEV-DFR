@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-02",
+ "command": "python -m pytest -q -p no:cacheprovider tests INDEPENDENT_REFERENCE_IMPLEMENTATION (via reproduce_all.py)",
+ "passed": 1518,
+ "failed": 0,
+ "skipped": 0,
+ "seconds": 59.38,
+ "new_in_phase29": "tests/test_phase24_regressions.py (603 tests)",
+ "expert_package_tests": {
+  "passed": 608,
+  "failed": 0
+ }
+}

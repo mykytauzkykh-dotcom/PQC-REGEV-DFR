@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.4.0 — 2026-12-02 (branch `research/phases24-29`; not published)
+**Phase 24** — adversarial audit of all statements; second reference implementation `REFERENCE_V2/ref2.py` (brute force from
+definitions); 21 checks with pre-registered criteria; **one false remark found** (−(M*+1) attainable does not imply DFR > 0 when
+q ≡ 1 mod 4), one inconsistent range (10⁴ vs 4000); hypotheses of Lemma 6 (mean 0) and Prop. 10 (symmetry) shown necessary;
+general proof of Prop. 11 containment.
+**Phase 25** — independent numerical audit: 10⁻³⁵⁸ and 10⁻⁶⁹⁰ reproduced exactly by an independent implementation; 50 Phase-21 rows
+recomputed; assumption checks A2–A5 (empirical); CSV round trip; Arb/MPFR/mpmath/SymPy/Sage/Lean unavailable (recorded, not imitated).
+**Phase 26** — literature access attempts (no new full texts; robots/DOI errors), verified references, novelty matrix: **novelty not
+established**.
+**Phase 27** — pre-registered statistical audit: median-zero per-key DFR exact (structural zeros), exact P(mean of K keys = 0),
+Holm recomputed (unchanged), E3b wording softened, the two NaN saddlepoint rows evaluated (CC1/CC2 within 0.1 %).
+**Phase 28** — Phase-29 manuscript (tex/pdf/docx) with only confirmed corrections; AI-use and authorship disclosure; publication
+policy matrix; PDF/DOCX consistency report (532 math objects, no lost formulas; citation styles differ).
+**Phase 29** — expert review package with questions by expertise; Ukrainian learning guide (3 levels), tasks 56–65, 40 oral-defence
+questions, checklist section G (nothing ticked); 1518 tests pass; full reproduction run; checksums; git bundle.
+
 ## 0.3.0 — 2026-12-02 (branch `research/phases18-23`; not published)
 **Phase 18** — baseline verified (archive SHA-256, git fsck, master unchanged, 806 tests); P18-01…05 reproduced and fixed: exact-rational
 error bookkeeping, directed-rounding Gaussian brackets at the exact float σ, outward float conversions, Chernoff θ ≥ 0, input

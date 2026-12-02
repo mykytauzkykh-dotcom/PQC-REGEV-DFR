@@ -1,4 +1,4 @@
-# Remaining blockers (updated Phase 23, 2 December 2026; Phase-17 list kept below the new rows)
+# Remaining blockers (updated Phase 29, 2 December 2026; earlier rows kept)
 
 | ID | Blocker | Severity | Who can resolve it | How |
 |---|---|---|---|---|
@@ -25,3 +25,17 @@
 | B16 | arXiv requires an endorsement for first submissions and bans unchecked LLM output | Major for arXiv | author's own verification first |
 
 Items resolved in Phases 13–16 are listed in `PHASE13_EXTERNAL_AUDIT_RESPONSE.md` and `CHANGELOG.md`.
+
+
+## Status after Phases 24–29
+| ID | Change |
+|---|---|
+| B1 | **unchanged, critical**: still no human verification. Phase 24 found one false remark by AI self-audit — evidence that AI checks are fallible. |
+| B2 | unchanged: Phase-26 attempts blocked (robots / DOI errors); no full texts read in Phase 26. |
+| B4 | sharpened: Phase 26 classifies novelty as **not established**; best framing is a replication/benchmark study. |
+| B6/B11/B12 | unchanged: Arb, MPFR, mpmath, SymPy, Lean unavailable; exact-rational extremes independently reproduced (Phase 25). |
+| B7 | reworded: type-I error is a possible explanation; sampler defect not excluded. |
+| B14 | **resolved**: both rows evaluated (Phase 27, `PHASE27_SADDLEPOINT_FIX.csv`). |
+| B17 (new) | DOCX citation style differs from PDF (author–year vs numeric); DOCX not opened in Word. Minor. |
+| B18 (new) | Table q4 of the manuscript does not include the two newly evaluated rows. Minor. |
+| B19 (new) | Author has not ticked any item of `AUTHOR_CONTRIBUTION_CHECKLIST.md` (A–G); author cannot yet be described as having verified or understood the work. Critical for any submission. |

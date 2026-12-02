@@ -9,6 +9,15 @@
 Author: Mykyta Uzkykh, Kharkiv Private Lyceum "Kharkiv Collegium", Kharkiv, Ukraine · ORCID [0009-0001-7704-8083](https://orcid.org/0009-0001-7704-8083)
 Follows: MATHCRYPT 6.0 (DOI [10.5281/zenodo.24540765](https://doi.org/10.5281/zenodo.24540765)); MATHCRYPT 6.0/7.0 are not modified by this project.
 
+## Phase 24–29 status (2 December 2026)
+- Adversarial audit found **one false remark** (corrected) and no error in any proved statement; nothing is human-verified or
+  formally verified. Novelty is **not established**. See `PHASE24_29_FINAL_REPORT.md`, `REMAINING_BLOCKERS.md`.
+- Current manuscript: `REVISED_MANUSCRIPT_PHASE29.{tex,pdf,docx}` (AI-generated working draft). Expert package:
+  `HUMAN_EXPERT_REVIEW_PACKAGE_PHASE29.zip`. Author materials (Ukrainian): `AUTHOR_LEARNING_GUIDE_UK.md`,
+  `AUTHOR_INDEPENDENT_TASKS_UK.md`, `AUTHOR_ORAL_DEFENCE_QUESTIONS_UK.md`, `AUTHOR_CONTRIBUTION_CHECKLIST.md`.
+- Reproduce: `pip install -r requirements-lock.txt` then `python reproduce_all.py --quick` (Windows or Linux; ~5–10 min) or
+  `python reproduce_all.py` (full, ~1 h on 2 cores).
+
 ## What this project does
 For Regev's one-bit LWE encryption the decryption-failure rate (DFR) can be computed **exactly** at small parameters.
 We use that as ground truth to measure how accurate the normal approximation, a saddlepoint approximation, Hoeffding
