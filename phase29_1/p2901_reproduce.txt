@@ -1,0 +1,23 @@
+Reproduction of P29-01 (q=5, m=1, support {-1,0}):
+ ref2 brute-force DFR = 0
+ lwe.perfectly_correct([-1,0],1,5) = True
+ q=4 q%4=0 support {-(M*+1),0}: DFR=1/8
+ q=5 q%4=1 support {-(M*+1),0}: DFR=0
+ q=6 q%4=2 support {-(M*+1),0}: DFR=1/4
+ q=7 q%4=3 support {-(M*+1),0}: DFR=1/4
+ q=8 q%4=0 support {-(M*+1),0}: DFR=1/8
+ q=9 q%4=1 support {-(M*+1),0}: DFR=0
+ q=10 q%4=2 support {-(M*+1),0}: DFR=1/4
+ q=11 q%4=3 support {-(M*+1),0}: DFR=1/4
+ q=12 q%4=0 support {-(M*+1),0}: DFR=1/8
+ q=13 q%4=1 support {-(M*+1),0}: DFR=0
+ q=14 q%4=2 support {-(M*+1),0}: DFR=1/4
+ q=15 q%4=3 support {-(M*+1),0}: DFR=1/4
+ q=16 q%4=0 support {-(M*+1),0}: DFR=1/8
+ q=17 q%4=1 support {-(M*+1),0}: DFR=0
+ q=18 q%4=2 support {-(M*+1),0}: DFR=1/4
+ q=19 q%4=3 support {-(M*+1),0}: DFR=1/4
+ q=20 q%4=0 support {-(M*+1),0}: DFR=1/8
+ q=21 q%4=1 support {-(M*+1),0}: DFR=0
+ q=22 q%4=2 support {-(M*+1),0}: DFR=1/4
+ q=23 q%4=3 support {-(M*+1),0}: DFR=1/4

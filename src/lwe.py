@@ -56,8 +56,11 @@ def perfectly_correct(support, m: int, q: int) -> bool:
     """Exact test of perfect correctness for an arbitrary finite noise support (P13-06).
 
     Theorem 3.5 gives: support within [-M*, M*]/m-scaled bound  (mB <= M*)  ==> perfect correctness, and the
-    converse holds when the positive-probability support of e is the full integer interval [-B, B] (or any set
-    whose attainable subset sums reach +-(M*+1)).  For other supports (e.g. {-4,0,4} with q = 4) the converse
+    converse holds when the positive-probability support of e is the full integer interval [-B, B], or more generally
+    whenever +(M*+1) is an attainable value of S = sum_i r_i e_i.  Attainability of -(M*+1) is NOT sufficient in general:
+    it implies a failure for q mod 4 in {0, 2, 3}, but for q = 1 (mod 4) we have -(M*+1) = -a0 in C0 and -a0 + h = b0 + 1
+    outside C0, so S = -(M*+1) decodes correctly for both messages (counterexample: support {-1, 0}, m = 1, q = 5 gives
+    DFR = 0; corrected in Phase 29.1 after the Phase-24 audit).  For other supports (e.g. {-4,0,4} with q = 4) the converse
     FAILS; this function decides the question exactly by enumerating the attainable residues of
     sum_i r_i e_i mod q (r_i in {0,1}).  Degenerate noise {0} is perfectly correct for every m, q."""
     check_modulus(q, 4)
