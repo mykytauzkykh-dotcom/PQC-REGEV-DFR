@@ -1,0 +1,7 @@
+# Exact environment of Phases 18-23 (2026-12-01), Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+pytest==9.1.1
+# optional, NOT available in the project workspace (see ARB/MPFR reports): python-flint, gmpy2

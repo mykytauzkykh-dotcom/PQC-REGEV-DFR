@@ -1,0 +1,173 @@
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 64, 'q': 206, 'rho': 1.25, 'exact_dfr': 2.5331306302343586e-36, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 3.1653693791286062e-15, 'rel_diff_var_enum_vs_moments': 6.328858328895549e-15, 'seconds': 3.6}
+{'law': 'CBD(1)', 'm': 64, 'q': 130, 'rho': 2, 'exact_dfr': 1.796788132360262e-15, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.366072281810473e-15, 'rel_diff_var_enum_vs_moments': 8.301776657279405e-15, 'seconds': 3.9}
+{'law': 'CBD(1)', 'm': 64, 'q': 66, 'rho': 4, 'exact_dfr': 4.096693816993757e-05, 'median': 7.683411240577698e-09, 'log10_mean_over_median': 3.7268794277783286, 'rel_err_mean_vs_exact': 1.4886729379024656e-15, 'rel_diff_var_enum_vs_moments': 1.9506345127580706e-15, 'seconds': 3.3}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 7.965459555662261e-59, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 3.7414515929867775e-14, 'rel_diff_var_enum_vs_moments': 3.7414515929869176e-14, 'seconds': 4.0}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 128, 'q': 410, 'rho': 1.25, 'exact_dfr': 4.4179016448825244e-70, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 2.0098991683343517e-14, 'rel_diff_var_enum_vs_moments': 1.9489606593960496e-15, 'seconds': 4.7}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 128, 'q': 258, 'rho': 2, 'exact_dfr': 6.987601566437319e-29, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.3476334605986927e-14, 'rel_diff_var_enum_vs_moments': 5.754832186621058e-15, 'seconds': 4.7}
+{'law': 'CBD(1)', 'm': 128, 'q': 130, 'rho': 4, 'exact_dfr': 1.1695737292226688e-08, 'median': 5.816744655384731e-17, 'log10_mean_over_median': 8.303347605199264, 'rel_err_mean_vs_exact': 7.638296237647357e-15, 'rel_diff_var_enum_vs_moments': 1.1544965832539848e-14, 'seconds': 3.8}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.6729523045161882e-28, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.5010152060469418e-14, 'rel_diff_var_enum_vs_moments': 5.1010212305622235e-15, 'seconds': 4.8}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 256, 'q': 818, 'rho': 1.25, 'exact_dfr': 1.859611441328254e-137, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.160432824042477e-14, 'rel_diff_var_enum_vs_moments': 3.7745928957109365e-14, 'seconds': 7.5}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(1)', 'm': 256, 'q': 514, 'rho': 2, 'exact_dfr': 1.4480940125145506e-55, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 8.504781761937282e-15, 'rel_diff_var_enum_vs_moments': 3.484736667918308e-14, 'seconds': 6.6}
+{'law': 'CBD(1)', 'm': 256, 'q': 258, 'rho': 4, 'exact_dfr': 1.2600720217117929e-15, 'median': 1.1564102402147172e-33, 'log10_mean_over_median': 18.037283439950063, 'rel_err_mean_vs_exact': 7.82555373451346e-15, 'rel_diff_var_enum_vs_moments': 9.755455254131408e-15, 'seconds': 4.2}
+{'law': 'CBD(1)', 'm': 256, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.7881575440262923e-15, 'median': 4.441690627922448e-33, 'log10_mean_over_median': 17.60485747343254, 'rel_err_mean_vs_exact': 7.720273802208516e-15, 'rel_diff_var_enum_vs_moments': 1.0049342247779624e-14, 'seconds': 4.2}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 64, 'q': 410, 'rho': 1.25, 'exact_dfr': 7.333678582878463e-60, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 4.521999004563172e-15, 'rel_diff_var_enum_vs_moments': 4.890588766293705e-15, 'seconds': 6.4}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 64, 'q': 258, 'rho': 2, 'exact_dfr': 4.070260242210684e-26, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.1281280642157727e-15, 'rel_diff_var_enum_vs_moments': 4.129615164587004e-15, 'seconds': 5.7}
+{'law': 'CBD(2)', 'm': 64, 'q': 130, 'rho': 4, 'exact_dfr': 2.377792335259986e-08, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 5.566041072885093e-16, 'rel_diff_var_enum_vs_moments': 1.2480462793996876e-15, 'seconds': 5.4}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 8.084842341884552e-26, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.1358971798649156e-15, 'rel_diff_var_enum_vs_moments': 3.885306421681347e-15, 'seconds': 5.9}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 128, 'q': 818, 'rho': 1.25, 'exact_dfr': 3.0042774294695508e-117, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 3.048142180462885e-15, 'rel_diff_var_enum_vs_moments': 2.0508401037922768e-14, 'seconds': 9.9}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 128, 'q': 514, 'rho': 2, 'exact_dfr': 4.0579915063345475e-50, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.7549755336360052e-14, 'rel_diff_var_enum_vs_moments': 1.5443007766930278e-14, 'seconds': 8.4}
+{'law': 'CBD(2)', 'm': 128, 'q': 258, 'rho': 4, 'exact_dfr': 5.101694107440795e-15, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.586889196741266e-15, 'rel_diff_var_enum_vs_moments': 1.0518258875359848e-14, 'seconds': 7.0}
+{'law': 'CBD(2)', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 6.996814906124721e-15, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.132402983387275e-15, 'rel_diff_var_enum_vs_moments': 1.028748211630535e-14, 'seconds': 6.8}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 256, 'q': 1638, 'rho': 1.25, 'exact_dfr': 5.48926701110834e-233, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.1561856243159833e-14, 'rel_diff_var_enum_vs_moments': 2.834633921838794e-15, 'seconds': 37.4}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(2)', 'm': 256, 'q': 1026, 'rho': 2, 'exact_dfr': 5.618268259219499e-98, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.8618514805722996e-14, 'rel_diff_var_enum_vs_moments': 1.0776236383197632e-14, 'seconds': 23.0}
+{'law': 'CBD(2)', 'm': 256, 'q': 514, 'rho': 4, 'exact_dfr': 3.1964411088869957e-28, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.399153011639678e-15, 'rel_diff_var_enum_vs_moments': 1.0590240705572046e-14, 'seconds': 16.0}
+{'law': 'CBD(2)', 'm': 256, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.8373600036239062e-08, 'median': 7.278860297761833e-15, 'log10_mean_over_median': 6.402130874147494, 'rel_err_mean_vs_exact': 1.2605617356317324e-15, 'rel_diff_var_enum_vs_moments': 1.2342169676813488e-15, 'seconds': 15.5}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(3)', 'm': 64, 'q': 614, 'rho': 1.25, 'exact_dfr': 1.3424645751866887e-81, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.3949496891688616e-15, 'rel_diff_var_enum_vs_moments': 8.742315256502078e-15, 'seconds': 11.4}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(3)', 'm': 64, 'q': 386, 'rho': 2, 'exact_dfr': 9.799537100954651e-36, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.40948343172738e-15, 'rel_diff_var_enum_vs_moments': 4.244924280874496e-15, 'seconds': 11.0}
+{'law': 'CBD(3)', 'm': 64, 'q': 194, 'rho': 4, 'exact_dfr': 2.400852102289625e-11, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 3.4991964262312703e-15, 'rel_diff_var_enum_vs_moments': 4.021187929666883e-15, 'seconds': 10.1}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(3)', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 5.9546253100229675e-18, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 4.786827330504385e-15, 'rel_diff_var_enum_vs_moments': 6.111060991124704e-15, 'seconds': 10.3}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(3)', 'm': 128, 'q': 1230, 'rho': 1.25, 'exact_dfr': 9.310362038241183e-162, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 5.0890558593965804e-15, 'rel_diff_var_enum_vs_moments': 2.999689106955115e-15, 'seconds': 54.9}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'CBD(3)', 'm': 128, 'q': 770, 'rho': 2, 'exact_dfr': 2.5441791688706507e-69, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 3.03490276104631e-15, 'rel_diff_var_enum_vs_moments': 2.5229788358635365e-15, 'seconds': 49.8}
+{'law': 'CBD(3)', 'm': 128, 'q': 386, 'rho': 4, 'exact_dfr': 6.079394585179132e-21, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 2.103725684811696e-15, 'rel_diff_var_enum_vs_moments': 1.5195596496677805e-15, 'seconds': 53.0}
+{'law': 'CBD(3)', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.630185794374034e-10, 'median': 1.4552905979517226e-26, 'log10_mean_over_median': 16.0492873807736, 'rel_err_mean_vs_exact': 2.061373157644908e-15, 'rel_diff_var_enum_vs_moments': 1.9942721729337066e-15, 'seconds': 58.8}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(1)', 'm': 64, 'q': 206, 'rho': 1.25, 'exact_dfr': 2.1423741322296097e-30, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.3735821072575983e-14, 'rel_diff_var_enum_vs_moments': 2.934833933668631e-15, 'seconds': 4.0}
+{'law': 'U(1)', 'm': 64, 'q': 130, 'rho': 2, 'exact_dfr': 1.4850523062989135e-12, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.631848717085637e-15, 'rel_diff_var_enum_vs_moments': 4.0472258103001175e-15, 'seconds': 3.6}
+{'law': 'U(1)', 'm': 64, 'q': 66, 'rho': 4, 'exact_dfr': 0.000343982628450462, 'median': 2.6506000381232298e-06, 'log10_mean_over_median': 2.113192310835937, 'rel_err_mean_vs_exact': 1.4183593509250123e-15, 'rel_diff_var_enum_vs_moments': 1.384789376387665e-15, 'seconds': 3.7}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(1)', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 7.893870178713355e-51, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 4.330454277917582e-14, 'rel_diff_var_enum_vs_moments': 4.0297282863957024e-14, 'seconds': 4.0}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(1)', 'm': 128, 'q': 410, 'rho': 1.25, 'exact_dfr': 2.1236678582548626e-58, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.662764379875381e-15, 'rel_diff_var_enum_vs_moments': 2.339821889533146e-14, 'seconds': 5.2}
+{'law': 'U(1)', 'm': 128, 'q': 258, 'rho': 2, 'exact_dfr': 3.3272660203823467e-23, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.715512510748453e-15, 'rel_diff_var_enum_vs_moments': 7.29415198720426e-16, 'seconds': 4.4}
+{'law': 'U(1)', 'm': 128, 'q': 130, 'rho': 4, 'exact_dfr': 6.315138748466339e-07, 'median': 1.4800232196142173e-11, 'log10_mean_over_median': 4.630114367824117, 'rel_err_mean_vs_exact': 9.724234276064078e-15, 'rel_diff_var_enum_vs_moments': 4.13474961360077e-15, 'seconds': 4.1}
+{'law': 'U(1)', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 6.42513310189582e-23, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.330578984308911e-15, 'rel_diff_var_enum_vs_moments': 3.122155576768407e-16, 'seconds': 4.3}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(2)', 'm': 64, 'q': 410, 'rho': 1.25, 'exact_dfr': 6.026163897137474e-38, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.930105006773573e-15, 'rel_diff_var_enum_vs_moments': 4.563869870770409e-15, 'seconds': 6.4}
+{'law': 'U(2)', 'm': 64, 'q': 258, 'rho': 2, 'exact_dfr': 1.1909348537297138e-15, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 2.6495518298099826e-15, 'rel_diff_var_enum_vs_moments': 1.9724646794129874e-15, 'seconds': 6.1}
+{'law': 'U(2)', 'm': 64, 'q': 130, 'rho': 4, 'exact_dfr': 5.0694697865758806e-05, 'median': 3.318379349082079e-08, 'log10_mean_over_median': 3.184036507037454, 'rel_err_mean_vs_exact': 1.3366809278513046e-16, 'rel_diff_var_enum_vs_moments': 3.3991524127707793e-15, 'seconds': 6.2}
+{'law': 'U(2)', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.7016806715151649e-15, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 2.897359498854357e-15, 'rel_diff_var_enum_vs_moments': 1.926017510358663e-15, 'seconds': 6.2}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(2)', 'm': 128, 'q': 818, 'rho': 1.25, 'exact_dfr': 9.149860324383966e-74, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 2.7469882218138228e-15, 'rel_diff_var_enum_vs_moments': 1.7305736270342262e-14, 'seconds': 10.4}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'U(2)', 'm': 128, 'q': 514, 'rho': 2, 'exact_dfr': 1.7270538794498047e-29, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.4767131676769967e-14, 'rel_diff_var_enum_vs_moments': 7.997167837234059e-15, 'seconds': 8.8}
+{'law': 'U(2)', 'm': 128, 'q': 258, 'rho': 4, 'exact_dfr': 1.3145657182726794e-08, 'median': 9.87674664759153e-16, 'log10_mean_over_median': 7.124168388752398, 'rel_err_mean_vs_exact': 7.425061442307493e-15, 'rel_diff_var_enum_vs_moments': 1.743465891913661e-14, 'seconds': 8.2}
+{'law': 'U(2)', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 1.532569557544235e-08, 'median': 1.5067047342233118e-15, 'log10_mean_over_median': 7.007392041753018, 'rel_err_mean_vs_exact': 7.340388744734983e-15, 'rel_diff_var_enum_vs_moments': 1.7197744075340594e-14, 'seconds': 8.2}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'sparse{-2,0,2}', 'm': 64, 'q': 410, 'rho': 1.25, 'exact_dfr': 2.1423741322296097e-30, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.3735821072575983e-14, 'rel_diff_var_enum_vs_moments': 2.7717876040203737e-15, 'seconds': 4.3}
+{'law': 'sparse{-2,0,2}', 'm': 64, 'q': 258, 'rho': 2, 'exact_dfr': 1.4850523062989135e-12, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.631848717085637e-15, 'rel_diff_var_enum_vs_moments': 4.1737016168719966e-15, 'seconds': 3.7}
+{'law': 'sparse{-2,0,2}', 'm': 64, 'q': 130, 'rho': 4, 'exact_dfr': 0.000343982628450462, 'median': 2.6506000381232298e-06, 'log10_mean_over_median': 2.113192310835937, 'rel_err_mean_vs_exact': 1.4183593509250123e-15, 'rel_diff_var_enum_vs_moments': 1.384789376387665e-15, 'seconds': 3.9}
+{'law': 'sparse{-2,0,2}', 'm': 64, 'q': 257, 'rho': 'q257', 'exact_dfr': 2.8963123554617047e-12, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 1.6734249648654586e-15, 'rel_diff_var_enum_vs_moments': 4.05550588085715e-15, 'seconds': 3.8}
+/home/claude/MATHCRYPT_PQC_RESEARCH/phase21/q1_q3.py:42: RuntimeWarning: All-NaN slice encountered
+  r[f"K{K}_ratio_median"] = float(np.nanmedian(ratio)); r[f"K{K}_ratio_q05"] = float(np.nanquantile(ratio, 0.05))
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+{'law': 'sparse{-2,0,2}', 'm': 128, 'q': 818, 'rho': 1.25, 'exact_dfr': 2.1236678582548626e-58, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 6.662764379875381e-15, 'rel_diff_var_enum_vs_moments': 2.317954395238444e-14, 'seconds': 6.2}
+{'law': 'sparse{-2,0,2}', 'm': 128, 'q': 514, 'rho': 2, 'exact_dfr': 3.3272660203823467e-23, 'median': 0.0, 'log10_mean_over_median': inf, 'rel_err_mean_vs_exact': 9.715512510748453e-15, 'rel_diff_var_enum_vs_moments': 9.117689984005325e-16, 'seconds': 4.8}
+{'law': 'sparse{-2,0,2}', 'm': 128, 'q': 258, 'rho': 4, 'exact_dfr': 6.315138748466339e-07, 'median': 1.4800232196142173e-11, 'log10_mean_over_median': 4.630114367824117, 'rel_err_mean_vs_exact': 9.724234276064078e-15, 'rel_diff_var_enum_vs_moments': 4.5699864150324314e-15, 'seconds': 4.3}
+{'law': 'sparse{-2,0,2}', 'm': 128, 'q': 257, 'rho': 'q257', 'exact_dfr': 8.185583548442285e-07, 'median': 2.544712371789351e-11, 'log10_mean_over_median': 4.507410944360449, 'rel_err_mean_vs_exact': 9.183728151320963e-15, 'rel_diff_var_enum_vs_moments': 4.023809936522955e-15, 'seconds': 4.3}
+{'law': 'DG(1.0)', 'm': 64, 'q': 818, 'rho': 1.25, 'moment1': 2.047810100364456e-163, 'dfr_float': 2.0478101003644635e-163, 'moment2': 2.8084475030112066e-182, 'cv': 8.183582677509418e+71, 'truncation_bound_on_moments': 4.159068255189438e-77}
+{'law': 'DG(1.0)', 'm': 64, 'q': 514, 'rho': 2, 'moment1': 1.2816844832851987e-74, 'dfr_float': 1.281684483285198e-74, 'moment2': 1.4172907622691755e-88, 'cv': 9.2885591631511e+29, 'truncation_bound_on_moments': 4.159068255189438e-77}
+{'law': 'DG(1.0)', 'm': 64, 'q': 258, 'rho': 4, 'moment1': 2.5436737620783338e-24, 'dfr_float': 2.543673762078331e-24, 'moment2': 8.23532214538556e-31, 'cv': 356762243.1594468, 'truncation_bound_on_moments': 4.159068255189438e-77}
+{'law': 'DG(1.0)', 'm': 128, 'q': 1638, 'rho': 1.25, 'moment1': 0.0, 'dfr_float': 0.0, 'moment2': 0.0, 'cv': None, 'truncation_bound_on_moments': 8.318136510378876e-77}
+{'law': 'DG(1.0)', 'm': 128, 'q': 1026, 'rho': 2, 'moment1': 1.05360697863414e-146, 'dfr_float': 1.0536069786341388e-146, 'moment2': 9.041230201931461e-174, 'cv': 2.8538761694148026e+59, 'truncation_bound_on_moments': 8.318136510378876e-77}
+{'law': 'DG(1.0)', 'm': 128, 'q': 514, 'rho': 4, 'moment1': 1.4913380730963257e-46, 'dfr_float': 1.4913380730963222e-46, 'moment2': 1.0220204740023055e-58, 'cv': 6.778813609694064e+16, 'truncation_bound_on_moments': 8.318136510378876e-77}
+{'law': 'DG(1.5)', 'm': 64, 'q': 1230, 'rho': 1.25, 'moment1': 5.065986415854748e-164, 'dfr_float': 5.0659864158547415e-164, 'moment2': 6.4311908183890874e-183, 'cv': 1.583002777594806e+72, 'truncation_bound_on_moments': 3.0016176619386293e-69}
+{'law': 'DG(1.5)', 'm': 64, 'q': 770, 'rho': 2, 'moment1': 2.0533880820901436e-74, 'dfr_float': 2.053388082090141e-74, 'moment2': 2.2674273059435965e-88, 'cv': 7.333235786807989e+29, 'truncation_bound_on_moments': 3.0016176619386293e-69}
+{'law': 'DG(1.5)', 'm': 64, 'q': 386, 'rho': 4, 'moment1': 3.360259323430465e-24, 'dfr_float': 3.360259323430457e-24, 'moment2': 1.126764539940551e-30, 'cv': 315895755.59502876, 'truncation_bound_on_moments': 3.0016176619386293e-69}

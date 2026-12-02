@@ -35,3 +35,13 @@ as done in any submission, cover letter or presentation.
 ## E. What may be claimed as your personal contribution today
 Only: conceptualisation of the project, setting of the rules, approval of the protocol and research direction, and
 commissioning the audit remediation. Everything in A–C becomes yours only after you have done it.
+
+## F. Phase 22 learning package (added 2026-12-01)
+- [ ] Study `AUTHOR_LEARNING_GUIDE_UK.md` sections 1–10. Date: ____
+- [ ] Theory questions A1–A20 answered in writing without AI. Date: ____
+- [ ] Mathematical problems B1–B15 solved. Date: ____
+- [ ] Programming tasks C1–C10 done (own code, no AI). Date: ____
+- [ ] Mini-experiments D1–D5 run and written up. Date: ____
+- [ ] Counterexample tasks E1–E5 done. Date: ____
+- [ ] Own proofs (section Д) written and checked by a named human (with permission). Date / reviewer: ____
+- [ ] Run `python reproduce_all.py --quick` on own computer (Windows or Linux) and keep the output. Date: ____

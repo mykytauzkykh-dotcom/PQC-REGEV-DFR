@@ -37,3 +37,24 @@ numpy PCG64 via `numpy.random.default_rng(seed)`; seeds 20261221 … 20261240 re
 ## Separation of planned and exploratory work
 Anything decided after looking at Phase-21 results is labelled **exploratory** in `PHASE21_STATISTICAL_ANALYSIS.md`.
 No conclusion is extended to ML-KEM or to real cryptosystems.
+
+## Amendment A1 (2026-12-01, after the finite-law part of Q4 had run and before any Gaussian configuration with m = 512 was computed)
+Reason: computational feasibility. With the default window (outside mass ≤ 10⁻⁶⁰) the Gaussian certificate cannot be informative
+when the DFR is below ~m·10⁻⁶⁰ (observed: DG(1), m = 128, q = 2006 gave the valid but useless bracket [10⁻⁴⁶⁷, 10⁻⁷⁶]), and the
+automatic precision then grows to 8192 bits, which is infeasible for m = 512 in pure Python.
+Change: Gaussian laws in Q4 use the window `discrete_gaussian(σ, tail=1e-300)`; `interval_dfr` precision is capped at 4096 bits;
+a Gaussian configuration whose certificate has relative width > 10⁻⁶ is reported as **not certified** and excluded from the Q4
+accuracy summary (it stays in the CSV). The finite-law part of Q4 (run 1, log `phase21/q4_run1.log`) is kept unchanged. The
+DG(1) configurations already computed in run 1 are recomputed under the amended rule.
+
+## Amendment A2 (2026-12-01, after DG(1) with m = 32, 128 under A1; before any DG(2)/DG(4) result)
+Reason: computational feasibility. The first Gaussian configuration with m = 512 (DG(1), q = 8194) did not finish within ~10 minutes:
+the integer-interval route needs > 2000 bits for ~4·10⁴ coefficients, and pure-Python big-integer multiplication is too slow.
+Change: Gaussian configurations with m = 512 are **dropped** from Q4 (reported as "not computed"); for m ∈ {32, 128} the precision cap is
+2560 bits. Finite laws are unaffected.
+
+## Amendment A3 (2026-12-01)
+Reason: computational feasibility. The Q2 moment recursion for discrete Gaussians costs O(m·q²·|window|); for DG(1.5), m = 128,
+q = 1538 and larger it did not finish in reasonable time while other Phase-21 jobs shared the two CPUs. The run was stopped after
+the configurations listed in `phase21/dgauss_moments.csv` (all DG(1.0) configurations and DG(1.5) with m = 64); the remaining Gaussian
+moment configurations are reported as "not computed". Q1 and Q3 (finite laws) were complete before the stop.
