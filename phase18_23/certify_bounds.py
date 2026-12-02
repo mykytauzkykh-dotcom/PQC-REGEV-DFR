@@ -1,6 +1,6 @@
 """Phase 19: rigorous Hoeffding and Chernoff DFR upper bounds for the E5 configurations with exact (rational) laws,
 compared with the exact DFR (log10 brackets) and with the float-evaluated bounds of Phase 13."""
-import json, math, re, sys
+import json, math, os, re, sys
 from decimal import Decimal, localcontext
 from fractions import Fraction
 sys.path.insert(0, '.')
@@ -11,6 +11,8 @@ from src.analytical_bounds import CGF
 v = pd.read_csv('phase13_17/saddlepoint/variants.csv', float_precision='round_trip')
 d = pd.read_csv('data/raw/E5_exact_vs_approx.csv', float_precision='round_trip')
 P = 80
+OUT = os.environ.get('MCPQC_OUTPUT_DIR', 'phase18_23')   # Phase 29.1: reproduction writes elsewhere
+os.makedirs(OUT, exist_ok=True)
 def dec_exp_up(x: Fraction):
     with localcontext() as ctx:
         ctx.prec = P
@@ -55,10 +57,10 @@ df = pd.DataFrame(rows)
 mv = v.drop_duplicates(['label', 'm', 'q']).set_index(['label', 'm', 'q'])
 df['log10_chernoff_float_phase13'] = [mv.loc[(r.label, r.m, r.q)].chernoff for r in df.itertuples()]
 df['log10_hoeffding_float_phase13'] = [mv.loc[(r.label, r.m, r.q)].hoeffding for r in df.itertuples()]
-df.to_csv('phase18_23/certified_bounds.csv', index=False)
+df.to_csv(os.path.join(OUT, 'certified_bounds.csv'), index=False)
 s = {"configs": len(df), "chernoff_all_valid": bool(df.chernoff_valid.all()), "hoeffding_all_valid": bool(df.hoeffding_valid.all()),
      "max_abs_diff_chernoff_vs_float": float((df.log10_chernoff_certified - df.log10_chernoff_float_phase13).abs().max()),
      "max_abs_diff_hoeffding_vs_float": float((df.log10_hoeffding_certified - df.log10_hoeffding_float_phase13).abs().max()),
      "max_chernoff_looseness_log10": float((df.log10_chernoff_certified - df.log10_exact_hi).max()),
      "max_hoeffding_looseness_log10": float((df.log10_hoeffding_certified - df.log10_exact_hi).max())}
-json.dump(s, open('phase18_23/certified_bounds_summary.json', 'w'), indent=1); print(s)
+json.dump(s, open(os.path.join(OUT, 'certified_bounds_summary.json'), 'w'), indent=1); print(s)
