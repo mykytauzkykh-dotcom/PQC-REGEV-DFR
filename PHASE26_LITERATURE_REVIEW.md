@@ -7,8 +7,8 @@ accessed; statements about their content are second-hand and marked so.
 
 ## Newly verified bibliographic data
 * CK2026: title "Probabilistic modeling of decryption-failure bounds in CRYSTALS-Kyber under the post-quantum threat model", Machine
-  Learning: Science and Technology 7(1), published 2026-02-01, DOI 10.1088/2632-2153/ae3f75 (institutional repository record). The
-  Phase-23 bibliography had the DOI and journal; the title is now recorded. Its keywords include exact-tail computation with
+  Learning: Science and Technology 7(1), published 2026-02-01, DOI 10.1088/2632-2153/ae3f75 (institutional repository record) — consistent
+  with the Phase-23 bibliography entry. Its keywords include exact-tail computation with
   centred-binomial noise, so methodological overlap with our exact computations is likely; it cannot be assessed without the text.
 * Zhou2026 (ePrint 2026/1350): refined DFR evaluation; uses a saddlepoint approximation for a weighted chi-squared model (abstract).
 * Xiao2026 (ePrint 2026/2250), Cam2026 (ePrint 2026/2751): titles and authors confirmed from landing pages.
