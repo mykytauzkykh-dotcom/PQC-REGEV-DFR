@@ -1,0 +1,52 @@
+[
+ {
+  "y": "20.(1234567890 x17)",
+  "inside": true,
+  "(ref-lo)/ref": "2.451e-156",
+  "(hi-ref)/ref": "2.391e-156",
+  "rel_width": "4.841e-156",
+  "ref_cf_gap": "0.0e+1",
+  "cf_depth": 3200,
+  "y_digits": 172
+ },
+ {
+  "y": "50.(1234567890 x17)",
+  "inside": true,
+  "(ref-lo)/ref": "2.109e-156",
+  "(hi-ref)/ref": "2.732e-156",
+  "rel_width": "4.840e-156",
+  "ref_cf_gap": "6.4e-1034",
+  "cf_depth": 800,
+  "y_digits": 172
+ },
+ {
+  "y": "100.(1234567890 x17)",
+  "inside": true,
+  "(ref-lo)/ref": "1.208e-156",
+  "(hi-ref)/ref": "3.634e-156",
+  "rel_width": "4.842e-156",
+  "ref_cf_gap": "0.0e+1",
+  "cf_depth": 800,
+  "y_digits": 173
+ },
+ {
+  "y": "200.(1234567890 x17)",
+  "inside": true,
+  "(ref-lo)/ref": "3.405e-156",
+  "(hi-ref)/ref": "1.435e-156",
+  "rel_width": "4.841e-156",
+  "ref_cf_gap": "1.5e-1096",
+  "cf_depth": 400,
+  "y_digits": 173
+ },
+ {
+  "y": "500.(1234567890 x17)",
+  "inside": false,
+  "(ref-lo)/ref": "-3.000e-155",
+  "(hi-ref)/ref": "3.484e-155",
+  "rel_width": "4.840e-156",
+  "ref_cf_gap": "0.0e+1",
+  "cf_depth": 400,
+  "y_digits": 173
+ }
+]

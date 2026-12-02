@@ -282,7 +282,7 @@ def _exp_neg_bracket(a_lo: Decimal, a_hi: Decimal, prec=DPREC):
     return _widen(e_hi_arg, prec)[0], _widen(e_lo_arg, prec)[1]
 
 
-def dgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+def dgauss_bracket_phase18(width: float, tau: int, prec=DPREC) -> dict:
     """Rigorous brackets for D_{Z,sigma} with sigma = the float `width` EXACTLY (Decimal(width), not repr:
     the Phase-13 code used repr(width), i.e. a slightly different sigma - P18-02)."""
     F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
@@ -306,10 +306,10 @@ def dgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
     for x in rho_lo:
         z_lo = F.add(z_lo, rho_lo[x]); z_hi = Cc.add(z_hi, rho_hi[x])
     out = {"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}
-    return _finish_bracket(out, prec)
+    return _finish_bracket_phase18(out, prec)
 
 
-def _finish_bracket(br: dict, prec) -> dict:
+def _finish_bracket_phase18(br: dict, prec) -> dict:
     F, Cc = _C(ROUND_FLOOR, prec), _C(ROUND_CEILING, prec)
     zl, zh, t2 = br["z_in_lo"], br["z_in_hi"], br["tail2_hi"]
     ztot_hi = Cc.add(zh, t2)
@@ -322,7 +322,7 @@ def _finish_bracket(br: dict, prec) -> dict:
     return br
 
 
-def _pi_bracket(prec):
+def _pi_bracket_phase18(prec):
     """pi by Machin: pi = 16 atan(1/5) - 4 atan(1/239); alternating-series remainders bound the truncation,
     rounding is tracked by a generous allowance of 10*K ulps."""
     with localcontext(_C(ROUND_HALF_EVEN, prec + 20)):
@@ -338,7 +338,7 @@ def _pi_bracket(prec):
         return pi - err, pi + err
 
 
-def _erfc_bracket(y: Decimal, prec=DPREC):
+def _erfc_bracket_phase18(y: Decimal, prec=DPREC):
     """[lo, hi] containing erfc(y) for y >= 0 given exactly as a Decimal.
     y <= 6 : erfc = 1 - (2/sqrt(pi)) sum_k (-1)^k y^(2k+1)/(k!(2k+1)); the sum is stopped only after the terms decrease
              monotonically (k > y^2), so the alternating-series remainder is <= the first omitted term; rounding errors
@@ -347,7 +347,7 @@ def _erfc_bracket(y: Decimal, prec=DPREC):
              continued fraction with positive partial numerators, successive truncations bracket the value; backward
              evaluation is relatively stable (relative error <= 2 per level), allowance 4N ulps."""
     P = prec + 40
-    pi_lo, pi_hi = _pi_bracket(P)
+    pi_lo, pi_hi = _pi_bracket_phase18(P)
     with localcontext(_C(ROUND_HALF_EVEN, P)):
         sp_lo, sp_hi = _widen(pi_lo.sqrt(), P)[0], _widen(pi_hi.sqrt(), P)[1]
         r = Decimal(10) ** (1 - P)
@@ -384,7 +384,7 @@ def _erfc_bracket(y: Decimal, prec=DPREC):
     return lo, hi
 
 
-def rgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+def rgauss_bracket_phase18(width: float, tau: int, prec=DPREC) -> dict:
     """Rigorous brackets for the rounded Gaussian round(Y), Y ~ N(0, s^2), s = the float `width` exactly."""
     F, Cc = _C(ROUND_FLOOR, prec + 40), _C(ROUND_CEILING, prec + 40)
     s = Decimal(width)
@@ -395,7 +395,7 @@ def rgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
     def erfc_at(h2):                     # erfc((h2/2)/(s sqrt2)) bracket, h2 = 2k+1 >= 1 integer
         if h2 not in cache:
             yl = F.divide(Decimal(h2) / 2, den_hi); yh = Cc.divide(Decimal(h2) / 2, den_lo)
-            lo1, _ = _erfc_bracket(yh, prec); _, hi2 = _erfc_bracket(yl, prec)   # erfc decreasing
+            lo1, _ = _erfc_bracket_phase18(yh, prec); _, hi2 = _erfc_bracket_phase18(yl, prec)   # erfc decreasing
             cache[h2] = (lo1, hi2)
         return cache[h2]
     rho_lo, rho_hi = {}, {}
@@ -413,7 +413,113 @@ def rgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
         z_lo = F.add(z_lo, rho_lo[x]); z_hi = Cc.add(z_hi, rho_hi[x])
     tail2_hi = erfc_at(2 * tau + 1)[1]                  # P(|round(Y)| > tau) = erfc((tau+1/2)/(s sqrt 2))
     br = {"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}
-    return _finish_bracket(br, prec + 40)
+    return _finish_bracket_phase18(br, prec + 40)
+
+
+# ------------------------------------------------------------------------- Phase 29.2: rigorous brackets without A5 / A4
+# The Phase-18 functions above (suffix _phase18) are kept unchanged for history and differential testing.  The functions
+# below compute the same quantities with src/rigorous_interval.py: exact rationals with outward dyadic rounding, no float,
+# no decimal.  They depend on assumption A1 only (exact int/Fraction arithmetic) and on the facts proved in
+# A5_RIGOROUS_PROOF.md.  Outputs are Fractions (same keys as before).
+from . import rigorous_interval as _RI
+
+def _bits(prec_digits: int) -> int:
+    return int(prec_digits * 3.33) + 24
+
+
+def _finish_bracket(br: dict, p: int) -> dict:
+    rd, ru = _RI.rd, _RI.ru
+    zl, zh, t2 = br["z_in_lo"], br["z_in_hi"], br["tail2_hi"]
+    if zl <= 0:
+        raise ValueError("lower bound of the normaliser is not positive")
+    ztot_hi = zh + t2
+    br["untrunc_lo"] = {x: rd(v / ztot_hi, p) for x, v in br["rho_lo"].items()}
+    br["untrunc_hi"] = {x: ru(v / zl, p) for x, v in br["rho_hi"].items()}
+    br["trunc_lo"] = {x: rd(v / zh, p) for x, v in br["rho_lo"].items()}
+    br["trunc_hi"] = {x: ru(v / zl, p) for x, v in br["rho_hi"].items()}
+    br["eps_out_hi"] = ru(t2 / zl, p)
+    br["method"] = "Phase 29.2 rigorous dyadic interval arithmetic (assumption A1 only)"
+    return br
+
+
+def dgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+    """Rigorous brackets for D_{Z,sigma}, sigma = the float `width` exactly; exp(-x^2/(2 sigma^2)) enclosed by
+    rigorous_interval.exp_neg_point at an exact rational argument; tail sum_{x>t} rho(x) <= rho(t)/(1 - exp(-t/sigma^2))."""
+    p = _bits(prec)
+    w = Fraction(width)
+    rho_lo, rho_hi = {}, {}
+    for x in range(0, tau + 1):
+        iv = _RI.exp_neg_point(Fraction(x * x) / (2 * w * w), p)
+        rho_lo[x] = rho_lo[-x] = iv.lo
+        rho_hi[x] = rho_hi[-x] = iv.hi
+    t = tau + 1
+    num_hi = _RI.exp_neg_point(Fraction(t * t) / (2 * w * w), p).hi
+    q_hi = _RI.exp_neg_point(Fraction(t) / (w * w), p).hi
+    den_lo = 1 - q_hi
+    if den_lo <= 0:
+        raise ValueError("tail bound degenerate")
+    tail2_hi = _RI.ru(2 * num_hi / den_lo, p)
+    z_lo = sum(rho_lo[x] for x in range(-tau, tau + 1))
+    z_hi = sum(rho_hi[x] for x in range(-tau, tau + 1))
+    return _finish_bracket({"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}, p)
+
+
+def rgauss_bracket(width: float, tau: int, prec=DPREC) -> dict:
+    """Rigorous brackets for round(Y), Y ~ N(0, s^2), s = the float `width` exactly:
+    P(0) = 1 - erfc(1/(2 s sqrt 2)), P(+-k) = (erfc((2k-1)/(2 s sqrt 2)) - erfc((2k+1)/(2 s sqrt 2)))/2,
+    P(|round(Y)| > tau) = erfc((2 tau + 1)/(2 s sqrt 2)); erfc enclosed by rigorous_interval.erfc_interval."""
+    p = _bits(prec)
+    pw = p + 32
+    s = Fraction(width)
+    den = _RI.sqrt_interval(_RI.I(2, 2, pw), pw) * s          # s * sqrt(2), enclosure
+    cache = {}
+
+    def E(h2):                                                 # enclosure of erfc((h2/2)/(s sqrt 2)), h2 odd >= 1
+        if h2 not in cache:
+            y = _RI.I(Fraction(h2, 2), None, pw) / den           # y in [y.lo, y.hi]; erfc decreasing
+            cache[h2] = (_RI.erfc_interval(y.hi, pw).lo, _RI.erfc_interval(y.lo, pw).hi)
+        return cache[h2]
+    rho_lo, rho_hi = {}, {}
+    for k in range(0, tau + 1):
+        if k == 0:
+            l, h = E(1)
+            plo, phi = 1 - h, 1 - l
+        else:
+            al, ah = E(2 * k - 1); bl, bh = E(2 * k + 1)
+            plo, phi = (al - bh) / 2, (ah - bl) / 2
+        plo = max(plo, Fraction(0))
+        rho_lo[k] = rho_lo[-k] = _RI.rd(plo, pw); rho_hi[k] = rho_hi[-k] = _RI.ru(phi, pw)
+    z_lo = sum(rho_lo[x] for x in range(-tau, tau + 1))
+    z_hi = sum(rho_hi[x] for x in range(-tau, tau + 1))
+    tail2_hi = E(2 * tau + 1)[1]
+    return _finish_bracket({"rho_lo": rho_lo, "rho_hi": rho_hi, "z_in_lo": z_lo, "z_in_hi": z_hi, "tail2_hi": tail2_hi}, p)
+
+
+def _dec_floor(x: Fraction, digits: int) -> Decimal:
+    """Largest decimal with `digits` digits after the point that is <= x (pure integer arithmetic)."""
+    v = (x.numerator * 10 ** digits) // x.denominator
+    return Decimal(v).scaleb(-digits, _C(ROUND_FLOOR, len(str(abs(v))) + 5))
+
+
+def _dec_ceil(x: Fraction, digits: int) -> Decimal:
+    v = -((-x.numerator * 10 ** digits) // x.denominator)
+    return Decimal(v).scaleb(-digits, _C(ROUND_CEILING, len(str(abs(v))) + 5))
+
+
+def _pi_bracket(prec):
+    iv = _RI.pi_interval(_bits(prec))
+    return _dec_floor(iv.lo, prec + 5), _dec_ceil(iv.hi, prec + 5)
+
+
+def _erfc_bracket(y, prec=DPREC):
+    """[lo, hi] (Decimals) containing erfc(y) for y >= 0 given exactly (Decimal or Fraction); Phase 29.2 rigorous
+    version (the Phase-18 heuristic allowance, assumption A5, is no longer used)."""
+    iv = _RI.erfc_interval(Fraction(y), _bits(prec))
+    if iv.hi == 0:
+        return Decimal(0), Decimal(0)
+    e = _RI._ilog2(iv.hi)
+    digits = prec + 10 + max(0, int(-e * 0.30103) + 2)          # enough fractional digits for `prec` significant ones
+    return _dec_floor(iv.lo, digits), _dec_ceil(iv.hi, digits)
 
 
 def gaussian_bracket(kind: str, width: float, tau: int) -> dict:
