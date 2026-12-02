@@ -1,0 +1,9 @@
+experiment,script,inputs,outputs,seed_or_determinism,runtime_reference,reproduced_in_phase,status
+E1-E10 Monte Carlo and exact,experiments/run_all.py via reproduce_all.py,none,data/raw/*.csv,fixed seeds per experiment (documented in experiments),hours (full),Phase 23 (--quick and full),reproducible
+Certified DFR (318 rows),phase18_23/recertify.py,data/raw/*.csv,CERTIFIED_DFR_RESULTS.json; CERTIFICATION_COMPARISON.csv,deterministic,~6 min,Phase 23; extremes independently in Phase 25,reproducible (conditional A1-A5 for interval rows)
+Phase-21 per-key (56 configs),phase21/q1_q3.py,none,PER_KEY_EXACT_DISTRIBUTIONS.csv,deterministic law; sampling seeds 20261221+i,~10 min,Phase 27 (law and zero mass re-run),reproducible
+Phase-21 saddlepoint grid (180 rows),phase21/q4_saddle.py; q4_gauss.py; q4_fix_rows.py,none,EXTENDED_SADDLEPOINT_RESULTS.csv,deterministic,~1 h,Phase 21; 50 finite m=32 rows independently in Phase 25,reproducible
+Phase-24 adversarial tests,phase24_29/p24_adversarial.py,none,PHASE24_TEST_RESULTS.json,deterministic,~1 min,Phase 24 (2 runs),reproducible
+Phase-25 numerical audit,phase24_29/p25_numerical.py,EXTENDED_SADDLEPOINT_RESULTS.csv; CERTIFIED_DFR_RESULTS.json; data/raw,INDEPENDENT_REFERENCE_RESULTS.json,numpy seed 25; random.Random(i),~1 min,Phase 25,reproducible
+Phase-27 statistics,phase24_29/p27_stats.py,data/processed/mc_vs_exact.csv; PER_KEY_EXACT_DISTRIBUTIONS.csv; EXTENDED_SADDLEPOINT_RESULTS.csv,PHASE27_RESULTS.json; PHASE27_PERKEY_ZERO_MASS.csv; PHASE27_SADDLEPOINT_FIX.csv,deterministic,~12 min,Phase 27,reproducible
+Test suite,pytest tests,none,FINAL_TEST_RESULTS_PHASE29.json,deterministic,~5 min,Phase 29,see Phase 29
