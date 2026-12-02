@@ -430,8 +430,8 @@ def _bits(prec_digits: int) -> int:
 def _finish_bracket(br: dict, p: int) -> dict:
     rd, ru = _RI.rd, _RI.ru
     zl, zh, t2 = br["z_in_lo"], br["z_in_hi"], br["tail2_hi"]
-    if zl <= 0:
-        raise ValueError("lower bound of the normaliser is not positive")
+    if zl <= 0 or zl > zh or t2 < 0 or any(br["rho_lo"][x] > br["rho_hi"][x] for x in br["rho_lo"]):
+        raise ValueError("inconsistent bracket (empty interval or non-positive normaliser)")
     ztot_hi = zh + t2
     br["untrunc_lo"] = {x: rd(v / ztot_hi, p) for x, v in br["rho_lo"].items()}
     br["untrunc_hi"] = {x: ru(v / zl, p) for x, v in br["rho_hi"].items()}

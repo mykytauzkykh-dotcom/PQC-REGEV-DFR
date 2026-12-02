@@ -20,6 +20,16 @@ from math import isqrt
 
 __all__ = ["I", "rd", "ru", "exp_neg", "exp_neg_point", "pi_interval", "sqrt_interval", "erfc_interval"]
 
+# Test hooks (adversarial tests only; None = production behaviour).  _TEST_STOP_BITS forces early termination of the
+# series (term < 2^-bits), _TEST_GUARD_BITS replaces the extra working precision.  Correct code must still return valid
+# (wider) enclosures under both; this lets tests detect defects that the production guard digits would otherwise hide.
+_TEST_STOP_BITS = None
+_TEST_GUARD_BITS = None
+
+
+def _eps(default_bits: int) -> Fr:
+    return Fr(1, 1 << (default_bits if _TEST_STOP_BITS is None else _TEST_STOP_BITS))
+
 
 def _ilog2(x: Fr) -> int:
     """floor(log2 |x|) for x != 0, exactly."""
@@ -124,12 +134,12 @@ def exp_neg_point(a, p: int = 256) -> I:
     k = 0
     while a / (1 << k) > Fr(1, 2):
         k += 1
-    pw = p + 2 * k + 24                         # each squaring at most doubles the relative width
+    pw = p + (2 * k + 24 if _TEST_GUARD_BITS is None else _TEST_GUARD_BITS)   # squaring doubles the relative width
     t = I(a / (1 << k), None, pw)               # exact point (a / 2^k), rounded outward to pw bits
     term = I(1, 1, pw)
     s_prev = I(1, 1, pw)                        # S_0
     j = 0
-    eps = Fr(1, 1 << (pw + 8))
+    eps = _eps(pw + 8)
     while True:
         j += 1
         term = term * t / j                     # enclosure of t^j / j!  (t >= 0)
@@ -166,13 +176,14 @@ def _atan_inv_exact(n: int, eps: Fr):
 
 def pi_interval(p: int = 256) -> I:
     """Enclosure of pi (fact P): Machin's formula with exact rational partial sums."""
-    if p not in _PI_CACHE:
-        eps = Fr(1, 1 << (p + 16))
+    key = (p, _TEST_STOP_BITS)
+    if key not in _PI_CACHE:
+        eps = _eps(p + 16)
         a0, a1 = _atan_inv_exact(5, eps); b0, b1 = _atan_inv_exact(239, eps)
         A = I(min(a0, a1), max(a0, a1), p + 16); B = I(min(b0, b1), max(b0, b1), p + 16)
         v = 16 * A - 4 * B
-        _PI_CACHE[p] = I(rd(v.lo, p), ru(v.hi, p), p)
-    return _PI_CACHE[p]
+        _PI_CACHE[key] = I(rd(v.lo, p), ru(v.hi, p), p)
+    return _PI_CACHE[key]
 
 
 def sqrt_interval(x: I, p: int = None) -> I:
@@ -203,7 +214,7 @@ def _erf_series_sum(y: I, pw: int) -> I:
     k0 = int(y2.hi) + 1                          # for k + 1 >= y^2 the terms decrease
     term = y                                     # y^(2k+1)/k!, k = 0
     s_prev = y                                   # partial sum S_0
-    eps = Fr(1, 1 << (pw + 8))
+    eps = _eps(pw + 8)
     k = 0
     while True:
         k += 1
