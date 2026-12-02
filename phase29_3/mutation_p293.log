@@ -1,0 +1,21 @@
+rd rounds to nearest instead of floor KILLED | 1 failed, 1 passed in 0.15s
+ilog2 off by one KILLED | 1 failed in 0.20s
+interval product uses only lo*lo and hi*hi KILLED | 1 failed, 8 passed in 0.65s
+subtraction with wrong endpoints KILLED | 1 failed, 7 passed in 0.42s
+exp: last partial sum only (no hull) KILLED | 1 failed, 65 passed in 10.29s
+exp: argument reduction to t <= 2 SURVIVED | 261 passed in 56.64s
+exp: squaring rounds hi down KILLED | 1 failed, 197 passed in 48.45s
+pi: single partial sum KILLED | 1 failed, 65 passed in 11.57s
+sqrt: upper bound without ceiling KILLED | 1 failed, 25 passed in 1.15s
+sqrt: mechanical fix s = max(0, s) SURVIVED | 261 passed in 55.24s
+sqrt: odd scale exponent allowed KILLED | 1 failed, 25 passed in 1.17s
+sqrt: one scale from the upper end for both ends KILLED | 1 failed, 204 passed in 48.17s
+sqrt: floor used for the upper end KILLED | 1 failed, 105 passed in 45.25s
+atanh: tail exponent 2n+3 after n terms (Phase-29.2 wording) KILLED | 1 failed, 183 passed in 44.30s
+erf: stop before terms decrease KILLED | 1 failed, 27 passed in 1.19s
+CF: single approximant (no hull) KILLED | 1 failed, 34 passed in 1.52s
+CF: wrong partial numerator k instead of k/2 KILLED | 1 failed, 34 passed in 1.58s
+erfc: no extra precision for cancellation KILLED | 1 failed, 31 passed in 1.21s
+dgauss: tail bound without geometric factor KILLED | 1 failed, 249 passed in 49.39s
+dgauss: untruncated lower bound divides by Z_in only KILLED | 1 failed, 250 passed in 48.76s
+rgauss: P(+-k) halves swapped KILLED | 1 failed, 58 passed in 7.62s

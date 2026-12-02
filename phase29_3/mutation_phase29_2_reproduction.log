@@ -1,0 +1,16 @@
+rd rounds to nearest instead of floor KILLED | 1 failed, 1 passed in 0.14s
+ilog2 off by one KILLED | 1 failed in 0.12s
+interval product uses only lo*lo and hi*hi KILLED | 1 failed, 8 passed in 0.59s
+subtraction with wrong endpoints KILLED | 1 failed, 7 passed in 0.41s
+exp: last partial sum only (no hull) KILLED | 1 failed, 65 passed in 10.86s
+exp: argument reduction to t <= 2 SURVIVED | 137 passed in 55.19s
+exp: squaring rounds hi down SURVIVED | 137 passed in 54.31s
+pi: single partial sum KILLED | 1 failed, 65 passed in 10.10s
+sqrt: upper bound without ceiling KILLED | 1 failed, 25 passed in 1.15s
+erf: stop before terms decrease KILLED | 1 failed, 27 passed in 1.26s
+CF: single approximant (no hull) KILLED | 1 failed, 34 passed in 1.49s
+CF: wrong partial numerator k instead of k/2 KILLED | 1 failed, 34 passed in 1.63s
+erfc: no extra precision for cancellation KILLED | 1 failed, 31 passed in 1.21s
+dgauss: tail bound without geometric factor KILLED | 1 failed, 125 passed in 46.02s
+dgauss: untruncated lower bound divides by Z_in only KILLED | 1 failed, 126 passed in 47.13s
+rgauss: P(+-k) halves swapped KILLED | 1 failed, 58 passed in 8.54s

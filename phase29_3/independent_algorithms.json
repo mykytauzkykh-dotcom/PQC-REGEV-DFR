@@ -1,0 +1,35 @@
+{
+ "libraries": {
+  "flint": "NOT available (not used)",
+  "gmpy2": "NOT available (not used)",
+  "mpmath": "NOT available (not used)",
+  "sympy": "NOT available (not used)"
+ },
+ "checks": {
+  "exp": {
+   "cases": 240,
+   "failures": []
+  },
+  "exp_monotonicity_violations": 0,
+  "pi": {
+   "cases": 7,
+   "failures": [],
+   "ref_inside_all": true
+  },
+  "sqrt": {
+   "cases": 2400,
+   "failures": []
+  },
+  "ln": {
+   "cases": 180,
+   "failures": []
+  },
+  "erfc": {
+   "cases": 60,
+   "failures": [],
+   "max_ref_rel_width": 3.6782756e-316
+  },
+  "erfc_monotonicity_violations_near_8": 0
+ },
+ "seconds": 102.5
+}

@@ -1,0 +1,10 @@
+      2 FAILED tests/test_phase29_3_corrections.py::test_against_decimal_sqrt_reference
+      1 FAILED tests/test_phase29_3_corrections.py::test_audit_minimal_example - Valu...
+      6 FAILED tests/test_phase29_3_corrections.py::test_each_end_is_tight_for_wide_intervals
+      6 FAILED tests/test_phase29_3_corrections.py::test_intervals_of_positive_width_and_zero_lower_end
+      1 FAILED tests/test_phase29_3_corrections.py::test_irrational_roots_and_width_guarantee
+      1 FAILED tests/test_phase29_3_corrections.py::test_negative_arguments_raise - A...
+      1 FAILED tests/test_phase29_3_corrections.py::test_square_pos_rejects_negative
+      5 FAILED tests/test_phase29_3_corrections.py::test_square_pos_rounds_outward
+     34 FAILED tests/test_phase29_3_corrections.py::test_very_large_arguments
+      5 FAILED tests/test_phase29_3_corrections.py::test_zero_one_and_exact_squares

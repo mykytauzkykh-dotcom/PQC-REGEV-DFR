@@ -1,0 +1,10 @@
+Phase-29.2 code (commit 69d2755), reproduction of AUD29.2-01
+x=2^600 p=80: ValueError: negative shift count
+x=2^170 p=80: ValueError: negative shift count
+x=2^169 p=80: OK inclusion=True relw=1.17e-24
+x=2^168 p=80: OK inclusion=True relw=0.00e+00
+x=2^167 p=80: OK inclusion=True relw=1.17e-24
+x=2^-600 p=80: OK inclusion=True relw=0.00e+00
+x=2^1 p=80: OK inclusion=True relw=1.17e-24
+x=2^600 p=512: OK inclusion=True relw=0.00e+00
+x=2^1100 p=512: ValueError: negative shift count

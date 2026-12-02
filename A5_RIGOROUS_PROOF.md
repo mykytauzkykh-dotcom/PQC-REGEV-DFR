@@ -1,4 +1,8 @@
-# Removing assumption A5: rigorous enclosures for exp, π, √, erfc and ln (Phase 29.2)
+# Removing assumption A5: rigorous enclosures for exp, π, √, erfc and ln (Phase 29.2; corrected in Phase 29.3)
+
+> Phase-29.3 changes: §3 (square root) rewritten after AUD29.2-01 — the Phase-29.2 code raised `ValueError` for arguments
+> ≥ 2^(2p+10); §6 (atanh remainder) re-indexed after AUD29.2-02 — the Phase-29.2 text was ambiguous/incorrect as written,
+> the code was correct; §2 now names the squaring helper. The Phase-29.2 version of this file is kept in git (69d2755).
 
 Code: `src/rigorous_interval.py`; used by `dgauss_bracket`, `rgauss_bracket`, `_erfc_bracket`, `_pi_bracket` in
 `src/certified.py` (the Phase-18 versions are kept as `*_phase18`). This document is the proof the code relies on. It was written
@@ -29,14 +33,27 @@ Choose k ≥ 0 minimal with t = a/2^k ≤ ½ (exact). For 0 ≤ t ≤ ½ the ter
 so by the alternating series theorem e^{−t} lies between any two consecutive partial sums S_{j−1}, S_j. The code encloses each term
 and each partial sum by Lemma 1.2 and returns the hull of the enclosures of S_{j−1} and S_j once the last term is < 2^{−(pw+8)};
 hence the result contains e^{−t}. Then e^{−a} = (e^{−t})^{2^k}; for a positive interval [l, h], x ↦ x² is increasing, so
-[rd(l²), ru(h²)] contains the square of every point. Induction over the k squarings gives an enclosure of e^{−a}. ∎
+[rd(l²), ru(h²)] contains the square of every point (helper `_square_pos`; the upper end must be rounded **up** — rounding it
+down is a real defect: x = 1 + 2^{1−p} has p bits, x² = 1 + 2^{2−p} + 2^{2−2p} has 2p − 1 bits and rd(x²) < x²). Induction over the k squarings gives an enclosure of e^{−a}. ∎
 Working precision pw = p + 2k + 24 (each squaring at most doubles relative width) affects only the width, never validity.
 For an interval argument [α, β] ⊂ [0, ∞): e^{−x} is decreasing, so [lo(e^{−β}), hi(e^{−α})] encloses it.
 
 ## 3. π (fact P) and √ (integer square roots)
 π = 16 arctan(1/5) − 4 arctan(1/239) (Machin). arctan(1/n) = Σ (−1)^j/((2j+1)n^{2j+1}) has strictly decreasing terms for n ≥ 2, so
 it lies between consecutive partial sums, which are computed **exactly** as rationals; the linear combination is enclosed by Lemma 1.2.
-For √: with s even, ⌊√⌊x·2^s⌋⌋/2^{s/2} ≤ √x (Python `isqrt` returns the exact floor) and ⌈√⌈x·2^s⌉⌉/2^{s/2} ≥ √x. ∎
+For √ (Phase 29.3): `sqrt_interval([lo, hi])` requires 0 ≤ lo ≤ hi (otherwise `ValueError`) and bounds each end separately,
+since √ is increasing. For an exact rational a > 0 let e = ⌊log₂ a⌋ and s = 2p + 8 − e rounded **up** to an even integer;
+s may be negative. Then a·2^s ≥ 2^{2p+8}, and with N₋ = ⌊a·2^s⌋, N₊ = ⌈a·2^s⌉ (exact integer floor/ceiling of a rational):
+  ⌊√N₋⌋·2^{−s/2} ≤ √(a·2^s)·2^{−s/2} = √a ≤ ⌈√N₊⌉·2^{−s/2},
+because N₋ ≤ a2^s ≤ N₊, √ is increasing, `isqrt` returns ⌊√N⌋ exactly and ⌈√N⌉ = ⌊√N⌋ + [⌊√N⌋² < N], and 2^{−s/2} is an exact
+dyadic factor (s even; for s < 0 it is the integer 2^{|s|/2}). a = 0 gives 0 exactly. The result is then rounded outward to p bits.
+**Width.** N₋ ≥ 2^{2p+8} gives √N₋ ≥ 2^{p+4}; the floor of a·2^s changes √ by a relative factor ≤ 2^{−(2p+9)}, the floor of the root by
+< 1, i.e. relative ≤ 2^{−(p+4)}; the same for the upper end; outward rounding adds ≤ 2^{1−p} at each end. Hence for a point interval
+the relative width is ≤ 2^{2−p} + 2^{−(p+2)} < 2^{3−p}. (The mechanical change s := max(0, s) would also be valid and at least as
+precise — for a ≥ 2^{2p+8} it uses N = a itself — but it does integer square roots of numbers with up to log₂ a bits; the even
+signed scale keeps N at about 2p + 8 bits.) **Previous defect:** the Phase-29.2 code used one non-negative scale computed from
+hi and evaluated `1 << s`, which raised `ValueError: negative shift count` for log₂ hi ≥ 2p + 10, and for very wide intervals lost
+precision at the lower end (never invalid). In the study √ is applied only to π and 2 (log₂ = 1), so no earlier result was affected.
 
 ## 4. erfc(y), 0 < y ≤ 8: power series (fact S)
 √π/2 · erf(y) = Σ_{k≥0} (−1)^k t_k with t_k = y^{2k+1}/(k!(2k+1)) > 0.
@@ -61,9 +78,13 @@ width is below 2^{−(p+4)}, or stops at N = 2¹⁷ with a valid but wider brack
 removes the defect of §0.
 
 ## 6. ln and log10 (used for the extreme-value brackets)
-x = m·2^e with 1 ≤ m < 2 (exact). ln m = 2 atanh(z), z = (m − 1)/(m + 1) ∈ [0, ⅓); ln 2 = 2 atanh(⅓);
-atanh(z) = Σ z^{2k+1}/(2k+1) has positive terms and tail after n terms ≤ z^{2n+3}/((2n+3)(1 − z²)) (geometric majorant). The
-partial sums and tails are exact rationals; log10 x = ln x / ln 10 by Lemma 1.2. ∎
+x = m·2^e with 1 ≤ m < 2 (exact). ln m = 2 atanh(z), z = (m − 1)/(m + 1) ∈ [0, ⅓) (never negative, so no negative-argument case
+arises); ln 2 = 2 atanh(⅓). With atanh(z) = Σ_{k≥0} z^{2k+1}/(2k+1), the remainder after the first **n** terms (k = 0, …, n − 1) is
+  R_n = Σ_{k≥n} z^{2k+1}/(2k+1) ≤ (1/(2n+1)) Σ_{k≥n} z^{2k+1} = z^{2n+1} / ((2n+1)(1 − z²)),
+and after the terms k = 0, …, n (n + 1 terms) it is ≤ z^{2n+3}/((2n+3)(1 − z²)). `_atanh_exact` returns [S, S + z^{2n+1}/((2n+1)(1−z²))]
+with S the sum of the first n terms — the first form. (The Phase-29.2 text said "tail after n terms ≤ z^{2n+3}/((2n+3)(1 − z²))",
+which is the bound for n + 1 terms; read literally it is too small. The code was not affected.) Partial sums and tails are exact
+rationals; log10 x = ln x / ln 10 by Lemma 1.2. ∎
 
 ## 7. Gaussian brackets built on §1–5
 * D_{ℤ,σ}: ρ(x) = e^{−x²/(2σ²)} with σ = the exact binary value of the float width, so the argument is an exact rational (§2).

@@ -124,6 +124,14 @@ class I:
 
 
 # ------------------------------------------------------------------------------------------------ exp(-a)
+def _square_pos(x: I, p: int) -> I:
+    """Enclosure of {t^2 : t in x} for a non-negative interval x: t -> t^2 is increasing on [0, inf), so
+    [rd(lo^2), ru(hi^2)] contains it (Phase 29.3: factored out so that the rounding direction can be tested directly)."""
+    if x.lo < 0:
+        raise ValueError("_square_pos needs a non-negative interval")
+    return I(rd(x.lo * x.lo, p), ru(x.hi * x.hi, p), p)
+
+
 def exp_neg_point(a, p: int = 256) -> I:
     """Enclosure of exp(-a) for an exact rational a >= 0 (fact E)."""
     a = Fr(a)
@@ -149,7 +157,7 @@ def exp_neg_point(a, p: int = 256) -> I:
             break
         s_prev = s_new
     for _ in range(k):
-        res = I(rd(res.lo * res.lo, pw), ru(res.hi * res.hi, pw), pw)     # positive interval: [lo^2, hi^2]
+        res = _square_pos(res, pw)
     return I(rd(res.lo, p), ru(res.hi, p), p)
 
 
@@ -186,21 +194,46 @@ def pi_interval(p: int = 256) -> I:
     return _PI_CACHE[key]
 
 
+def _sqrt_bound(a: Fr, p: int, upper: bool) -> Fr:
+    """Lower (upper=False) or upper (upper=True) bound of sqrt(a) for an exact rational a >= 0.
+
+    Phase 29.3 (AUD29.2-01): each endpoint gets its own even scale exponent s, which may be NEGATIVE, chosen so that
+    N = floor(a 2^s) (or ceil) has at least 2p+8 bits.  Then sqrt(a) = sqrt(a 2^s) 2^(-s/2) exactly, and
+      isqrt(floor(a 2^s)) 2^(-s/2) <= sqrt(a) <= ceil_sqrt(ceil(a 2^s)) 2^(-s/2)
+    because floor/ceil and sqrt are monotone, isqrt returns the exact floor of the square root, and 2^(-s/2) is an exact
+    dyadic factor (s even).  The Phase-29.2 code used one non-negative scale from the upper end only, so 1 << s failed with
+    a negative shift count for a >= 2^(2p+10)."""
+    if a < 0:
+        raise ValueError("sqrt of a negative number")
+    if a == 0:
+        return Fr(0)
+    s = 2 * p + 8 - _ilog2(a)
+    s += s % 2                                  # s even (Python: s % 2 is 0 or 1 also for negative s)
+    n, d = a.numerator, a.denominator
+    if s >= 0:
+        num, den = n << s, d
+    else:
+        num, den = n, d << -s
+    if not upper:
+        N = num // den
+        r = isqrt(N)
+    else:
+        N = -((-num) // den)                    # ceil
+        r = isqrt(N)
+        if r * r < N:
+            r += 1
+    half = s // 2                               # exact, s even
+    return Fr(r, 1 << half) if half >= 0 else Fr(r << -half)
+
+
 def sqrt_interval(x: I, p: int = None) -> I:
-    """Enclosure of sqrt on a positive interval by integer square roots (isqrt is exact floor)."""
+    """Enclosure of sqrt on an interval [lo, hi] with 0 <= lo <= hi; endpoints handled separately (sqrt is increasing).
+    Negative lower ends raise ValueError (domain of the function: non-negative intervals)."""
     p = p or x.p
     if x.lo < 0:
         raise ValueError("sqrt of a negative interval")
-    s = 2 * p + 8 - _ilog2(x.hi) if x.hi > 0 else 2 * p
-    s += s % 2
-    sc = 1 << s
-    lo_num = (x.lo.numerator * sc) // x.lo.denominator
-    hi_num = -((-x.hi.numerator * sc) // x.hi.denominator)
-    lo = Fr(isqrt(lo_num), 1 << (s // 2))
-    r = isqrt(hi_num)
-    if r * r < hi_num:
-        r += 1
-    hi = Fr(r, 1 << (s // 2))
+    lo = _sqrt_bound(x.lo, p, upper=False)
+    hi = _sqrt_bound(x.hi, p, upper=True)
     return I(rd(lo, p), ru(hi, p), p)
 
 
@@ -267,8 +300,10 @@ def erfc_interval(y, p: int = 256) -> I:
 
 # ------------------------------------------------------------------------------------------------ ln, log10
 def _atanh_exact(z: Fr, eps: Fr):
-    """Exact rational [S_n, S_n + tail] containing atanh(z), 0 <= z < 1: sum z^(2k+1)/(2k+1) with positive terms and
-    tail <= z^(2n+3) / ((2n+3)(1 - z^2))."""
+    """Exact rational [S, S + tail] containing atanh(z) for 0 <= z < 1, atanh(z) = sum_{k>=0} z^(2k+1)/(2k+1).
+    Indexing (clarified in Phase 29.3, AUD29.2-02; the code is unchanged): when the loop returns, S is the sum of the
+    first n terms, k = 0, ..., n-1, and tail = z^(2n+1)/((2n+1)(1 - z^2)) >= R_n = sum_{k>=n} z^(2k+1)/(2k+1),
+    because R_n <= (1/(2n+1)) sum_{k>=n} z^(2k+1) = z^(2n+1)/((2n+1)(1 - z^2))."""
     s = Fr(0); t = z; k = 0
     while True:
         s += t / (2 * k + 1)

@@ -1,0 +1,132 @@
+{
+ "mutants": 21,
+ "killed": 19,
+ "results": [
+  {
+   "mutant": "rd rounds to nearest instead of floor",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 1 passed in 0.15s"
+  },
+  {
+   "mutant": "ilog2 off by one",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed in 0.20s"
+  },
+  {
+   "mutant": "interval product uses only lo*lo and hi*hi",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 8 passed in 0.65s"
+  },
+  {
+   "mutant": "subtraction with wrong endpoints",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 7 passed in 0.42s"
+  },
+  {
+   "mutant": "exp: last partial sum only (no hull)",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 65 passed in 10.29s"
+  },
+  {
+   "mutant": "exp: argument reduction to t <= 2",
+   "file": "src/rigorous_interval.py",
+   "killed": false,
+   "tail": "261 passed in 56.64s"
+  },
+  {
+   "mutant": "exp: squaring rounds hi down",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 197 passed in 48.45s"
+  },
+  {
+   "mutant": "pi: single partial sum",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 65 passed in 11.57s"
+  },
+  {
+   "mutant": "sqrt: upper bound without ceiling",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 25 passed in 1.15s"
+  },
+  {
+   "mutant": "sqrt: mechanical fix s = max(0, s)",
+   "file": "src/rigorous_interval.py",
+   "killed": false,
+   "tail": "261 passed in 55.24s"
+  },
+  {
+   "mutant": "sqrt: odd scale exponent allowed",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 25 passed in 1.17s"
+  },
+  {
+   "mutant": "sqrt: one scale from the upper end for both ends",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 204 passed in 48.17s"
+  },
+  {
+   "mutant": "sqrt: floor used for the upper end",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 105 passed in 45.25s"
+  },
+  {
+   "mutant": "atanh: tail exponent 2n+3 after n terms (Phase-29.2 wording)",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 183 passed in 44.30s"
+  },
+  {
+   "mutant": "erf: stop before terms decrease",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 27 passed in 1.19s"
+  },
+  {
+   "mutant": "CF: single approximant (no hull)",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 34 passed in 1.52s"
+  },
+  {
+   "mutant": "CF: wrong partial numerator k instead of k/2",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 34 passed in 1.58s"
+  },
+  {
+   "mutant": "erfc: no extra precision for cancellation",
+   "file": "src/rigorous_interval.py",
+   "killed": true,
+   "tail": "1 failed, 31 passed in 1.21s"
+  },
+  {
+   "mutant": "dgauss: tail bound without geometric factor",
+   "file": "src/certified.py",
+   "killed": true,
+   "tail": "1 failed, 249 passed in 49.39s"
+  },
+  {
+   "mutant": "dgauss: untruncated lower bound divides by Z_in only",
+   "file": "src/certified.py",
+   "killed": true,
+   "tail": "1 failed, 250 passed in 48.76s"
+  },
+  {
+   "mutant": "rgauss: P(+-k) halves swapped",
+   "file": "src/certified.py",
+   "killed": true,
+   "tail": "1 failed, 58 passed in 7.62s"
+  }
+ ]
+}
