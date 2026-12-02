@@ -2,8 +2,8 @@
 
 ## Reproduction of the defect (Phase-29 `reproduce_all.py`)
 * `run()` returned the child's exit code, the codes were stored in `REPRODUCTION_RUN.json`, and the script ended normally →
-  process exit code **0 even when tests or experiments failed**. CONFIRMED by reading the code; with a failing child the old
-  script printed `{'tests': 1, ...}` and exited 0.
+  process exit code **0 even when tests or experiments failed**. CONFIRMED by reading the code: the script ends with `print(log)` and never
+  calls `sys.exit` with a non-zero value.
 * `--quick` was documented as "tests + certification checks + Phase-21 Q1 subset" but ran only the tests and
   `certify_bounds.py`. CONFIRMED.
 * Additional defect (not in the audit): `certify_bounds.py` and `recertify.py` wrote into tracked historical files
