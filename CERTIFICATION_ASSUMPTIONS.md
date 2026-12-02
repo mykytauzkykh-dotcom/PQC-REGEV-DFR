@@ -28,3 +28,16 @@ Algorithmic properties (proved mathematically) are separated from implementation
 * Hoeffding and Chernoff DFR upper bounds for the exact-law E5 configurations: certified (A1, A4) in `phase18_23/certified_bounds.csv`.
 * Not certified: Hoeffding/Chernoff values for Gaussian laws (evaluated in float64 from the truncated law plus m·ε_out),
   all approximations, all Monte Carlo / IS estimates.
+
+## Phase 29.1 review (2 December 2026)
+* `float_dfr_certified`: the lower bound did not subtract the truncation term m·ε_out although Proof 7 requires it
+  (DFR_true ≥ DFR_W − m ε_out). Fixed; magnitude ≤ m·1.4·10⁻⁶² for the laws used, no reported value or certificate changes.
+* `_widen`: the factor 1 ± 10^{1−p} is valid only for normal decimal results; a guard now raises on zero or subnormal results
+  (unreachable for our arguments, |a| ≲ 10³ against Emin = −999 999).
+* `_exp_neg_bracket`, `dgauss_bracket` (directed arguments, geometric tail bound), `rgauss_bracket`, `_interval_mul`
+  (floor/ceil rescaling, Kronecker word size), `interval_dfr` (outside mass on the upper side only): re-derived, no defect found.
+* A5 is still an assumption (heuristic allowances, not proved). Discrete-Gaussian certificates do not use A5.
+* High-precision comparison (independently coded 520-digit series for exp, π, erf; widths 0.5, 0.7, 1.0, 1.3, 2.0, 4.0;
+  τ = 12; truncated and untruncated pmfs of both Gaussian kinds; outside mass): all reference values lie inside the brackets.
+  This is a consistency check, **not** a proof of inclusion. mpmath, Arb and MPFR are not installed in this environment.
+* Per-key zero mass P0: rigorous under A1–A3 (28 configurations) or exact under A1 (28); see `PERKEY_CERTIFICATION_REPORT.md`.

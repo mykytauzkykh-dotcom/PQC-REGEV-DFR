@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-02",
+ "branch": "research/phase29.1-external-audit",
+ "repository_suite": {
+  "command": "python -m pytest -q -p no:cacheprovider tests INDEPENDENT_REFERENCE_IMPLEMENTATION",
+  "passed": 1848,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 63.3
+ },
+ "new_in_phase29_1": {
+  "tests/test_phase29_1_threshold_remark.py": 241,
+  "tests/test_phase29_1_cgf.py": 12,
+  "tests/test_phase29_1_reproduce.py": 12,
+  "tests/test_phase29_1_independent.py": 51,
+  "tests/test_phase29_1_perkey.py": 14
+ },
+ "expert_package_suite": {
+  "passed": 926,
+  "failed": 0
+ },
+ "mutation_tests": {
+  "mutants": 12,
+  "killed": 12,
+  "file": "phase29_1/mutation_results.json"
+ },
+ "reproduce_all": {
+  "quick": "exit 0, all PASS",
+  "full": "exit 0, all 8 steps PASS, 1235 s"
+ }
+}

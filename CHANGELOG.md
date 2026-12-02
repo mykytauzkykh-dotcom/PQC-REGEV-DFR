@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 0.4.1 — 2026-12-02 (branch `research/phase29.1-external-audit`; not published)
+External AI audit of Phase 29 (P29-01…P29-06), each point reproduced before any change (`EXTERNAL_AUDIT_RESPONSE_PHASE29.1.md`).
+- P29-01: docstring of `lwe.perfectly_correct` corrected (−(M*+1) suffices only for q ≢ 1 mod 4); 241 regression tests.
+- P29-02: rigorous bounds on P(DFR(e) = 0) for all 56 per-key configurations (`PERKEY_CERTIFICATION_REPORT.md`); exact rationals
+  for 28; the 42 median-zero and 28 K = 1000 statements confirmed; "exact law" wording removed for float-evaluated quantities.
+- P29-03: `reproduce_all.py` rewritten (statuses, non-zero exit, exceptions, timeouts, dependency check, Phase-21 subset in
+  `--quick`, outputs outside tracked files, integrity check); 12 tests (`REPRODUCIBILITY_EXIT_CODE_TESTS.md`).
+- P29-04: library `CGF` fixed (positive atoms, log-sum-exp with log p); 12 tests; 180 grid rows re-evaluated (178 unchanged).
+- P29-05: certification claims narrowed in abstract, verification section and README.
+- P29-06: table q4 with explicit denominators (174/180), includes the two rows; old table kept.
+- Numerical review: float-route lower bound now subtracts the truncation term (N1); decimal widening guarded.
+- Independent checks (51 tests) and 12 mutants (12 killed). Manuscript `REVISED_MANUSCRIPT_PHASE29.1.*`.
+
 ## 0.4.0 — 2026-12-02 (branch `research/phases24-29`; not published)
 **Phase 24** — adversarial audit of all statements; second reference implementation `REFERENCE_V2/ref2.py` (brute force from
 definitions); 21 checks with pre-registered criteria; **one false remark found** (−(M*+1) attainable does not imply DFR > 0 when

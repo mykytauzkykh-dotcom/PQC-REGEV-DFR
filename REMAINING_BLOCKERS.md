@@ -1,4 +1,4 @@
-# Remaining blockers (updated Phase 29, 2 December 2026; earlier rows kept)
+# Remaining blockers (updated Phase 29.1, 2 December 2026; earlier rows kept)
 
 | ID | Blocker | Severity | Who can resolve it | How |
 |---|---|---|---|---|
@@ -39,3 +39,15 @@ Items resolved in Phases 13–16 are listed in `PHASE13_EXTERNAL_AUDIT_RESPONSE.
 | B17 (new) | DOCX citation style differs from PDF (author–year vs numeric); DOCX not opened in Word. Minor. |
 | B18 (new) | Table q4 of the manuscript does not include the two newly evaluated rows. Minor. |
 | B19 (new) | Author has not ticked any item of `AUTHOR_CONTRIBUTION_CHECKLIST.md` (A–G); author cannot yet be described as having verified or understood the work. Critical for any submission. |
+
+
+## Status after Phase 29.1 (external AI audit)
+| ID | Change |
+|---|---|
+| B1, B19 | **unchanged, critical** — the Phase-29.1 audit was another AI system, not a human review; author has ticked no checklist item. |
+| B6/B11/B12 | unchanged; one more certification defect (N1, float-route lower bound) found and fixed — further evidence that the certification code needs independent human review. |
+| B17 | unchanged (DOCX citation style). |
+| B18 | **resolved** (table q4 includes all 174 rows with explicit denominators). |
+| B20 (new) | The external audit's own figures (1518 tests in 83.61 s, 324/192/300 checks, mpmath at 180 digits) could not be reproduced as such: no mpmath here and the audit's scripts were not provided. Equivalent checks were rerun. Minor. |
+| B21 (new) | Per-key quantiles other than 0, variance and CV are float64 estimates without certified error bounds. Minor. |
+| B22 (new) | Windows reproduction and a clean dependency installation are still untested. Minor. |
