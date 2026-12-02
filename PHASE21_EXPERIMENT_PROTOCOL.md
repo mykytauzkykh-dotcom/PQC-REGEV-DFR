@@ -58,3 +58,9 @@ Reason: computational feasibility. The Q2 moment recursion for discrete Gaussian
 q = 1538 and larger it did not finish in reasonable time while other Phase-21 jobs shared the two CPUs. The run was stopped after
 the configurations listed in `phase21/dgauss_moments.csv` (all DG(1.0) configurations and DG(1.5) with m = 64); the remaining Gaussian
 moment configurations are reported as "not computed". Q1 and Q3 (finite laws) were complete before the stop.
+
+## Amendment A4 (2026-12-02) — implementation fix, no change of grid or criteria
+In 15 Gaussian configurations (m = 32 and m = 128, ρ = 1.5) every Lugannani–Rice/SPMF evaluation failed with a root-bracketing
+error: the saddlepoint equation was solved on [10⁻¹⁴, 400/B], too small for the wide 10⁻³⁰⁰ windows of Amendment A1. The bracket
+is now enlarged adaptively (`saddlepoint._solve_saddle`). Only the approximation columns of these 15 rows are recomputed; the exact
+values are unchanged. The failure of the first evaluation is kept in `phase21/q4_gauss.csv` (columns *_error).

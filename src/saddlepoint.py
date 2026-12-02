@@ -52,6 +52,16 @@ def _check_lattice(X: Distribution) -> None:
         raise ValueError(f"lattice span {span} != 1: the span-1 continuity corrections do not apply")
 
 
+def _solve_saddle(cgf: CGF, y: float) -> float:
+    """theta >= 0 with K'(theta) = y, 0 < y < B.  Phase 21 fix: the bracket [1e-14, 400/B] was too small for wide-window
+    Gaussian laws (K'(theta) ~ sigma^2 theta), which made every LR/SPMF evaluation fail; the upper end is now doubled
+    until it brackets the root."""
+    hi = 400.0 / max(cgf.B, 1.0)
+    while cgf.K1(hi) < y and hi < 1e6:
+        hi *= 2.0
+    return brentq(lambda t: cgf.K1(t) - y, 1e-14, hi, xtol=1e-15, maxiter=500)
+
+
 def log_lr_tail(cgf: CGF, m: int, a: float, variant: str, sd: float) -> float:
     """ln P(S >= a) for integer a > 0 by a Lugannani-Rice-type formula (log domain)."""
     am = a - 0.5
@@ -61,7 +71,7 @@ def log_lr_tail(cgf: CGF, m: int, a: float, variant: str, sd: float) -> float:
     y = solve_at / m
     if y >= cgf.B:
         return NEG_INF if a > m * cgf.B else float(m * math.log(max(cgf.p[-1], 1e-300)))
-    th = brentq(lambda t: cgf.K1(t) - y, 1e-14, 400.0 / max(cgf.B, 1.0), xtol=1e-15, maxiter=500)
+    th = _solve_saddle(cgf, y)
     kk = cgf.K(th)
     w2 = 2.0 * m * (th * y - kk)
     if w2 <= 0:
@@ -95,7 +105,7 @@ def log_spmf_terms(cgf: CGF, m: int, smax: int) -> np.ndarray:
         if y >= B:
             out[s] = m * math.log(cgf.p[-1]) if s == m * B else NEG_INF   # exact boundary atom
             continue
-        th = brentq(lambda t: cgf.K1(t) - y, 1e-14, 400.0 / max(B, 1.0), xtol=1e-15, maxiter=500)
+        th = _solve_saddle(cgf, y)
         out[s] = m * cgf.K(th) - th * s - LOG_SQRT_2PI - 0.5 * math.log(m * cgf.K2(th))
     return out
 

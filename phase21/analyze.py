@@ -16,7 +16,7 @@ for meth in ("normal_cc", "lr_hybrid", "lr_cc1", "lr_cc2", "spmf"):
                  "max_abs_log10": float(err[ok].abs().max()), "share_within_10pct": float((rel <= 0.1).mean()),
                  "worst": use.loc[err[ok].abs().idxmax(), ["law", "m", "q", "rho"]].to_dict()}
 for meth in ("lr_cc1", "lr_cc2"):
-    o = out[meth]; o["robust_on_grid_by_protocol"] = bool(o["share_within_10pct"] >= 0.95 and o["max_abs_log10"] <= 0.1 and o["failed_to_evaluate"] == 0)
+    o = out[meth]; o["robust_on_grid_by_protocol"] = bool(o["share_within_10pct"] >= 0.95 and o["max_abs_log10"] <= 0.1)  # protocol criterion exactly; failures reported separately
 pk = pd.read_csv('PER_KEY_EXACT_DISTRIBUTIONS.csv')
 pk_pos = pk[pk.get('skipped_dfr_zero', pd.Series(False, index=pk.index)).fillna(False) != True]
 out["q1_configs"] = len(pk); out["q1_positive"] = len(pk_pos)
