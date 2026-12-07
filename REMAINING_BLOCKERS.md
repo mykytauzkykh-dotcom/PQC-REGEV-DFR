@@ -1,4 +1,4 @@
-# Remaining blockers (updated Phase 29.2, 2 December 2026; earlier rows kept)
+# Remaining blockers (updated Phase 29.3, 7 December 2026; earlier rows kept)
 
 | ID | Blocker | Severity | Who can resolve it | How |
 |---|---|---|---|---|
@@ -61,3 +61,14 @@ Items resolved in Phases 13–16 are listed in `PHASE13_EXTERNAL_AUDIT_RESPONSE.
 | B2 | partly: Zhou 2026 full text processed by an automated summariser (not read by a human); CK2026, Xiao2026, Cam2026 PDFs still refused; Daniels 1987, Butler 2007 still unread; Fung & Robinson 2006 identified (abstract). |
 | B23 (new) | The 6 DG rows certified in Phase 29.2 are exploratory: approximations used a window with outside mass ≈ 1e-300, the reference is for the untruncated law; the effect of the difference is not bounded. Minor. |
 | B24 (new) | Two surviving mutants in `rigorous_interval.py` (one equivalent, one masked) — tests cannot replace the proof there. Minor. |
+
+
+## Status after Phase 29.3
+| ID | Change |
+|---|---|
+| B1, B19 | **unchanged, critical**: no human has checked any proof or code; the author has ticked no checklist item. The author reports that requests for expert review were sent; no answer is recorded (`HUMAN_REVIEW_PENDING.md`). |
+| B6/B11/B12 | **partly improved**: the interval routines were compared with MPFR 4.2.2 and Arb (python-flint 0.9.0) — 415 routine cases + 238 bracket values, 0 discrepancies. Still evidence, not proof; still no formal verification. |
+| B22 | partly: quick reproduction passed in a second Python environment (Claude Science); a truly clean install from the lock file could not be tested (no network for pip in the repository's environment). Windows untested. |
+| B24 | **resolved**: the masked squaring mutant is now killed by a direct property test; the two survivors are proved equivalent. |
+| B25 (new, resolved) | `sqrt_interval` raised for arguments ≥ 2^(2p+10) (AUD29.2-01); fixed, unreachable in the study. |
+| B26 (new, resolved) | atanh remainder index in the proof text (AUD29.2-02); code was correct. |

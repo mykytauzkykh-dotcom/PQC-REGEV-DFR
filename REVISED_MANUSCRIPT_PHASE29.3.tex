@@ -9,7 +9,7 @@
 \title{Exact Ground Truth for Decryption Failures in Regev's LWE Encryption at Small Parameters:\\
 How Accurate Are Normal, Saddlepoint, Concentration, Monte Carlo and Importance-Sampling Estimates?}
 \author{Mykyta Uzkykh\\ \small Student Researcher, Kharkiv Private Lyceum ``Kharkiv Collegium'', Kharkiv, Ukraine\\ \small ORCID 0009-0001-7704-8083}
-\date{\small \textbf{AI-generated working draft (Phase 29.3), 2 December 2026.} It requires the author's own verification and an
+\date{\small \textbf{AI-generated working draft (Phase 29.3), 7 December 2026.} It requires the author's own verification and an
 independent expert review before any use; it has not been peer reviewed or checked by any human expert. Earlier drafts
 (30 Nov, 1 Dec and the Phase-23, 29, 29.1 and 29.2 drafts of 2 Dec 2026) are kept unchanged.}
 \begin{document}\maketitle
@@ -102,7 +102,9 @@ the Laplace continued fraction, whose tails are ratios of the positive repeated 
 \texttt{A5\_RIGOROUS\_PROOF.md}). An earlier decimal implementation with a heuristic rounding allowance (assumption A5) was
 shown to exclude the true value of $\mathrm{erfc}(y)$ for $y\approx500$ given to 170 decimal places; it was not used at such
 arguments, and all certificates recomputed with the new routine have identical floating-point bounds. Assumptions and proofs: \texttt{CERTIFICATION\_ASSUMPTIONS.md},
-\texttt{RIGOROUS\_NUMERICAL\_PROOFS.md}. Arb and MPFR were not available, so no cross-check with them was made. \textbf{Approximations} are evaluated in the log
+\texttt{RIGOROUS\_NUMERICAL\_PROOFS.md}. The interval routines were later compared with MPFR~4.2.2 (directed rounding) and Arb
+(python-flint~0.9.0): 415 cases of $\sqrt{\cdot}$, $\exp$, $\pi$, $\ln$ and $\mathrm{erfc}$ at 32--512 bits and 238 Gaussian pmf
+bracket values, with no discrepancy; such a comparison is evidence, not a proof. \textbf{Approximations} are evaluated in the log
 domain. Lugannani--Rice variants: the \emph{hybrid} of the first draft (saddlepoint at $a-\frac12$, continuous
 $u=\theta\sqrt{mK''}$; it was mislabelled as a first continuity correction), \emph{CC1} (saddlepoint at $a$,
 $u_1=(1-e^{-\theta})\sqrt{mK''}$), \emph{CC2} (saddlepoint at $a-\frac12$, $u_2=2\sinh(\theta/2)\sqrt{mK''}$) and a summed
@@ -222,8 +224,8 @@ assume IEEE-754 behaviour), and the per-key quantiles other than the mass at zer
 Phase-21 grid are certified only in the exploratory sense described above.
 The 595 certificates of an earlier phase were computed for a slightly different $\sigma$ (its decimal representation
 instead of the binary value used by the experiments) and are invalid; they are kept only as history. A high-precision
-comparison with independently coded series is a consistency check, not a proof of inclusion; Arb, MPFR and python-flint
-were not available, so no cross-check with them was made.
+comparison with independently coded series, and the comparison with MPFR and Arb described in Section~\ref{sec:methods}, are
+consistency checks, not proofs of inclusion.
 Tests: 2058 passing, none skipped; mutation testing of the
 certification code revealed, among others, a widening step that silently had no effect (fixed); for the interval routines 19 of
 21 mutants are detected and the remaining two are proved to be equivalent. All verification was performed by
@@ -231,7 +233,7 @@ the same AI system that wrote the code (several rounds of comments came from ano
 review has taken place}, and nothing has been formally verified. A later adversarial audit with a second reference
 implementation found one false remark (corrected after Theorem~\ref{thm:threshold}) and sharpened the hypotheses of
 Lemma~\ref{lem:moments} and Proposition~\ref{prop:is}; the two extreme values ($\approx10^{-358}$ and $10^{-690}$) were
-reproduced exactly by an independent implementation. Arb, MPFR and Lean were not available. A further AI-produced audit
+reproduced exactly by an independent implementation. No proof assistant (e.g.\ Lean) was available. A further AI-produced audit
 (Phase 29.1) pointed to six defects, all reproduced independently: an outdated statement in a code comment, insufficiently
 rigorous per-key zero-mass claims (now bounded rigorously; conclusions unchanged), a reproduction script that returned exit
 code 0 after failures, a saddlepoint fix that lived only in an analysis script (now in the library), an overbroad

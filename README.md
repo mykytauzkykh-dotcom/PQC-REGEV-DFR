@@ -9,6 +9,12 @@
 Author: Mykyta Uzkykh, Kharkiv Private Lyceum "Kharkiv Collegium", Kharkiv, Ukraine · ORCID [0009-0001-7704-8083](https://orcid.org/0009-0001-7704-8083)
 Follows: MATHCRYPT 6.0 (DOI [10.5281/zenodo.24540765](https://doi.org/10.5281/zenodo.24540765)); MATHCRYPT 6.0/7.0 are not modified by this project.
 
+## Phase 29.3 status (7 December 2026)
+- Two AI-audit points: `sqrt_interval` crashed for very large arguments (fixed; never reached in the study) and the atanh remainder was
+  mis-indexed in the proof text (code was correct). All 180 certificates, 56 per-key results and the extremes are unchanged.
+- Interval routines cross-checked against MPFR and Arb (0 discrepancies). 2058 tests pass; mutation 19/21 killed, 2 proved equivalent.
+- No human review yet: see `HUMAN_REVIEW_PENDING.md`. Manuscript `REVISED_MANUSCRIPT_PHASE29.3.*`.
+
 ## Phase 29.2 status (2 December 2026)
 - Audit point on `_erfc_bracket` confirmed (fails at y = 500.1234567890…, prec = 120). Assumption A5 removed: Gaussian brackets,
   erfc, π, exp and log10 now use proved dyadic interval arithmetic (`src/rigorous_interval.py`, `A5_RIGOROUS_PROOF.md`).

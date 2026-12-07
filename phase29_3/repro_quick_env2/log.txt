@@ -1,0 +1,139 @@
+>> dependencies
+   dependencies: PASS python 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, pytest 9.1.1
+>> tests
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................                               [100%]
+2058 passed in 129.16s (0:02:09)
+   tests: PASS 
+>> certified_bounds
+{'label': 'CBD(1)', 'm': 256, 'q': 257, 'log10_exact_lo': -14.747594220726274, 'log10_exact_hi': -14.747594220726272, 'log10_chernoff_certified': -13.628261565985452, 'log10_hoeffding_certified': -3.2527012547284295, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 256, 'q': 257, 'log10_exact_lo': -7.735805741751174, 'log10_exact_hi': -7.735805741751173, 'log10_chernoff_certified': -6.664157395180215, 'log10_hoeffding_certified': -0.5879123384858906, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(3)', 'm': 256, 'q': 257, 'log10_exact_lo': -5.3839689198473195, 'log10_exact_hi': -5.383968919847319, 'log10_chernoff_certified': -4.363076630148163, 'log10_hoeffding_certified': -0.09409597408034925, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 257, 'log10_exact_lo': -4.187613621040076, 'log10_exact_hi': -4.187613621040075, 'log10_chernoff_certified': -3.2080004338298633, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(5)', 'm': 256, 'q': 257, 'log10_exact_lo': -3.458106767050492, 'log10_exact_hi': -3.4581067670504915, 'log10_chernoff_certified': -2.512328430755323, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(6)', 'm': 256, 'q': 257, 'log10_exact_lo': -2.96457952561755, 'log10_exact_hi': -2.9645795256175496, 'log10_chernoff_certified': -2.047161574759583, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(7)', 'm': 256, 'q': 257, 'log10_exact_lo': -2.6072850766254034, 'log10_exact_hi': -2.607285076625403, 'log10_chernoff_certified': -1.7141248032243772, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 256, 'q': 257, 'log10_exact_lo': -2.3359478546464993, 'log10_exact_hi': -2.335947854646499, 'log10_chernoff_certified': -1.4638854806942811, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 32, 'q': 257, 'log10_exact_lo': -48.465829301900975, 'log10_exact_hi': -48.46582930190097, 'log10_chernoff_certified': -48.465829301900975, 'log10_hoeffding_certified': -6.800649474208822, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 33, 'q': 257, 'log10_exact_lo': -45.983938993241615, 'log10_exact_hi': -45.98393899324161, 'log10_chernoff_certified': -45.41040921171491, 'log10_hoeffding_certified': -6.58579715439078, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 34, 'q': 257, 'log10_exact_lo': -44.16548466636489, 'log10_exact_hi': -44.16548466636488, 'log10_chernoff_certified': -43.44830744902743, 'log10_hoeffding_certified': -6.383562102964469, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 36, 'q': 257, 'log10_exact_lo': -41.34560730578744, 'log10_exact_hi': -41.34560730578743, 'log10_chernoff_certified': -40.48797374503738, 'log10_hoeffding_certified': -6.012744989861038, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 40, 'q': 257, 'log10_exact_lo': -37.2484189090035, 'log10_exact_hi': -37.24841890900349, 'log10_chernoff_certified': -36.2647145340129, 'log10_hoeffding_certified': -5.3822003144332236, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 48, 'q': 257, 'log10_exact_lo': -31.751348116320703, 'log10_exact_hi': -31.7513481163207, 'log10_chernoff_certified': -30.668600091619393, 'log10_hoeffding_certified': -4.436021474227721, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 64, 'q': 257, 'log10_exact_lo': -25.09232844461561, 'log10_exact_hi': -25.092328444615607, 'log10_chernoff_certified': -23.949703655331117, 'log10_hoeffding_certified': -3.2527012547284295, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 96, 'q': 257, 'log10_exact_lo': -18.02573474180793, 'log10_exact_hi': -18.025734741807927, 'log10_chernoff_certified': -16.870042085932774, 'log10_hoeffding_certified': -2.0687376885654043, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 128, 'q': 257, 'log10_exact_lo': -14.155099614770426, 'log10_exact_hi': -14.155099614770425, 'log10_chernoff_certified': -13.013285587845123, 'log10_hoeffding_certified': -1.4765215275751176, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 192, 'q': 257, 'log10_exact_lo': -9.965807820045985, 'log10_exact_hi': -9.965807820045983, 'log10_chernoff_certified': -8.860632726028527, 'log10_hoeffding_certified': -0.8841529099137668, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 256, 'q': 257, 'log10_exact_lo': -7.735805741751174, 'log10_exact_hi': -7.735805741751173, 'log10_chernoff_certified': -6.664157395180215, 'log10_hoeffding_certified': -0.5879123384858906, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 384, 'q': 257, 'log10_exact_lo': -5.410793643071498, 'log10_exact_hi': -5.410793643071497, 'log10_chernoff_certified': -4.393281188841427, 'log10_hoeffding_certified': -0.291634749197649, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(2)', 'm': 512, 'q': 257, 'log10_exact_lo': -4.2099484957581, 'log10_exact_hi': -4.209948495758099, 'log10_chernoff_certified': -3.2342899928170254, 'log10_hoeffding_certified': -0.14348218876722993, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 97, 'log10_exact_lo': -0.8874662543581268, 'log10_exact_hi': -0.8874662543581266, 'log10_chernoff_certified': -0.21734285249829732, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 127, 'log10_exact_lo': -1.3247439750065038, 'log10_exact_hi': -1.3247439750065035, 'log10_chernoff_certified': -0.5778306273146322, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 193, 'log10_exact_lo': -2.5795660965893443, 'log10_exact_hi': -2.579566096589344, 'log10_chernoff_certified': -1.6987891877913246, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 257, 'log10_exact_lo': -4.187613621040076, 'log10_exact_hi': -4.187613621040075, 'log10_chernoff_certified': -3.2080004338298633, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 389, 'log10_exact_lo': -8.707618283465058, 'log10_exact_hi': -8.707618283465056, 'log10_chernoff_certified': -7.58003674928289, 'log10_hoeffding_certified': -0.2055132918482518, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 521, 'log10_exact_lo': -14.777099745457246, 'log10_exact_hi': -14.777099745457244, 'log10_chernoff_certified': -13.545081290149124, 'log10_hoeffding_certified': -0.6052504640879305, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 769, 'log10_exact_lo': -29.994636713991415, 'log10_exact_hi': -29.99463671399141, 'log10_chernoff_certified': -28.62852762646913, 'log10_hoeffding_certified': -1.668512468437812, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 1031, 'log10_exact_lo': -50.88558600303938, 'log10_exact_hi': -50.88558600303937, 'log10_chernoff_certified': -49.42700016531356, 'log10_hoeffding_certified': -3.234516394158023, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 1543, 'log10_exact_lo': -104.07546576098788, 'log10_exact_hi': -104.07546576098787, 'log10_chernoff_certified': -102.51323924035331, 'log10_hoeffding_certified': -7.6078012063070215, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 2053, 'log10_exact_lo': -171.94384951210083, 'log10_exact_hi': -171.9438495121008, 'log10_chernoff_certified': -170.33868713648894, 'log10_hoeffding_certified': -13.690914481184919, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 3079, 'log10_exact_lo': -358.15491795050525, 'log10_exact_hi': -358.1549179505052, 'log10_chernoff_certified': -356.60528980282277, 'log10_hoeffding_certified': -31.150273889777743, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 256, 'q': 4093, 'log10_exact_lo': -690.5619626490369, 'log10_exact_hi': -690.5619626490368, 'log10_chernoff_certified': -690.1283875865842, 'log10_hoeffding_certified': -55.258887529517764, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 89, 'log10_exact_lo': -1.3067348166568693, 'log10_exact_hi': -1.306734816656869, 'log10_chernoff_certified': -0.5751209835278331, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 89, 'log10_exact_lo': -1.3055308527163236, 'log10_exact_hi': -1.3055308527163234, 'log10_chernoff_certified': -0.5704227113167529, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 113, 'log10_exact_lo': -1.8995807707213321, 'log10_exact_hi': -1.899580770721332, 'log10_chernoff_certified': -1.09717361882926, 'log10_hoeffding_certified': -0.04948034207861873, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 113, 'log10_exact_lo': -1.892946439545478, 'log10_exact_hi': -1.8929464395454778, 'log10_chernoff_certified': -1.0853962437655496, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 139, 'log10_exact_lo': -2.666277191430724, 'log10_exact_hi': -2.6662771914307237, 'log10_chernoff_certified': -1.7992693777859632, 'log10_hoeffding_certified': -0.22584633101450394, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 139, 'log10_exact_lo': -2.6474620052394444, 'log10_exact_hi': -2.647462005239444, 'log10_chernoff_certified': -1.7732150343280264, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 167, 'log10_exact_lo': -3.638966645766304, 'log10_exact_hi': -3.6389666457663035, 'log10_chernoff_certified': -2.713301442049862, 'log10_hoeffding_certified': -0.455845927113228, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 167, 'log10_exact_lo': -3.596418936225403, 'log10_exact_hi': -3.5964189362254024, 'log10_chernoff_certified': -2.660938036560406, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 199, 'log10_exact_lo': -4.939771535424236, 'log10_exact_hi': -4.939771535424235, 'log10_chernoff_certified': -3.95765175481862, 'log10_hoeffding_certified': -0.7695786417392129, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 199, 'log10_exact_lo': -4.851588453251018, 'log10_exact_hi': -4.851588453251017, 'log10_chernoff_certified': -3.856363624872241, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 241, 'log10_exact_lo': -6.9543622436449954, 'log10_exact_hi': -6.954362243644995, 'log10_chernoff_certified': -5.911243617787682, 'log10_hoeffding_certified': -1.2636954444445099, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 241, 'log10_exact_lo': -6.766404438836852, 'log10_exact_hi': -6.766404438836851, 'log10_chernoff_certified': -5.705395623257992, 'log10_hoeffding_certified': -0.09026055835577437, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 283, 'log10_exact_lo': -9.323644402599374, 'log10_exact_hi': -9.323644402599372, 'log10_chernoff_certified': -8.230502802067152, 'log10_hoeffding_certified': -1.8513240159468731, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 283, 'log10_exact_lo': -8.976708827870668, 'log10_exact_hi': -8.976708827870667, 'log10_chernoff_certified': -7.860443479651619, 'log10_hoeffding_certified': -0.23720301919207912, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 331, 'log10_exact_lo': -12.462419374552042, 'log10_exact_hi': -12.46241937455204, 'log10_chernoff_certified': -11.322722894861046, 'log10_hoeffding_certified': -2.637356712318992, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 331, 'log10_exact_lo': -11.843682997988035, 'log10_exact_hi': -11.843682997988033, 'log10_chernoff_certified': -10.674336424934733, 'log10_hoeffding_certified': -0.4337627646593827, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 379, 'log10_exact_lo': -16.064826154926642, 'log10_exact_hi': -16.06482615492664, 'log10_chernoff_certified': -14.887448732632947, 'log10_hoeffding_certified': -3.54549370305731, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 379, 'log10_exact_lo': -15.057612540146753, 'log10_exact_hi': -15.057612540146751, 'log10_chernoff_certified': -13.8434162315082, 'log10_hoeffding_certified': -0.660856102464687, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(2)', 'm': 128, 'q': 409, 'log10_exact_lo': -18.547203683454413, 'log10_exact_hi': -18.54720368345441, 'log10_chernoff_certified': -17.35019241654581, 'log10_hoeffding_certified': -4.174992176201455, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(4)', 'm': 128, 'q': 409, 'log10_exact_lo': -17.23061061923378, 'log10_exact_hi': -17.230610619233776, 'log10_chernoff_certified': -15.991909632310408, 'log10_hoeffding_certified': -0.8182940658143748, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 97, 'log10_exact_lo': -0.8872451506292002, 'log10_exact_hi': -0.8872451506292001, 'log10_chernoff_certified': -0.21794609312046936, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 97, 'log10_exact_lo': -0.8878951821831665, 'log10_exact_hi': -0.8878951821831664, 'log10_chernoff_certified': -0.2161602857381899, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 131, 'log10_exact_lo': -1.3898684830656394, 'log10_exact_hi': -1.3898684830656391, 'log10_chernoff_certified': -0.6349355921839573, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 131, 'log10_exact_lo': -1.3879847102174283, 'log10_exact_hi': -1.387984710217428, 'log10_chernoff_certified': -0.629206604462884, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 167, 'log10_exact_lo': -2.0396522555865966, 'log10_exact_hi': -2.039652255586596, 'log10_chernoff_certified': -1.2088858294159768, 'log10_hoeffding_certified': -0.03542718059931782, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 167, 'log10_exact_lo': -2.030638893386751, 'log10_exact_hi': -2.0306388933867505, 'log10_chernoff_certified': -1.1942399164216209, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 199, 'log10_exact_lo': -2.721278208424637, 'log10_exact_hi': -2.7212782084246365, 'log10_chernoff_certified': -1.8329394202413174, 'log10_hoeffding_certified': -0.17489152954648185, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 199, 'log10_exact_lo': -2.700001847544827, 'log10_exact_hi': -2.7000018475448266, 'log10_chernoff_certified': -1.8042222342074257, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 241, 'log10_exact_lo': -3.766726687033975, 'log10_exact_hi': -3.7667266870339744, 'log10_chernoff_certified': -2.8136871125148812, 'log10_hoeffding_certified': -0.39454785765105904, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 241, 'log10_exact_lo': -3.717299855884348, 'log10_exact_hi': -3.7172998558843475, 'log10_chernoff_certified': -2.7541848640167745, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 283, 'log10_exact_lo': -4.985533715242354, 'log10_exact_hi': -4.985533715242353, 'log10_chernoff_certified': -3.9773288457684344, 'log10_hoeffding_certified': -0.6557611928896063, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 283, 'log10_exact_lo': -4.889601243787009, 'log10_exact_hi': -4.889601243787008, 'log10_chernoff_certified': -3.8684510051521253, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 337, 'log10_exact_lo': -6.807495082105267, 'log10_exact_hi': -6.807495082105266, 'log10_chernoff_certified': -5.739281705128654, 'log10_hoeffding_certified': -1.0526669812041096, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 337, 'log10_exact_lo': -6.616586272494546, 'log10_exact_hi': -6.616586272494545, 'log10_chernoff_certified': -5.531464211548805, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 397, 'log10_exact_lo': -9.170030511076556, 'log10_exact_hi': -9.170030511076554, 'log10_chernoff_certified': -8.04612336983995, 'log10_hoeffding_certified': -1.5742429406081098, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 397, 'log10_exact_lo': -8.814564732185234, 'log10_exact_hi': -8.814564732185232, 'log10_chernoff_certified': -7.669052129112604, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 467, 'log10_exact_lo': -12.377044385501629, 'log10_exact_hi': -12.377044385501627, 'log10_chernoff_certified': -11.199371745963289, 'log10_hoeffding_certified': -2.2899477563501724, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 467, 'log10_exact_lo': -11.73162068660766, 'log10_exact_hi': -11.731620686607659, 'log10_chernoff_certified': -10.526485405549654, 'log10_hoeffding_certified': -0.06337644079212341, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(3)', 'm': 128, 'q': 571, 'log10_exact_lo': -18.036175163130046, 'log10_exact_hi': -18.036175163130043, 'log10_chernoff_certified': -16.795736985258497, 'log10_hoeffding_certified': -3.56642804794287, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(8)', 'm': 128, 'q': 571, 'log10_exact_lo': -16.718712171747203, 'log10_exact_hi': -16.7187121717472, 'log10_chernoff_certified': -15.441156900214482, 'log10_hoeffding_certified': -0.2429058195478842, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 157, 'log10_exact_lo': -0.918034607697955, 'log10_exact_hi': -0.9180346076979549, 'log10_chernoff_certified': -0.23450443211505576, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 157, 'log10_exact_lo': -0.9186219554640065, 'log10_exact_hi': -0.9186219554640064, 'log10_chernoff_certified': -0.2325287503541386, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 199, 'log10_exact_lo': -1.3072262465335598, 'log10_exact_hi': -1.3072262465335596, 'log10_chernoff_certified': -0.5543127137228746, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 199, 'log10_exact_lo': -1.3058812439975904, 'log10_exact_hi': -1.3058812439975902, 'log10_chernoff_certified': -0.5493263620038814, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 251, 'log10_exact_lo': -1.8799753790820155, 'log10_exact_hi': -1.8799753790820153, 'log10_chernoff_certified': -1.0530113368737148, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 251, 'log10_exact_lo': -1.872857813109332, 'log10_exact_hi': -1.8728578131093319, 'log10_chernoff_certified': -1.0407141683811492, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 313, 'log10_exact_lo': -2.6974537120939437, 'log10_exact_hi': -2.6974537120939432, 'log10_chernoff_certified': -1.795498785491148, 'log10_hoeffding_certified': -0.11978693443047608, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 313, 'log10_exact_lo': -2.6758925054352805, 'log10_exact_hi': -2.67589250543528, 'log10_chernoff_certified': -1.7666837062784544, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 389, 'log10_exact_lo': -3.902758913957653, 'log10_exact_hi': -3.9027589139576526, 'log10_chernoff_certified': -2.9237300137043802, 'log10_hoeffding_certified': -0.34733706952317567, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 389, 'log10_exact_lo': -3.8468417705591955, 'log10_exact_hi': -3.846841770559195, 'log10_chernoff_certified': -2.85774911810783, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 467, 'log10_exact_lo': -5.374920693073193, 'log10_exact_hi': -5.374920693073192, 'log10_chernoff_certified': -4.329517298166988, 'log10_hoeffding_certified': -0.6318173155140142, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 467, 'log10_exact_lo': -5.257069644825847, 'log10_exact_hi': -5.2570696448258465, 'log10_chernoff_certified': -4.198513088278542, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 557, 'log10_exact_lo': -7.370425901778824, 'log10_exact_hi': -7.370425901778823, 'log10_chernoff_certified': -6.260481033092884, 'log10_hoeffding_certified': -1.0241857877108556, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 557, 'log10_exact_lo': -7.136488885059013, 'log10_exact_hi': -7.136488885059012, 'log10_chernoff_certified': -6.009660128391472, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 661, 'log10_exact_lo': -10.07268390678085, 'log10_exact_hi': -10.072683906780847, 'log10_chernoff_certified': -8.900318922064358, 'log10_hoeffding_certified': -1.5631540495374117, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 661, 'log10_exact_lo': -9.628712577028729, 'log10_exact_hi': -9.628712577028727, 'log10_chernoff_certified': -8.434987683634649, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 769, 'log10_exact_lo': -13.327672763776599, 'log10_exact_hi': -13.327672763776597, 'log10_chernoff_certified': -12.10112060049005, 'log10_hoeffding_certified': -2.2199515555444633, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 769, 'log10_exact_lo': -12.559618688385818, 'log10_exact_hi': -12.559618688385816, 'log10_chernoff_certified': -11.306843910133562, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'U(5)', 'm': 128, 'q': 907, 'log10_exact_lo': -18.152358789002225, 'log10_exact_hi': -18.15235878900222, 'log10_chernoff_certified': -16.868819032054297, 'log10_hoeffding_certified': -3.203166877302297, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'label': 'CBD(20)', 'm': 128, 'q': 907, 'log10_exact_lo': -16.779987193761794, 'log10_exact_hi': -16.77998719376179, 'log10_chernoff_certified': -15.463525357063064, 'log10_hoeffding_certified': 0.0, 'chernoff_valid': True, 'hoeffding_valid': True}
+{'configs': 93, 'chernoff_all_valid': True, 'hoeffding_all_valid': True, 'max_abs_diff_chernoff_vs_float': 1.2079226507921703e-13, 'max_abs_diff_hoeffding_vs_float': 7.105427357601002e-15, 'max_chernoff_looseness_log10': 1.6051623756118545, 'max_hoeffding_looseness_log10': 635.303075119519}
+   certified_bounds: PASS 
+>> phase21_subset
+phase21 subset: 39 comparisons, 0 failures
+   phase21_subset: PASS 
+   experiments: SKIPPED not part of --quick
+   compare: SKIPPED not part of --quick
+   recertify: SKIPPED not part of --quick
+>> integrity
+   integrity: PASS 25 protected files unchanged
+{"dependencies": "PASS", "tests": "PASS", "certified_bounds": "PASS", "phase21_subset": "PASS", "experiments": "SKIPPED", "compare": "SKIPPED", "recertify": "SKIPPED", "integrity": "PASS"} overall exit 0

@@ -48,4 +48,8 @@ Inclusion is checked **exactly** by squaring the rational bounds. A comparison w
 (`phase29_3/new_tests_on_phase29_2_code.log`); on the corrected code all pass.
 
 ## 7. Independent libraries
-mpmath, Arb/python-flint and MPFR/gmpy2 are not installed and cannot be installed here. No comparison with them was run or is claimed.
+On 2 December mpmath, Arb and MPFR could not be installed. On 7 December they were installed in the Claude Science compute environment
+and `phase29_3/independent_libraries_check.py` compared `sqrt_interval` with MPFR 4.2.2 (directed rounding) and Arb (python-flint 0.9.0):
+114 cases (zero, one, exact squares, irrational roots, 2^600, 2^601, 2^1100, 2^−600, 3·10^−500, (10^400 + 7)/3, wide intervals including
+lower end 0) at 32, 64, 80, 120, 256 and 512 bits — 0 MPFR violations, 0 intervals disjoint from the Arb ball, and all 114 pass the exact
+squaring check. This comparison is evidence, not a proof of inclusion; the proof is §4.

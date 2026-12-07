@@ -1,0 +1,57 @@
+{
+  "mode": "full",
+  "overall_exit_code": 0,
+  "seconds": 1552.1,
+  "python": "3.13.18",
+  "platform": "linux",
+  "steps": {
+    "dependencies": {
+      "status": "PASS",
+      "exit_code": null,
+      "message": "python 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, pytest 9.1.1",
+      "seconds": 0.2
+    },
+    "tests": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 113.1
+    },
+    "certified_bounds": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 45.5
+    },
+    "phase21_subset": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 1.8
+    },
+    "experiments": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 920.5
+    },
+    "compare": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 0.3
+    },
+    "recertify": {
+      "status": "PASS",
+      "exit_code": 0,
+      "message": "",
+      "seconds": 470.6
+    },
+    "integrity": {
+      "status": "PASS",
+      "exit_code": null,
+      "message": "25 protected files unchanged",
+      "seconds": 0.0
+    }
+  }
+}

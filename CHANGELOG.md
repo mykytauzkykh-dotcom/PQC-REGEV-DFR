@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.4.3 — 2026-12-02 / 2026-12-07 (branch `research/phase29.3`; not published, not pushed)
+- AUD29.2-01 (CONFIRMED, software defect): `sqrt_interval` raised `ValueError: negative shift count` for arguments ≥ 2^(2p+10); fixed with
+  a per-endpoint even signed scale; proof in `A5_RIGOROUS_PROOF.md` §3; unreachable in the study (only √π and √2 are used).
+- AUD29.2-02 (CONFIRMED for the text, REFUTED for the code): atanh remainder index corrected in the proof and docstring; code unchanged.
+- Squaring factored into `_square_pos` with a direct outward-rounding test; the masked mutant is killed; 21 mutants, 19 killed, 2 proved equivalent.
+- 124 regression tests (`tests/test_phase29_3_corrections.py`); 2058 tests pass.
+- Independent check with MPFR 4.2.2, Arb (python-flint 0.9.0) and mpmath 1.4.1 (`phase29_3/independent_libraries_check.py`): 0 discrepancies.
+- Recertification: 180 configurations, 56 per-key, extremes, CC1/CC2 grid — all identical. `perfectly_correct` docstring: support must have positive probability.
+- `HUMAN_REVIEW_PENDING.md`, `AUTHOR_LEARNING_GUIDE_PHASE29.3_UK.md`, manuscript `REVISED_MANUSCRIPT_PHASE29.3.*`.
+
 ## 0.4.2 — 2026-12-02 (branch `research/phase29.2-rigorous-certification`; not published)
 - Audit point: Phase-18 `_erfc_bracket` violates inclusion at y = 500.(1234567890×17), prec = 120 — CONFIRMED (also y = 100.… at prec 80).
 - New `src/rigorous_interval.py` (dyadic interval arithmetic, A1 only): exp, π, √, erfc (series + repeated-integral continued

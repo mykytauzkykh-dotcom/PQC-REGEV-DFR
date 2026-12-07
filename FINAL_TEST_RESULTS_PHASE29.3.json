@@ -1,0 +1,92 @@
+{
+ "phase": "29.3",
+ "dates": [
+  "2026-12-02",
+  "2026-12-07"
+ ],
+ "branch": "research/phase29.3",
+ "base_commit": "69d27559b3da5f84f9d2641d5b3ff05d520a206a",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pytest": "9.1.1",
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "second_environment": {
+   "name": "Claude Science compute environment",
+   "extra": {
+    "gmpy2": "2.3.2",
+    "mpfr": "MPFR 4.2.2",
+    "python-flint": "0.9.0",
+    "mpmath": "1.4.1"
+   }
+  }
+ },
+ "baseline_phase29_2_suite": {
+  "passed": 1934,
+  "failed": 0,
+  "skipped": 0
+ },
+ "new_tests_phase29_3": {
+  "file": "tests/test_phase29_3_corrections.py",
+  "count": 124,
+  "failing_on_phase29_2_code": 62
+ },
+ "full_suite": {
+  "passed": 2058,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 117.2
+ },
+ "expert_package_suite": {
+  "passed": 1136,
+  "failed": 0,
+  "seconds": 89.6
+ },
+ "mutation": {
+  "mutants": 21,
+  "killed": 19,
+  "equivalent_proved": 2,
+  "score_all": "19/21 = 90.5%",
+  "score_non_equivalent": "19/19 = 100%"
+ },
+ "independent_libraries": {
+  "routine_cases": 415,
+  "exact_square_checks": 114,
+  "mpfr_violations": 0,
+  "arb_disjoint": 0,
+  "mpmath_outside": 0,
+  "gaussian_bracket_values": 238,
+  "gaussian_violations": 0
+ },
+ "reproduce_all": {
+  "quick_repo_env": {
+   "exit": 0,
+   "seconds": 160.4
+  },
+  "quick_second_env": {
+   "exit": 0,
+   "seconds": 185.8
+  },
+  "full": {
+   "exit": 0,
+   "seconds": 1552.1,
+   "steps": "8/8 PASS"
+  },
+  "clean_venv_offline": {
+   "exit": 1,
+   "reason": "dependencies missing (no network for pip)"
+  }
+ },
+ "recertification": {
+  "configurations": 180,
+  "identical": 180,
+  "perkey": 56,
+  "perkey_identical": true,
+  "extremes_identical": true,
+  "cc_grid_identical": true
+ },
+ "errors": 0,
+ "warnings_in_reproduction_logs": 0
+}

@@ -1,0 +1,12 @@
+>> dependencies
+   dependencies: FAIL missing modules: numpy (ModuleNotFoundError), scipy (ModuleNotFoundError), pandas (ModuleNotFoundError), pytest (ModuleNotFoundError)
+   tests: NOT RUN required step did not pass: dependencies
+   certified_bounds: NOT RUN required step did not pass: dependencies
+   phase21_subset: NOT RUN required step did not pass: dependencies
+   experiments: SKIPPED not part of --quick
+   compare: SKIPPED not part of --quick
+   recertify: SKIPPED not part of --quick
+>> integrity
+   integrity: PASS 25 protected files unchanged
+{"dependencies": "FAIL", "tests": "NOT RUN", "certified_bounds": "NOT RUN", "phase21_subset": "NOT RUN", "experiments": "SKIPPED", "compare": "SKIPPED", "recertify": "SKIPPED", "integrity": "PASS"} overall exit 1
+exit=1

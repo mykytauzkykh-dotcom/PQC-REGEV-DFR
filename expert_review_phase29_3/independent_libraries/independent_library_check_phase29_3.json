@@ -1,0 +1,35 @@
+{
+ "cases": 415,
+ "exact_square_checks": 114,
+ "mpfr_violations": [],
+ "arb_disjoint": [],
+ "mpmath_outside": [],
+ "max_rel_width": {
+  "sqrt": 4.032745042871659e-10,
+  "exp_neg": 6.984919306363482e-10,
+  "pi": 2.964491826498348e-10,
+  "ln": 4.0446825497289534e-10,
+  "erfc": 4.335103384078721e-10
+ },
+ "per_routine_cases": {
+  "sqrt": 114,
+  "exp_neg": 90,
+  "pi": 7,
+  "ln": 60,
+  "erfc": 144
+ },
+ "erfc_monotonicity_violations_around_8": 0,
+ "exp_monotonicity_violations": 0,
+ "gaussian_brackets_vs_mpfr": {
+  "cases": 238,
+  "violations": 0
+ },
+ "seconds": 15.8,
+ "versions": {
+  "gmpy2": "2.3.2",
+  "mpfr": "MPFR 4.2.2",
+  "python-flint": "0.9.0",
+  "mpmath": "1.4.1",
+  "python": "3.13.18"
+ }
+}
