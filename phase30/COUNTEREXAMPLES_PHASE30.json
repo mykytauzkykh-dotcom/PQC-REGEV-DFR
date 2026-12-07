@@ -1,0 +1,114 @@
+[
+ {
+  "id": "CE1",
+  "wrong_claim": "Pr[DFR(e)>0] = 2 Pr[Bin(m,p/2) >= L] for all q",
+  "instance": {
+   "q": 41,
+   "m": 12,
+   "p": "1/2"
+  },
+  "exact": 3.981590270996094e-05,
+  "wrong_value": 7.522106170654297e-05,
+  "ratio": 1.8892215568862276
+ },
+ {
+  "id": "CE2",
+  "wrong_claim": "E[DFR/rho^L | DFR>0] -> E W (mean of the limit law)",
+  "instance": "CBD(1), rho=1/2, q=0 mod 4, Delta=2",
+  "sequence": [
+   {
+    "q": 160,
+    "m": 42,
+    "cond_mean": 0.5006348400203149
+   },
+   {
+    "q": 640,
+    "m": 162,
+    "cond_mean": 0.5001696986152593
+   },
+   {
+    "q": 2560,
+    "m": 642,
+    "cond_mean": 0.5000431551600625
+   }
+  ],
+  "mean_of_limit_law": 0.3472222222222222,
+  "limit_proved": 0.5
+ },
+ {
+  "id": "CE3",
+  "wrong_claim": "the mean mismatch persists for CBD(eta>=2)",
+  "instance": "CBD(2), rho=1/2, q=0 mod 4, Delta=2",
+  "sequence": [
+   {
+    "q": 160,
+    "m": 21,
+    "mean_over_EA": 1.0859630032644179,
+    "second_moment_over_EA2": 1.4292709466811753
+   },
+   {
+    "q": 640,
+    "m": 81,
+    "mean_over_EA": 1.02291917973462,
+    "second_moment_over_EA2": 1.206159529553679
+   },
+   {
+    "q": 2560,
+    "m": 321,
+    "mean_over_EA": 1.0058264454811172,
+    "second_moment_over_EA2": 1.1456345212055516
+   }
+  ],
+  "predicted_second_moment_ratio": "9/8"
+ },
+ {
+  "id": "CE4",
+  "wrong_claim": "Theorem 1 holds without m*B <= h",
+  "instance": null
+ },
+ {
+  "id": "CE5",
+  "wrong_claim": "Theorem 1 holds for rho = 1",
+  "instance": {
+   "q": 13,
+   "m": 4
+  },
+  "exact": 0.0390625,
+  "formula": 0.0546875
+ },
+ {
+  "id": "CE6",
+  "wrong_claim": "Pr[D] = Pr[Sigma+>=L] + Pr[Sigma+>=L_-] without m*B < L+L_-",
+  "instance": {
+   "q": 8,
+   "m": 4,
+   "p": "1",
+   "exact": 1.0,
+   "disjoint_formula": 1.375
+  },
+  "note": "None means no m with L+L_- <= m <= h exists in the scanned range (then the hypothesis is automatic)"
+ },
+ {
+  "id": "CE7",
+  "wrong_claim": "d_TV = o(1/m)",
+  "instance": "CBD(1), rho=1/2, Delta=1",
+  "sequence": [
+   {
+    "m": 41,
+    "TV": 0.008064516129032258,
+    "m_times_TV": 0.33064516129032256
+   },
+   {
+    "m": 161,
+    "TV": 0.002066115702479339,
+    "m_times_TV": 0.33264462809917356
+   },
+   {
+    "m": 641,
+    "TV": 0.0005197505197505198,
+    "m_times_TV": 0.33316008316008316
+   }
+  ],
+  "predicted_limit_of_mTV": 0.3333333333333333
+ }
+]

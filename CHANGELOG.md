@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.5.0 — 2026-12-07 (branch `research/phase30`; not published, not pushed)
+- Phase 30 (boundary-layer asymptotics of the per-key DFR). All files under `phase30/`; nothing from Phase 29.3 changed.
+- ChatGPT Phase 30 package, approved plan 30.3–30.12 and Riepel addendum were NOT available: audit of ChatGPT's statements and
+  reproduction of its 48 configurations / 27,126 checks are BLOCKED (see `phase30/deliverables/REMAINING_BLOCKERS.md`).
+- Claude's own results T1–T5 with written proofs (`phase30/proofs_body.tex`); independent exact implementation `phase30/bl_exact.py`.
+- Verification `phase30/verify_phase30.py`: 1.3 million exact/numerical assertions, 0 failures; criteria revisions recorded in the JSON.
+- Mutation testing (`phase30/mutation_phase30.py`), counterexamples (`phase30/counterexamples_phase30.py`), unit tests `tests/test_phase30.py`.
+- No proof assistant available; uncompiled Lean sketch `phase30/formal/Phase30.lean`.
+
 ## 0.4.3 — 2026-12-02 / 2026-12-07 (branch `research/phase29.3`; not published, not pushed)
 - AUD29.2-01 (CONFIRMED, software defect): `sqrt_interval` raised `ValueError: negative shift count` for arguments ≥ 2^(2p+10); fixed with
   a per-endpoint even signed scale; proof in `A5_RIGOROUS_PROOF.md` §3; unreachable in the study (only √π and √2 are used).

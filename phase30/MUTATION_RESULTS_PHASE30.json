@@ -1,0 +1,181 @@
+{
+ "baseline_failed_checks": 0,
+ "mutants": 16,
+ "killed": 16,
+ "results": [
+  {
+   "id": "M00",
+   "desc": "unmutated baseline",
+   "failed_checks": 0
+  },
+  {
+   "id": "M01",
+   "desc": "alpha_- = 1/2 for q = 1 mod 4",
+   "failed_checks": 1136,
+   "new_failures_vs_baseline": 197,
+   "killed": true,
+   "detected_by": [
+    "V1_step_form_and_alpha_table",
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M02",
+   "desc": "alpha_+ and alpha_- swapped for q = 3 mod 4",
+   "failed_checks": 284,
+   "new_failures_vs_baseline": 200,
+   "killed": true,
+   "detected_by": [
+    "V1_step_form_and_alpha_table"
+   ]
+  },
+  {
+   "id": "M03",
+   "desc": "L off by one (L = M* + 2)",
+   "failed_checks": 1592,
+   "new_failures_vs_baseline": 201,
+   "killed": true,
+   "detected_by": [
+    "V1_step_form_and_alpha_table",
+    "V3",
+    "V4",
+    "V5",
+    "V8"
+   ]
+  },
+  {
+   "id": "M04",
+   "desc": "theta = p/2 instead of p/(2-p)",
+   "failed_checks": 2113,
+   "new_failures_vs_baseline": 164,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M05",
+   "desc": "conditional-mean limit without the factor 2",
+   "failed_checks": 115,
+   "new_failures_vs_baseline": 115,
+   "killed": true,
+   "detected_by": [
+    "V4_ternary_asymptotics",
+    "V8_growing_distance_and_finite_m_bounds"
+   ]
+  },
+  {
+   "id": "M06",
+   "desc": "limit-law mean uses theta*(1-rho)",
+   "failed_checks": 36,
+   "new_failures_vs_baseline": 36,
+   "killed": true,
+   "detected_by": [
+    "V4_ternary_asymptotics"
+   ]
+  },
+  {
+   "id": "M07",
+   "desc": "TV bound factor 1 also when alpha_- = 0",
+   "failed_checks": 76,
+   "new_failures_vs_baseline": 76,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M08",
+   "desc": "L_- = L always",
+   "failed_checks": 343,
+   "new_failures_vs_baseline": 200,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities",
+    "V4_ternary_asymptotics",
+    "V5_general_B"
+   ]
+  },
+  {
+   "id": "M09",
+   "desc": "f(-L) = alpha_+",
+   "failed_checks": 333,
+   "new_failures_vs_baseline": 153,
+   "killed": true,
+   "detected_by": [
+    "V1_step_form_and_alpha_table",
+    "V7_property_based_random"
+   ]
+  },
+  {
+   "id": "M10",
+   "desc": "trinomial point drops the b >= 1 terms",
+   "failed_checks": 384,
+   "new_failures_vs_baseline": 200,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M11",
+   "desc": "C_s with (Delta!)^s instead of (Delta!)^(s-1)",
+   "failed_checks": 14,
+   "new_failures_vs_baseline": 14,
+   "killed": true,
+   "detected_by": [
+    "V4_ternary_asymptotics"
+   ]
+  },
+  {
+   "id": "M12",
+   "desc": "moment regime: mismatch whenever s == B (ignores Delta < B)",
+   "failed_checks": 24,
+   "new_failures_vs_baseline": 17,
+   "killed": true,
+   "detected_by": [
+    "V5_general_B"
+   ]
+  },
+  {
+   "id": "M13",
+   "desc": "limit law N ~ Bin(Delta, p/2)",
+   "failed_checks": 1635,
+   "new_failures_vs_baseline": 165,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M14",
+   "desc": "E DFR closed form without the factor 2 on Pr[S > L]",
+   "failed_checks": 512,
+   "new_failures_vs_baseline": 200,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M15",
+   "desc": "Pr[D] ternary counts only the positive side",
+   "failed_checks": 608,
+   "new_failures_vs_baseline": 200,
+   "killed": true,
+   "detected_by": [
+    "V3_ternary_exact_identities"
+   ]
+  },
+  {
+   "id": "M16",
+   "desc": "s<1 limit uses (1-rho)^s replaced by (1-rho)",
+   "failed_checks": 48,
+   "new_failures_vs_baseline": 48,
+   "killed": true,
+   "detected_by": [
+    "V4_ternary_asymptotics"
+   ]
+  }
+ ]
+}

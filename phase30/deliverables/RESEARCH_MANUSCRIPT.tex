@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Boundary-Layer Asymptotics of Key-Dependent Decryption Failure Probabilities in Regev LWE}
+\author{Mykyta Uzkykh\\ Kharkiv Private Lyceum ``Kharkiv Collegium'', Kharkiv, Ukraine\\ ORCID 0009-0001-7704-8083}
+\date{Working draft, 7 December 2026 --- not submitted, not peer reviewed}
+\begin{document}\maketitle
+
+\begin{abstract}
+In Regev's one-bit LWE encryption the decryption outcome depends only on $S=\langle r,e\rangle$. For bounded noise
+there is a sharp perfect-correctness threshold $mB\le M^\ast=\lfloor(q-2)/4\rfloor$. We study the per-key failure
+probability $\mathrm{DFR}(e)$ just above this threshold, at distance $\Delta=mB-M^\ast-1$. We give an exact formula
+for the probability that a key has $\mathrm{DFR}(e)>0$, valid for every symmetric bounded noise law and every selection
+probability $\rho\in(0,1)$, with an asymmetric threshold for $q\equiv1\pmod4$. For ternary noise we determine the exact
+conditional law of $\mathrm{DFR}(e)/\rho^{L}$ given $\mathrm{DFR}(e)>0$ on a dominant event, its limit
+$A(1-\rho)^{\mathrm{Bin}(\Delta,\theta)}$ and the total-variation rate $\Theta(1/m)$. The limit of the conditional mean
+differs from the mean of the limit law by the factor $\big(\tfrac{2-2\rho p}{2-p-\rho p}\big)^{\Delta}$, because the
+conditional laws are not uniformly integrable. For general bounded symmetric noise with full support on $[-B,B]$ the
+conditional moments of order $s$ converge iff $s<B$ or $\Delta<B$; at $s=B$ the limit is strictly larger than the
+moment of the limit law, and for $s>B$ the moments diverge like $m^{\lfloor\Delta/B\rfloor(s-B)}$. Hence the mean
+mismatch is specific to ternary noise ($B=1$). All exact statements were checked with rational arithmetic
+(1{,}296{,}865 assertions, no failures); the asymptotic statements were checked numerically. The results are
+elementary, concern toy parameters, and are not claimed to apply to ML-KEM.
+\end{abstract}
+
+\section{Introduction}
+Decryption failures of lattice-based encryption depend on the secret key; a small set of ``weak'' keys has a much
+larger failure probability than average~\cite{DGJ19,BS20,DB22}, and security reductions for the Fujisaki--Okamoto
+transform are phrased in terms of key-dependent correctness~\cite{HHK17,HHM22}. Deployed schemes sit far from the
+regime where failures can be described exactly. In the textbook one-bit scheme of Regev~\cite{Reg09} with bounded
+noise, however, failures are impossible below a sharp threshold, and the regime just above it can be analysed exactly.
+This note does that. Its contributions are (i) an exact formula for $\Pr[\mathrm{DFR}(e)>0]$ (Theorem~\ref{thm:nonzero}),
+(ii) the conditional limit law of the scaled per-key DFR with a sharp rate (Theorem~\ref{thm:law}), (iii) an explicit
+non-coincidence of the limit of the conditional mean and the mean of the limit law (Theorem~\ref{thm:mean}), and
+(iv) moment asymptotics with a threshold $s=B$ (Theorems~\ref{thm:moments} and~\ref{thm:generalB}).
+
+\section{Related work}
+Hofheinz, H\"ovelmanns and Kiltz~\cite{HHK17} define $\delta$-correctness as an expectation over keys of a maximum over
+messages. D'Anvers et al.~\cite{DGJ19} introduced failure boosting and a weak-key model; Bindel and Schanck~\cite{BS20}
+show that successful decryptions leak information about the key; D'Anvers, Rossi and Virdia~\cite{DRV20} and D'Anvers
+and Batsleer~\cite{DB22} study directional and multi-target failure search. H\"ovelmanns, H\"ulsing and
+Majenz~\cite[Def.~5, Sect.~6.1]{HHM22} use the variance over the encryption randomness of the key-averaged failure
+probability, the dual of the key-indexed quantity studied here; Majenz and Sisinni~\cite{MS24} discuss such moment
+characterisations. Provable and formally verified failure bounds for ML-KEM and FrodoKEM appear in~\cite{Ste26,BKLSS25}.
+In the abstracts and the parts we read, none of these works gives the exact or asymptotic statements below; this is a
+limited search (full texts of~\cite{DGJ19,BS20,DB22} were not read) and novelty is not claimed.
+
+\section{Mathematical model, main theorems and proofs}
+% --- inlined from phase30/proofs_body.tex (generated; edit the source, not this copy) ---
+% Phase 30 -- shared body: definitions, statements and written proofs (Claude, 2026-12-07).
+% Used by RIGOROUS_PROOFS.tex and RESEARCH_MANUSCRIPT.tex. None of this is machine-checked.
+
+\subsection{Setting and notation}\label{sec:setting}
+Fix $q\ge4$, $h=\lfloor q/2\rfloor$, $c=q-h$, and the decoder of Definition~1 of the Phase~29.3 manuscript
+($\mathrm{Dec}_q(d)=0$ iff $|d|_q<|d-h|_q$, ties decoded as $1$). Its zero region is $C_0=\{-a_0,\dots,b_0\}\bmod q$
+with $a_0=\lceil c/2\rceil-1$, $b_0=\lceil h/2\rceil-1$ (Lemma~2 there). Put
+\[
+M^\ast=\Big\lfloor\frac{q-2}{4}\Big\rfloor,\qquad L=M^\ast+1=\lceil h/2\rceil ,
+\]
+so $L$ is the smallest positive $|s|$ at which a failure can occur (Theorem~4 of Phase~29.3).
+A secret noise vector $e\in\mathbb Z^m$ has i.i.d.\ coordinates with law $\chi$, a \emph{symmetric} law on $\mathbb Z$ with
+$\operatorname{supp}\chi\subseteq[-B,B]$ and $\chi(B)>0$. The encryption randomness $r\in\{0,1\}^m$ has i.i.d.\ coordinates
+with $\Pr[r_i=1]=\rho\in(0,1)$ (the selection probability; Regev's scheme uses $\rho=\tfrac12$), and $\mu$ is uniform on $\{0,1\}$.
+By the noise identity (Theorem~3 of Phase~29.3) the outcome depends only on $S=\sum_i r_ie_i$ and $\mu$; the
+\emph{per-key failure probability} is
+\[
+\mathrm{DFR}(e)=\mathbb E_r f(S),\qquad f(s)=\tfrac12[\mathrm{Dec}_q(s)\ne0]+\tfrac12[\mathrm{Dec}_q(s+h)\ne1],
+\]
+and $\mathrm{DFR}=\mathbb E_e\mathrm{DFR}(e)$. We write $\Sigma^+(e)=\sum_i\max(e_i,0)$, $\Sigma^-(e)=\sum_i\max(-e_i,0)$,
+$D=\{e:\mathrm{DFR}(e)>0\}$, and, for the residue $q\bmod4$,
+\[
+(\alpha_+,\alpha_-)=\begin{cases}(\tfrac12,\tfrac12)&q\equiv0\\(\tfrac12,0)&q\equiv1\\(1,1)&q\equiv2\\(\tfrac12,1)&q\equiv3\end{cases}\ (\mathrm{mod}\ 4),\quad
+L_-=L+[\alpha_-=0],\quad \sigma=1+[\alpha_->0],\quad \bar\alpha=\tfrac{\alpha_++\alpha_-}{\sigma}.
+\]
+$A$ denotes a random variable uniform on $\{\alpha_+,\alpha_-\}$ if $\alpha_->0$ and equal to $\alpha_+$ if $\alpha_-=0$;
+thus $\mathbb E A^s=(\alpha_+^s+\alpha_-^s)/\sigma$ with $0^s=0$.
+\emph{Ternary noise} $\chi_p$ means $\chi_p(\pm1)=p/2$, $\chi_p(0)=1-p$, $p\in(0,1]$ ($p=\tfrac12$ is $\mathrm{CBD}(1)$); we put
+$a=p/2$, $b=1-a$, $\theta=a/b=p/(2-p)$, $u=\rho a$.
+\emph{Boundary layer} means $mB=L+\Delta$ with a fixed (or slowly growing) \emph{distance} $\Delta\ge0$ from the
+perfect-correctness boundary $mB=M^\ast$ (at $\Delta=-1$ decryption never fails).
+
+\subsection{Exact results}
+\begin{lemma}[Step form of $f$]\label{lem:step}
+For $|s|\le h$:
+$f(s)=0$ if $|s|<L$; $f(L)=\alpha_+$; $f(-L)=\alpha_-$; $f(s)=1$ if $L<|s|\le h$.
+For $|s|>h$ the statement is false in general.
+\end{lemma}
+\begin{proof}
+\emph{$0\le s\le h$.} The representative of $s$ in $[-c+1,h]$ is $s$, so $\mathrm{Dec}_q(s)\ne0$ iff $s>b_0$, i.e.\ $s\ge L$.
+Next $s+h\in[h,2h]\subseteq[h,q]$, and the elements of $C_0$ (as residues in $[0,q]$) lying in $[h,q]$ are exactly
+$q-a_0,\dots,q$ (because $b_0<h$). Hence $\mathrm{Dec}_q(s+h)=0$ iff $s\ge q-h-a_0=c-a_0=\lfloor c/2\rfloor+1$.
+So $f(s)=\tfrac12[s\ge L]+\tfrac12[s\ge\lfloor c/2\rfloor+1]$. Writing $q=4k+r$:
+$(h,c,L,\lfloor c/2\rfloor+1)=(2k,2k,k,k+1),(2k,2k+1,k,k+1),(2k+1,2k+1,k+1,k+1),(2k+1,2k+2,k+1,k+2)$ for $r=0,1,2,3$, which gives
+$f(L)=\alpha_+$ and $f(s)=1$ for $L<s\le h$.
+\emph{$-h\le s<0$.} If $s\ge-c+1$ the representative is $s$ and $\mathrm{Dec}_q(s)\ne0$ iff $s\le-a_0-1=-\lceil c/2\rceil$;
+if $s=-h=-c$ ($q$ even) the representative is $h>b_0$ and the same inequality holds. Next $s+h\in[0,h-1]$, so
+$\mathrm{Dec}_q(s+h)=0$ iff $s+h\le b_0$, i.e.\ $s\le-\lfloor h/2\rfloor-1$. Hence
+$f(s)=\tfrac12[s\le-\lceil c/2\rceil]+\tfrac12[s\le-\lfloor h/2\rfloor-1]$, and the four residues give
+$(\lceil c/2\rceil,\lfloor h/2\rfloor+1)=(k,k+1),(k+1,k+1),(k+1,k+1),(k+1,k+1)$ against $L=k,k,k+1,k+1$, i.e.\ $f(-L)=\alpha_-$,
+$f(s)=1$ for $-h\le s<-L$ and $f(s)=0$ for $-L<s<0$.
+The failure beyond $|s|\le h$ is a finite check (e.g.\ $q=4$, $s=3$: $f(3)=\tfrac12\neq1$).
+\end{proof}
+
+\begin{lemma}[Exact per-key representation]\label{lem:perkey}
+If $mB\le h$ then for every $e\in[-B,B]^m$
+\[
+\mathrm{DFR}(e)=\alpha_+\Pr[S=L]+\Pr[S>L]+\alpha_-\Pr[S=-L]+\Pr[S<-L],
+\]
+and in particular $\mathrm{DFR}=(\alpha_++\alpha_-)\Pr[S=L]+2\Pr[S>L]$ (unconditional $S$, which is symmetric).
+\end{lemma}
+\begin{proof}$|S|\le mB\le h$ surely; apply Lemma~\ref{lem:step}. The unconditional $S$ is a sum of i.i.d.\ symmetric terms.\end{proof}
+
+\begin{theorem}[Exact probability of a nonzero per-key DFR]\label{thm:nonzero}
+Let $\rho\in(0,1)$ and $mB\le h$. Then $\mathrm{DFR}(e)>0$ iff $\Sigma^+(e)\ge L$ or $\Sigma^-(e)\ge L_-$. Hence
+\[
+\Pr_e[\mathrm{DFR}(e)>0]=\Pr[\Sigma^+\ge L\ \text{or}\ \Sigma^-\ge L_-],
+\]
+and if moreover $mB<L+L_-$ the two events are disjoint and
+$\Pr[D]=\Pr[\Sigma^+\ge L]+\Pr[\Sigma^+\ge L_-]$. For ternary noise,
+$\Pr[D]=\Pr[\mathrm{Bin}(m,p/2)\ge L]+\Pr[\mathrm{Bin}(m,p/2)\ge L_-]$.
+\end{theorem}
+\begin{proof}
+Given $e$, every subset sum $\sum_{i\in I}e_i$ is attained by $S$ with probability $\rho^{|I|}(1-\rho)^{m-|I|}>0$, and no other
+value is. The largest subset sum is $\Sigma^+$ and the smallest is $-\Sigma^-$; subset sums are not needed beyond the extremes
+because, by Lemma~\ref{lem:step}, $\{s:|s|\le h,\ f(s)>0\}=\{s\ge L\}\cup\{s\le-L_-\}$. So $\mathrm{DFR}(e)>0$ iff
+$\Sigma^+\ge L$ or $\Sigma^-\ge L_-$. If $mB<L+L_-$ then $\Sigma^++\Sigma^-=\sum|e_i|\le mB$ excludes both. Symmetry of $\chi$
+makes $(\Sigma^+,\Sigma^-)$ exchangeable, so $\Pr[\Sigma^-\ge L_-]=\Pr[\Sigma^+\ge L_-]$. For $\chi_p$, $\Sigma^+=\#\{i:e_i=1\}\sim\mathrm{Bin}(m,p/2)$.
+\end{proof}
+\begin{remark}
+(i) The hypothesis $\rho<1$ is necessary: for $\rho=1$, $S=\sum e_i$ is deterministic and $\mathrm{DFR}(e)=f(\sum_ie_i)$; e.g.\
+$q=13$, $m=4$, $\chi_{1/2}$ gives a different probability (unit test \texttt{test\_rho\_one\_breaks\_theorem1}).
+(ii) The asymmetric threshold $L_-=L+1$ for $q\equiv1\pmod4$ is necessary; the formula $2\Pr[\mathrm{Bin}(m,p/2)\ge L]$ is then false.
+(iii) For $mB\le M^\ast$ the theorem gives $\Pr[D]=0$, consistent with Theorem~4 of Phase~29.3.
+\end{remark}
+
+\subsection{Ternary noise in the boundary layer}
+Throughout this subsection $\chi=\chi_p$, $p\in(0,1]$, $\rho\in(0,1)$, $m=L+\Delta$ with $\Delta\ge0$, $m\le h$ and $m<L+L_-$.
+Let $P,N$ be the numbers of $+1$ and $-1$ coordinates of $e$, $t_j=\binom mj a^{m-j}b^j=\Pr[P=m-j]$, and
+\[
+W_m=\mathrm{DFR}(e)/\rho^L,\qquad W=A\,(1-\rho)^{N_\Delta},\quad N_\Delta\sim\mathrm{Bin}(\Delta,\theta)\ \text{independent of }A,
+\qquad \varepsilon=\frac{\Delta\theta}{m-\Delta+1}.
+\]
+
+\begin{theorem}[Conditional law of the scaled per-key DFR]\label{thm:law}
+Let $G=\{P=L\}\cup\{N=L,\ \alpha_->0\}\subseteq D$.
+\begin{enumerate}
+\item[(a)] Conditional on $G$, $W_m$ has \emph{exactly} the law of $W$, for every $m$.
+\item[(b)] If $\varepsilon<1$: $d_{\mathrm{TV}}\big(\mathcal L(W_m\mid D),\mathcal L(W)\big)\le\Pr[G^c\mid D]\le c_q\,\varepsilon/(1-\varepsilon)$,
+with $c_q=1$ if $\alpha_->0$ and $c_q=2$ if $\alpha_-=0$.
+\item[(c)] If $\Delta\ge1$, $\varepsilon<1$ and $\alpha_+(L+1)(1-\rho)^\Delta>1$, then $d_{\mathrm{TV}}\ge\Pr[P=L+1\mid D]\ge\varepsilon(1-\varepsilon)/2$.
+\end{enumerate}
+Consequently, as $q\to\infty$ in a fixed residue class modulo $4$ with $\Delta$ fixed, $\mathcal L(W_m\mid D)\to\mathcal L(W)$ in total
+variation at the exact rate $\Theta(1/m)$.
+\end{theorem}
+\begin{proof}
+(a) If $P=L$ then $N\le\Delta<L_-$. With $X\sim\mathrm{Bin}(L,\rho)$, $Y\sim\mathrm{Bin}(N,\rho)$ independent, $S\overset d=X-Y\in[-N,L]$;
+$S\ge L$ iff $X=L,Y=0$, and $S\le-L_-$ is impossible. By Lemma~\ref{lem:perkey}, $\mathrm{DFR}(e)=\alpha_+\rho^L(1-\rho)^N$.
+Given $P=L$, each of the remaining $\Delta$ coordinates is $-1$ with probability $a/(1-a)=\theta$, independently; so $N\sim\mathrm{Bin}(\Delta,\theta)$.
+Symmetrically, if $\alpha_->0$ (then $L_-=L$) and $N=L$: $\mathrm{DFR}(e)=\alpha_-\rho^L(1-\rho)^P$ with $P\sim\mathrm{Bin}(\Delta,\theta)$.
+The two events have equal probability by exchangeability and are disjoint ($m<2L$), which gives the mixture defining $W$.
+(b) If $\mu=(1-\pi)\nu+\pi\nu'$ then $d_{\mathrm{TV}}(\mu,\nu)=\pi\,d_{\mathrm{TV}}(\nu',\nu)\le\pi$; take $\pi=\Pr[G^c\mid D]$.
+For $1\le j\le\Delta$, $t_{j-1}/t_j=ja/((m-j+1)b)\le\varepsilon$, hence $\sum_{j<\Delta}t_j\le t_\Delta\,\varepsilon/(1-\varepsilon)$.
+If $\alpha_->0$: $G^c\cap D=\{P>L\}\cup\{N>L\}$ has probability $\le2t_\Delta\varepsilon/(1-\varepsilon)$ and $\Pr[D]\ge2t_\Delta$.
+If $\alpha_-=0$: $G^c\cap D=\{P>L\}\cup\{N\ge L+1\}$ has probability $\le2t_\Delta\varepsilon/(1-\varepsilon)$ and $\Pr[D]\ge t_\Delta$.
+(c) If $P=L+1$ then $N\le\Delta-1$ and $\mathrm{DFR}(e)\ge\alpha_+\Pr[X=L,Y=0]=\alpha_+(L+1)\rho^L(1-\rho)^{1+N}$, so
+$W_m\ge\alpha_+(L+1)(1-\rho)^\Delta>1\ge\max\operatorname{supp}W$. Thus $d_{\mathrm{TV}}\ge\Pr[W_m>1\mid D]\ge t_{\Delta-1}/\Pr[D]$.
+Since $\Pr[D]\le2t_\Delta/(1-\varepsilon)$ in both cases and $t_{\Delta-1}=\varepsilon t_\Delta$, the bound follows.
+\end{proof}
+
+\begin{theorem}[Limit of the conditional mean differs from the mean of the limit law]\label{thm:mean}
+For every $m$ (under the standing hypotheses)
+\[
+\mathbb E[W_m\mid D]=\frac{(\alpha_++\alpha_-)\Pr[S=L]+2\Pr[S>L]}{\rho^L\,\Pr[D]},\qquad
+\Pr[S=m-d]=\sum_{b'=0}^{\lfloor d/2\rfloor}\frac{m!\;u^{m-d+2b'}(1-2u)^{d-2b'}}{(m-d+b')!\,b'!\,(d-2b')!},
+\]
+where $S$ is unconditional. As $q\to\infty$ in a fixed residue class with $\Delta$ fixed,
+\[
+\mathbb E[W_m\mid D]\longrightarrow\bar\alpha\,\kappa^\Delta,\quad \kappa=\frac{2(1-\rho p)}{2-p},
+\qquad\text{whereas}\qquad \mathbb E W=\bar\alpha\,(1-\theta\rho)^\Delta=\bar\alpha\Big(\frac{2-p-\rho p}{2-p}\Big)^\Delta .
+\]
+The ratio of the two is $R^\Delta$ with $R=\frac{2-2\rho p}{2-p-\rho p}>1$; the limits coincide iff $\Delta=0$.
+For $\mathrm{CBD}(1)$ and $\rho=\tfrac12$: $\kappa=1$, so the conditional mean tends to $\bar\alpha$ for every $\Delta$, while $\mathbb EW=\bar\alpha(5/6)^\Delta$.
+\end{theorem}
+\begin{proof}
+The exact formula is Lemma~\ref{lem:perkey} divided by $\rho^L\Pr[D]$; the point probabilities of $S$ (a sum of $m$ i.i.d.\ variables with
+law $\{-1{:}u,\ 0{:}1-2u,\ 1{:}u\}$) are the trinomial sums with $a'=m-d+b'$ plus-ones and $b'$ minus-ones. Put
+$\tau_d=\binom md u^{m-d}(1-2u)^d$ (the $b'=0$ term). Proposition~\ref{prop:finite} below gives
+$\mathbb E[W_m\mid D]=\bar\alpha\,\kappa^\Delta(1+O(1/m))$ because $\tau_\Delta/(\rho^Lt_\Delta)=((1-2u)/b)^\Delta=\kappa^\Delta$ exactly
+(the binomial coefficients cancel and $u=\rho a$). Next $\mathbb E W=\mathbb EA\cdot\mathbb E(1-\rho)^{N_\Delta}=\bar\alpha(1-\theta\rho)^\Delta$, and
+$\kappa-(1-\theta\rho)=p(1-\rho)/(2-p)>0$.
+\end{proof}
+\begin{remark}[Mechanism]
+The sequence $(W_m\mid D)$ is not uniformly integrable. Keys with $P=L+i$ ($1\le i\le\Delta$) have conditional probability
+$\Theta(m^{-i})$, so they disappear from the limit law, but their scaled DFR is $\Theta(m^{i})$ (it contains $\binom{L+i}{i}$), so each of
+them contributes a non-vanishing amount $\Theta(1)$ to the conditional mean.
+\end{remark}
+
+\begin{proposition}[Finite-$m$ bounds]\label{prop:finite}
+Let $\varepsilon'=\Delta u/((m-\Delta+1)(1-2u))$ and $\lambda_d=d^2u^2/((m-d+1)(1-2u)^2)$, $p<1$ or $\rho<1$ so that $1-2u>0$.
+\begin{enumerate}
+\item[(a)] $\tau_d\le\Pr[S=m-d]\le\tau_d/(1-\lambda_d)$ whenever $\lambda_d<1$.
+\item[(b)] $t_\Delta\le\Pr[P\ge L]\le t_\Delta/(1-\varepsilon)$ and $\sigma t_\Delta\le\Pr[D]\le\sigma t_\Delta(1+\varepsilon)/(1-\varepsilon)$ whenever $\varepsilon<1$.
+\item[(c)] If $\varepsilon,\varepsilon',\lambda_\Delta<1$:
+$\displaystyle\frac{1-\varepsilon}{1+\varepsilon}\le\frac{\mathbb E[W_m\mid D]}{\bar\alpha\kappa^\Delta}\le\frac{1+4\varepsilon'/(1-\varepsilon')}{1-\lambda_\Delta}.$
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The ratio of the $b'$-th to the $(b'-1)$-th term is $\frac{(d-2b'+2)(d-2b'+1)}{(m-d+b')\,b'}\cdot\frac{u^2}{(1-2u)^2}\le\lambda_d$; sum the geometric series.
+(b) As in Theorem~\ref{thm:law}(b); for $\alpha_-=0$, $\Pr[D]=\Pr[P\ge L]+\Pr[P\ge L+1]\le t_\Delta(1+\varepsilon)/(1-\varepsilon)$.
+(c) The numerator $(\alpha_++\alpha_-)\Pr[S=L]+2\sum_{d<\Delta}\Pr[S=m-d]$ lies between $(\alpha_++\alpha_-)\tau_\Delta$ and
+$\big((\alpha_++\alpha_-)\tau_\Delta+2\tau_\Delta\varepsilon'/(1-\varepsilon')\big)/(1-\lambda_\Delta)$, using (a), $\lambda_d\le\lambda_\Delta$ and
+$\tau_{d-1}/\tau_d=du/((m-d+1)(1-2u))\le\varepsilon'$. Divide by $\rho^L\Pr[D]$ with (b), use
+$(\alpha_++\alpha_-)\tau_\Delta/(\sigma\rho^Lt_\Delta)=\bar\alpha\kappa^\Delta$ and $\alpha_++\alpha_-\ge\tfrac12$.
+\end{proof}
+\begin{corollary}[Growing distance from the boundary]\label{cor:growing}
+If $\Delta=\Delta(m)\to\infty$ with $\Delta^2/m\to0$, then $\Pr[D]\sim\sigma t_\Delta$, $\mathbb E[W_m\mid D]\sim\bar\alpha\kappa^\Delta$,
+$d_{\mathrm{TV}}(\mathcal L(W_m\mid D),\mathcal L(A(1-\rho)^{N_\Delta}))\to0$, and the mismatch ratio
+$\mathbb E[W_m\mid D]/\mathbb E[A(1-\rho)^{N_\Delta}]\sim R^{\Delta}\to\infty$. The comparison law $A(1-\rho)^{N_\Delta}$ itself tends to $0$
+in probability, so no non-degenerate limit law exists in this regime without a further rescaling (not studied here).
+\end{corollary}
+\begin{proof}$\varepsilon=O(\Delta/m)$, $\varepsilon'=O(\Delta/m)$ and $\lambda_\Delta=O(\Delta^2/m)$ tend to $0$; apply Proposition~\ref{prop:finite} and Theorem~\ref{thm:law}(b).\end{proof}
+
+\begin{theorem}[Higher moments, ternary noise]\label{thm:moments}
+Let $\Delta\ge1$ be fixed and $q\to\infty$ in a fixed residue class modulo $4$. For real $s>0$:
+\begin{enumerate}
+\item[(i)] $s<1$: $\mathbb E[W_m^s\mid D]\to\mathbb E W^s=\mathbb EA^s\,(1-\theta+\theta(1-\rho)^s)^\Delta$, with error $O(m^{s-1})$;
+\item[(ii)] $s=1$: Theorem~\ref{thm:mean};
+\item[(iii)] $s>1$: $\mathbb E[W_m^s\mid D]=C_s\,m^{(s-1)\Delta}(1+o(1))$, $C_s=\mathbb EA^s\,\theta^\Delta(1-\rho)^{s\Delta}/(\Delta!)^{s-1}$.
+\end{enumerate}
+In particular all moments of order $s>1$ diverge, and unconditionally $\mathbb E[\mathrm{DFR}(e)^s]=\rho^{sL}\Pr[D]\,\mathbb E[W_m^s\mid D]$.
+For $\Delta=0$, $W_m=A$ exactly on $D$.
+\end{theorem}
+\begin{proof}
+Split $D$ into the classes $\{P=L+i\}$, $0\le i\le\Delta$, and their mirror images (present when $\alpha_->0$; when $\alpha_-=0$ the mirror
+classes are $\{N=L+1+i\}$, $0\le i\le\Delta-1$). On $\{P=L+i,N=n\}$, with $X\sim\mathrm{Bin}(L+i,\rho)$,
+$W_m=\rho^{-L}\big(\alpha_+\Pr[X-Y=L]+\Pr[X-Y>L]\big)$, and
+$\alpha_+\binom{L+i}{i}(1-\rho)^{i+n}\le W_m\le(i+1)\binom{L+i}{i}\rho^{-i}$, while
+$W_m=\alpha_+\binom{L+i}{i}(1-\rho)^{i+n}(1+O(1/m))$ because every other contributing event leaves at least one fewer $+1$ unselected.
+Also $\Pr[P=L+i\mid D]=t_{\Delta-i}/\Pr[D]=\Theta(m^{-i})$ (Proposition~\ref{prop:finite}(b)). The class $i$ therefore contributes
+$\Theta(m^{(s-1)i})$ to $\mathbb E[W_m^s\mid D]$. For $s<1$ only $i=0$ survives, where $W_m$ has exactly the law of $W$ given $G$, and the
+next class gives the $O(m^{s-1})$ error. For $s>1$ the class $i=\Delta$ ($P=m$, $N=0$) dominates:
+$\Pr[P=m\mid D]\sim a^m/(\sigma t_\Delta)$ and $W_m\sim\alpha_\pm\binom m\Delta(1-\rho)^\Delta$, which multiply to
+$C_s m^{(s-1)\Delta}$ with $\binom m\Delta\sim m^\Delta/\Delta!$ and $a^{\Delta}/b^{\Delta}=\theta^\Delta$. When $\alpha_-=0$ the mirror classes have
+exponent at most $(s-1)\Delta-s$ and are negligible.
+\end{proof}
+
+\subsection{General bounded symmetric noise ($B\ge2$)}
+\begin{theorem}[Moment threshold equals the noise bound]\label{thm:generalB}
+Let $\chi$ be symmetric with $\chi(k)>0$ for all $|k|\le B$, $B\ge2$, $\rho\in(0,1)$, and let $q\to\infty$ in a fixed residue class modulo $4$ with
+$mB=L+\Delta$, $\Delta\ge0$ fixed. Put $W_m=\mathrm{DFR}(e)/\rho^m$, $\lambda=\chi(B)(1-\rho)/(\chi(B-1)\rho)$ and $k^\ast=\lfloor\Delta/B\rfloor$.
+\begin{enumerate}
+\item[(a)] $\Pr[D]=\sigma\binom m\Delta\chi(B)^{m-\Delta}\chi(B-1)^\Delta(1+O(1/m))$.
+\item[(b)] $d_{\mathrm{TV}}(\mathcal L(W_m\mid D),\mathcal L(A))=O(1/m)$; the dominant keys (all coordinates in $\{B-1,B\}$ with exactly $\Delta$ of them equal to $B-1$, or the mirror image) have $W_m=A$ exactly.
+\item[(c)] For real $s>0$:
+if $s<B$ or $\Delta<B$, $\mathbb E[W_m^s\mid D]\to\mathbb EA^s$; if $s=B\le\Delta$,
+\[\mathbb E[W_m^B\mid D]\to\mathbb EA^B\sum_{k=0}^{k^\ast}\frac{\Delta!}{(\Delta-kB)!\,(k!)^B}\lambda^{kB}>\mathbb EA^B;\]
+if $s>B$ and $\Delta\ge B$,
+\[\mathbb E[W_m^s\mid D]\sim\mathbb EA^s\,\frac{\Delta!}{(\Delta-k^\ast B)!\,(k^\ast!)^s}\Big(\frac{\chi(B)}{\chi(B-1)}\Big)^{k^\ast B}\Big(\frac{1-\rho}{\rho}\Big)^{k^\ast s}m^{k^\ast(s-B)}\to\infty.\]
+\end{enumerate}
+In particular the conditional \emph{mean} converges to the mean of the limit law for every $B\ge2$ (e.g.\ $\mathrm{CBD}(\eta)$, $\eta\ge2$): the
+mean mismatch of Theorem~\ref{thm:mean} is specific to $B=1$, and for $B\ge2$ the mismatch moves to the moment of order $s=B$.
+\end{theorem}
+\begin{proof}
+\emph{Patterns.} For a key on the positive side write its \emph{pattern} $\pi$: the multiset of coordinates different from $B$ (with
+their positions forgotten), $t=|\pi|$, and the deficit $\delta=\sum_{v\in\pi}(B-\max(v,0))$, so $\Sigma^+=mB-\delta$ and $e\in D^+$ iff
+$\delta\le\Delta$. Each $v\in\pi$ has deficit $\ge1$, with equality iff $v=B-1$ (here $B\ge2$ is used: $v\le0$ has deficit $B\ge2$), so
+$t\le\delta\le\Delta$ and there are finitely many patterns. A pattern has probability
+$\binom{m}{t}\frac{t!}{\prod\text{mult}!}\chi(B)^{m-t}\prod_{v\in\pi}\chi(v)=\Theta(m^t\chi(B)^m)$.
+\emph{Scaled DFR of a pattern.} Let $K$ be the number of unselected $B$-coordinates. Then
+$S-L=\Delta-Bt-BK+\sum_{\text{selected }v\in\pi}v$ does not depend on $m$, so
+$W_m=\sum_{k'\ge0}\binom{m-t}{k'}\big(\tfrac{1-\rho}{\rho}\big)^{k'}\rho^{-t}g_{k'}(\pi)$ with $g_{k'}$ independent of $m$, and $g_{k'}=0$ for
+$k'>\kappa_\pi:=\lfloor(\Delta-\delta)/B\rfloor$ because $S-L\le\Delta-\delta-Bk'$. Selecting all positive and no negative coordinates of
+$\pi$ and exactly $\kappa_\pi$ $B$-coordinates unselected gives $S-L=\Delta-\delta-B\kappa_\pi\ge0$, hence $g_{\kappa_\pi}\ge\alpha_+\rho^{|\pi^+|}(1-\rho)^{|\pi^-|}>0$.
+So $W_m/m^{\kappa_\pi}$ converges to a positive constant.
+\emph{Exponents.} Pattern $\pi$ contributes $\Theta(m^{t+s\kappa_\pi-\Delta})$ to $\mathbb E[W_m^s\mid D]$, since $\Pr[D]=\Theta(m^\Delta\chi(B)^m)$ by the
+case $t=\delta=\Delta$. Writing $d=\Delta-t$, $t+s\kappa_\pi\le\Delta-d+s\lfloor d/B\rfloor$, with equality iff $\delta=t$.
+If $s<B$: for $d\ge1$ the right side is $<\Delta$ (if $\lfloor d/B\rfloor=0$ trivially, else $s\lfloor d/B\rfloor\le sd/B<d$), so only $t=\Delta$
+survives; there $\delta=t=\Delta$, $\kappa_\pi=0$ and $W_m=\alpha_+\rho^m/\rho^m=\alpha_+$ exactly ($S\ge L$ iff all coordinates are selected), which
+also proves (b) with error $O(1/m)$ from the patterns with $t=\Delta-1$. The same holds for every $s$ when $\Delta<B$.
+If $s=B$: the exponent equals $\Delta$ exactly for the all-$(B-1)$ patterns with $d=kB$, $0\le k\le k^\ast$; for such a pattern
+$W_m\sim\alpha_+\binom mk((1-\rho)/\rho)^k$ (the leading event leaves exactly $k$ $B$-coordinates unselected and gives $S=L$), and its
+probability is $\binom m{\Delta-kB}\chi(B)^{m-\Delta+kB}\chi(B-1)^{\Delta-kB}$; dividing by $\Pr[D]$ from (a) gives the $k$-th term.
+If $s>B$: the exponent $\Delta+k(s-B)-r$ ($d=kB+r$) is maximised uniquely at $k=k^\ast$, $r=0$.
+The mirror side contributes the same with $\alpha_-$ when $\alpha_->0$; when $\alpha_-=0$ its threshold is $L+1$ and every exponent drops by
+at least one. (a) is the $t=\Delta$ count together with the mirror.
+\end{proof}
+\begin{remark}[Necessary and sufficient conditions]
+Under the hypotheses of Theorems~\ref{thm:moments} and~\ref{thm:generalB}: $\mathbb E[W_m^s\mid D]\to\mathbb E[\lim W_m^s]$ iff $s<B$ or $\Delta<B$.
+The conditional mean converges to the mean of the limit law iff $B\ge2$ or $\Delta=0$.
+For $B=1$ the full-support hypothesis is replaced by $p\in(0,1]$ (the coordinate $0$ is not needed).
+\end{remark}
+
+
+\section{Asymptotic analysis: summary}
+For ternary $\mathrm{CBD}(1)$ and $\rho=\tfrac12$ we have $\theta=\tfrac13$, $\kappa=1$, $R=\tfrac65$: the conditional mean
+of $\mathrm{DFR}(e)/\rho^L$ tends to $\bar\alpha$ for every $\Delta$, while the limit law has mean $\bar\alpha(5/6)^\Delta$
+and numerically $m\,d_{\mathrm{TV}}\to\Delta/3$ (Theorem~\ref{thm:law} proves $\Theta(1/m)$). Moments of order $s>1$ grow like $m^{(s-1)\Delta}$. For $\mathrm{CBD}(2)$ the mean
+converges to the mean of the limit law, the second moment converges to $\tfrac98$ times the second moment of the limit
+law when $\Delta=2$ (Theorem~\ref{thm:generalB}, $\lambda=\tfrac14$), and the third moment diverges.
+
+\section{Computational verification}
+An independent implementation (exact rational arithmetic, decoder implemented literally from its definition) was
+written for this phase. Families of checks (full run, \texttt{phase30/verify\_phase30.py}):
+\begin{center}\begin{tabular}{lrr}\toprule
+Family & assertions & failed\\\midrule
+V1 step form, all $|s|\le h$, $4\le q\le1200$ & 722{,}390 & 0\\
+V2 exhaustive keys $\times$ randomness, 7 laws, 3 values of $\rho$, $5\le q\le21$ & 465{,}645 & 0\\
+V3 exact finite-$m$ identities and bounds (ternary) & 7{,}140 & 0\\
+V4 ternary asymptotics, $L\le320$ & 480 & 0\\
+V5 general $B$ ($\mathrm{CBD}(2)$, $\mathrm{CBD}(3)$, uniform on $[-2,2]$ and $[-3,3]$), $L\le320$ & 936 & 0\\
+V5b extended $m$ ($L\le1280$) for slowly converging cases & 9 & 0\\
+V6 differential against the Phase 21--29 library & 79{,}804 & 0\\
+V7 seeded random symmetric laws & 20{,}270 & 0\\
+V8 finite-$m$ bounds and growing $\Delta$ & 191 & 0\\\midrule
+Total & 1{,}296{,}865 & 0\\\bottomrule\end{tabular}\end{center}
+Exact identities are checked as equalities of rationals; asymptotic statements are checked as convergence along
+sequences of $q$ (decrease of the error at the predicted rate). The criteria of V5 were revised three times after
+pre-asymptotic failures; the revisions and the raw sequences are recorded in the results file, and V5b re-tests the
+affected cases at larger $m$. Sixteen deliberately wrong variants of the closed forms were run against the battery
+(mutation testing): the first run killed 13 of 16, three weak checks were strengthened, and the second run killed all 16 (\texttt{MUTATION\_RESULTS\_PHASE30.json}).
+
+\section{Limitations}
+(1) The proofs are written by an AI system and have not been checked by a human expert or a proof assistant.
+(2) Parameters are toy parameters near the perfect-correctness boundary; deployed schemes are far from it.
+(3) Nothing is claimed for ML-KEM, Kyber or module/ring variants.
+(4) The regime $\Delta\propto m$ is not treated, and for $\Delta\to\infty$ there is no non-degenerate limit law without
+further rescaling.
+(5) The literature search was limited (Section~2).
+
+\section{Scientific novelty}
+The results are elementary. To the extent of the search they are not stated in the literature, and the most
+distinctive are the explicit mean mismatch and the moment threshold $s=B$. We regard novelty as unconfirmed pending
+expert review.
+
+\section{Conclusions}
+Near the perfect-correctness boundary, the per-key failure probability of Regev's scheme is zero for all but an
+exponentially small, explicitly computable set of keys; on that set its scaled value has an explicit limit law, but its
+conditional moments are governed by rarer keys, which makes the conditional mean (ternary noise) or the moment of order
+$B$ (general noise) differ from the corresponding limit quantity.
+
+\section*{Declaration on the use of AI}
+The derivations, proofs, code, verification and the text of this draft were produced by Claude (Anthropic) at the request
+of the author, who defined the research programme, set the constraints and is responsible for checking and presenting the
+work. An earlier package of results produced by ChatGPT (OpenAI) was referred to but was not available and was not used.
+No human expert has reviewed this work.
+
+\begin{thebibliography}{99}
+\bibitem{Reg09} O.~Regev, On lattices, learning with errors, random linear codes, and cryptography, \emph{J.~ACM} 56(6), 2009.
+\bibitem{HHK17} D.~Hofheinz, K.~H\"ovelmanns, E.~Kiltz, A modular analysis of the Fujisaki--Okamoto transformation, TCC 2017; ePrint 2017/604.
+\bibitem{DGJ19} J.-P.~D'Anvers, Q.~Guo, T.~Johansson, A.~Nilsson, F.~Vercauteren, I.~Verbauwhede, Decryption failure attacks on IND-CCA secure lattice-based schemes, PKC 2019, LNCS 11443, 565--598.
+\bibitem{BS20} N.~Bindel, J.~M.~Schanck, Decryption failure is more likely after success, PQCrypto 2020, LNCS 12100, 206--225.
+\bibitem{DRV20} J.-P.~D'Anvers, M.~Rossi, F.~Virdia, (One) failure is not an option, EUROCRYPT 2020; ePrint 2019/1399.
+\bibitem{DB22} J.-P.~D'Anvers, S.~Batsleer, Multitarget decryption failure attacks and their application to Saber and Kyber, PKC 2022.
+\bibitem{HHM22} K.~H\"ovelmanns, A.~H\"ulsing, C.~Majenz, Failing gracefully: decryption failures and the Fujisaki--Okamoto transform, ASIACRYPT 2022; arXiv:2203.10182.
+\bibitem{MS24} C.~Majenz, F.~Sisinni, Provable security against decryption failure attacks from LWE, ePrint 2024/835.
+\bibitem{Ste26} D.~Stehl\'e, ML-KEM's failure probability is tiny, provably, ePrint 2026/3104.
+\bibitem{BKLSS25} M.~Barbosa, M.~J.~Kannwischer, T.~Lim, P.~Schwabe, P.-Y.~Strub, Formally verified correctness bounds for lattice-based cryptography, ACM CCS 2025; ePrint 2025/1562.
+\end{thebibliography}
+\end{document}
