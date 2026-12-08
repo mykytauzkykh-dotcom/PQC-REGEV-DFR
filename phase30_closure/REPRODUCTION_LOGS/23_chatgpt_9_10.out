@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "coefficient_inclusion": 31072,
+    "exact_missing_mass": 500,
+    "truncation": 500,
+    "DFR_certificate": 500,
+    "erfc_scaled_reference": 144,
+    "gaussian_partial_tail_reference": 150
+  },
+  "total": 32866,
+  "failures": [],
+  "seed": 30910,
+  "mpmath": "1.4.1",
+  "easycrypt": null,
+  "scope": "new synthetic cases, not original Phase29.2 certificates; mpmath comparisons are not rigorous interval checks"
+}

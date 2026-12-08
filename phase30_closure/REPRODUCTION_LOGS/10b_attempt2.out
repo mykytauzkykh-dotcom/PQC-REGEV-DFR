@@ -1,0 +1,42 @@
+CBD(1) 64 206 Theorem 1 (exact, fast route) 1.0 True
+CBD(1) 64 130 Theorem 1 (exact, fast route) 0.9999908277009366 True
+CBD(1) 64 66 class enumeration, support-interval test with the literal decoder (exact) 0.26763141720538874 True
+CBD(1) 64 257 Theorem 1 (exact, fast route) 1.0 True
+CBD(1) 128 410 Theorem 1 (exact, fast route) 1.0 True
+CBD(1) 128 258 Theorem 1 (exact, fast route) 0.999999999320519 True
+CBD(1) 128 130 class enumeration, support-interval test with the literal decoder (exact) 0.245781574990564 True
+CBD(1) 128 257 Theorem 1 (exact, fast route) 0.9999999986102748 True
+CBD(1) 256 818 Theorem 1 (exact, fast route) 1.0 True
+CBD(1) 256 514 Theorem 1 (exact, fast route) 1.0 True
+CBD(1) 256 258 class enumeration, support-interval test with the literal decoder (exact) 0.2307178136777758 True
+CBD(1) 256 257 class enumeration, support-interval test with the literal decoder (exact) 0.20002002266927577 True
+CBD(2) 64 410 Theorem 1 (exact, fast route) 1.0 True
+CBD(2) 64 258 Theorem 1 (exact, fast route) 0.9999999999997686 True
+CBD(2) 64 257 Theorem 1 (exact, fast route) 0.9999999999994919 True
+CBD(2) 128 818 Theorem 1 (exact, fast route) 1.0 True
+CBD(2) 128 514 Theorem 1 (exact, fast route) 1.0 True
+CBD(2) 256 1638 Theorem 1 (exact, fast route) 1.0 True
+CBD(2) 256 1026 Theorem 1 (exact, fast route) 1.0 True
+CBD(3) 64 614 Theorem 1 (exact, fast route) 1.0 True
+CBD(3) 64 386 Theorem 1 (exact, fast route) 1.0 True
+CBD(3) 128 1230 Theorem 1 (exact, fast route) 1.0 True
+CBD(3) 128 770 Theorem 1 (exact, fast route) 1.0 True
+U(1) 64 206 Theorem 1 (exact, fast route) 0.9999999999999912 True
+U(1) 64 130 Theorem 1 (exact, fast route) 0.9960536131601131 True
+U(1) 64 66 class enumeration, support-interval test with the literal decoder (exact) 0.0010570543566859774 True
+U(1) 64 257 Theorem 1 (exact, fast route) 1.0 True
+U(1) 128 410 Theorem 1 (exact, fast route) 1.0 True
+U(1) 128 258 Theorem 1 (exact, fast route) 0.9999309847169843 True
+U(1) 128 130 class enumeration, support-interval test with the literal decoder (exact) 1.3301449007858452e-05 True
+U(1) 128 257 Theorem 1 (exact, fast route) 0.9998935111169406 True
+U(2) 64 410 Theorem 1 (exact, fast route) 1.0 True
+U(2) 64 258 Theorem 1 (exact, fast route) 0.9998992558685923 True
+U(2) 64 257 Theorem 1 (exact, fast route) 0.9998594140454384 True
+U(2) 128 818 Theorem 1 (exact, fast route) 1.0 True
+U(2) 128 514 Theorem 1 (exact, fast route) 0.9999999477551603 True
+sparse{-2,0,2} 64 410 Theorem 1 (exact, fast route) 1.0 True
+sparse{-2,0,2} 64 258 Theorem 1 (exact, fast route) 0.9999908277009366 False
+sparse{-2,0,2} 64 257 Theorem 1 (exact, fast route) 0.9999808480785352 False
+sparse{-2,0,2} 128 818 Theorem 1 (exact, fast route) 1.0 True
+sparse{-2,0,2} 128 514 Theorem 1 (exact, fast route) 0.999999999320519 False
+{"rows": 56, "recomputed": 41, "inside": 38, "note": "compared with the Phase 29.1 certified interval [P0_lo, P0_hi]; the archived exact-repr columns are interval endpoints, not P0 itself"}

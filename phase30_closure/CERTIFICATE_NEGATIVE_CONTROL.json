@@ -1,0 +1,938 @@
+{
+ "summary": {
+  "label_6_digits": {
+   "rows": 66,
+   "still_inside": 0
+  },
+  "plus_1e-9_rel": {
+   "rows": 66,
+   "still_inside": 0
+  }
+ },
+ "rows": [
+  {
+   "label": "DG(0.707817)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(0.707817)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.22474)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.22474)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.58114)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.58114)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.73205)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.73205)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.87083)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.87083)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.81726)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.81726)",
+   "m": 256,
+   "q": 257,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(2.75065)",
+   "m": 256,
+   "q": 389,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(2.75065)",
+   "m": 256,
+   "q": 389,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.68403)",
+   "m": 256,
+   "q": 521,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.68403)",
+   "m": 256,
+   "q": 521,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(5.43765)",
+   "m": 256,
+   "q": 769,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(5.43765)",
+   "m": 256,
+   "q": 769,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(7.29027)",
+   "m": 256,
+   "q": 1031,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(7.29027)",
+   "m": 256,
+   "q": 1031,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(10.9107)",
+   "m": 256,
+   "q": 1543,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(10.9107)",
+   "m": 256,
+   "q": 1543,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(14.5169)",
+   "m": 256,
+   "q": 2053,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(14.5169)",
+   "m": 256,
+   "q": 2053,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(21.7718)",
+   "m": 256,
+   "q": 3079,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(21.7718)",
+   "m": 256,
+   "q": 3079,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(28.9419)",
+   "m": 256,
+   "q": 4093,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(28.9419)",
+   "m": 256,
+   "q": 4093,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 89,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 89,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 89,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 89,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 113,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 113,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 113,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 113,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 139,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 139,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 139,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 139,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 331,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 331,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 331,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 331,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 379,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 379,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 379,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 379,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 409,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(1.41421)",
+   "m": 128,
+   "q": 409,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 409,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.38444)",
+   "m": 128,
+   "q": 409,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 97,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 97,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 131,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 131,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 167,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 241,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 283,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 337,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 337,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 397,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 397,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 571,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(1.97906)",
+   "m": 128,
+   "q": 571,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 157,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 157,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 157,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 157,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 199,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 251,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 251,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 251,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 251,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 313,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 313,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 313,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 313,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 389,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 389,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 389,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 389,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 467,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 557,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 557,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 557,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 557,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 661,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 661,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 661,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 661,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 769,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 769,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 769,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 769,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 907,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "DG(3.16228)",
+   "m": 128,
+   "q": 907,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 907,
+   "perturbation": "label_6_digits",
+   "still_inside_stored": false
+  },
+  {
+   "label": "RG(3.14907)",
+   "m": 128,
+   "q": 907,
+   "perturbation": "plus_1e-9_rel",
+   "still_inside_stored": false
+  }
+ ]
+}

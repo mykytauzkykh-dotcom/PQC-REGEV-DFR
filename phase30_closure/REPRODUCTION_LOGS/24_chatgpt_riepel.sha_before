@@ -1,0 +1,4 @@
+REPORT.md: OK
+CLAUDE_ADDENDUM.md: OK
+verify_tie_identity.py: OK
+results.json: OK

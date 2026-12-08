@@ -1,0 +1,1 @@
+bash -c cd /root/claude-science-work/claude-042486f3/.tmp/tmp.tivrXlzJOl && /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/e98635136df8bd1d41de7981c67ad5106753aec3d7a2ebf59fd7fa2e23ca082d/bin/python verify_boundary.py && cp boundary_convergence.csv verification_results.json /home/claude/results/phase30_closure/REPRODUCTION_LOGS/ 2>/dev/null; true

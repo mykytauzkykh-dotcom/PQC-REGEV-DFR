@@ -1,0 +1,10 @@
+R1_chatgpt_propA_thmB_reproduced_independently: 1433 checks, 0 failed
+R2_A1_Delta0_TV_zero: 144 checks, 0 failed
+R3_A2_floor_equality_counterexample: 549 checks, 0 failed
+R4_T1_overlapping_tails: 433 checks, 0 failed
+R5_general_exact_ternary_law_Hz: 74560 checks, 0 failed
+R6_fixed_bit_max_bit_message_averaged: 49309 checks, 0 failed
+R7_candidate_weaker_support_T5prime: 57 checks, 2 failed
+R8_q1mod4_negative_branch_lower_order: 48 checks, 0 failed
+R9_R10_fractional_orders_and_Delta_lt_B: 188 checks, 0 failed
+TOTAL 126721 FAILED 2

@@ -1,0 +1,7 @@
+{
+  "exact_configurations": 48,
+  "exact_key_cases": 27126,
+  "failed": 0,
+  "asymptotic_data_rows": 42,
+  "method": "brute modular decoder vs exact polynomial and ternary formulas; asymptotic table ratios evaluated from rational formulas"
+}

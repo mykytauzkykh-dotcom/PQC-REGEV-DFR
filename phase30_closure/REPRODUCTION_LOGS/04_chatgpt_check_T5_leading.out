@@ -1,0 +1,7 @@
+{
+  "configurations": 648,
+  "pattern_count": 11409,
+  "checks": 3708,
+  "failed": 0,
+  "scope": "coefficient comparisons for finite integer orders; sparse endpoint-adjacent supports additionally checked, not original T5 claim"
+}

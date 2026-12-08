@@ -1,0 +1,21 @@
+Tue Dec  8 05:15:49 UTC 2026
+Linux 6.18.44-fc-v1362 x86_64
+Python 3.13.18
+gmpy2 2.3.2 MPFR 4.2.2
+python-flint 0.9.0
+mpmath 1.4.1
+pytest 9.1.1
+git HEAD 57b6070d1a49649df53197122de53ec0b2e3fada branch research/phase30-closure
+baseline phase30 commit 57b6070d1a49649df53197122de53ec0b2e3fada
+phase30/, tests/, src/ identical to baseline
+lean: not found
+lake: not found
+elan: not found
+easycrypt: not found
+coqc: not found
+isabelle: not found
+why3: not found
+z3: not found
+cvc5: not found
+alt-ergo: not found
+opam: not found

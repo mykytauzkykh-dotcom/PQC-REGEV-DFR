@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": {
+    "reflection_residues": 32890,
+    "tie_count_moduli": 253,
+    "fixed_noise_reflection": 2028,
+    "symmetric_distribution_cases": 156
+  },
+  "example": {
+    "q": 5,
+    "m": 1,
+    "chi": {
+      "-1": "1/4",
+      "0": "1/2",
+      "1": "1/4"
+    },
+    "DFR0": "1/8",
+    "DFR1": "0",
+    "uniform_message_DFR": "1/16"
+  },
+  "scope": "finite synthetic checks; no original certificates or machine proof"
+}

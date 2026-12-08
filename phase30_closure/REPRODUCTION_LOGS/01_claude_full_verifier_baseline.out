@@ -1,0 +1,10 @@
+V1_step_form_and_alpha_table: 722390 checks, 0 failed (2.0s)
+V2_bruteforce_small_m: 465645 checks, 0 failed (61.6s)
+V3_ternary_exact_identities: 7140 checks, 0 failed (6.4s)
+V4_ternary_asymptotics: 480 checks, 0 failed (6.3s)
+V5_general_B: 936 checks, 0 failed (10.7s)
+V5b_extended_m_confirmation: 9 checks, 0 failed (6.2s)
+V6_differential_vs_repository: 79804 checks, 0 failed (0.5s)
+V7_property_based_random: 20270 checks, 0 failed (1.8s)
+V8_growing_distance_and_finite_m_bounds: 191 checks, 0 failed (54.3s)
+TOTAL 1296865 FAILED 0 -> /home/claude/p30close/repo/phase30/INDEPENDENT_VERIFICATION_RESULTS.json
