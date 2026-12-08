@@ -1,1 +1,1 @@
-TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)

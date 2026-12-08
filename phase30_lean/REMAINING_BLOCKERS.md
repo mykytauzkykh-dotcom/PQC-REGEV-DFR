@@ -1,6 +1,6 @@
-# REMAINING_BLOCKERS — after Phase 30.23 (branch research/phase30-23-hardened, 2026-12-08)
+# REMAINING_BLOCKERS — after Phase 30.24 (branch research/phase30-24-acceptance, 2026-12-08)
 
-Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d), **[30.22]** (3add1e6) and **[30.23]** (this branch).
+Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d), **[30.22]** (3add1e6), **[30.23]** (a3ec161) and **[30.24]** (this branch).
 
 Individual status of the original closure issues (C01–C10) and formal obligations (F01–F10); details in FORMAL_PROOF_STATUS.md.
 
@@ -35,3 +35,10 @@ Toy one-bit Regev model; correctness only; no statement about LWE hardness, IND-
 
 ## [30.23] Open inputs
 - PHASE30_ENV_AXIOM_AUDIT.lean and PHASE30_22_INDEPENDENT_TESTS.py (ChatGPT) were not supplied to Claude: the supplied auditor could not be integrated or compared (Claude's own environment auditor implements the described method), and the 1000-case ChatGPT oracle could not be run unchanged (BLOCKED). Claude ran its own seeded reachable-residue oracle instead (1000/1000, TEST ONLY).
+
+## [30.24]
+- A24-01 closed for the demonstrated vector (extra lean_lib); provenance is now decided by .olean location; check files are audited. Residual: the auditor itself, check.sh and the manifest are trusted code; their integrity rests on the out-of-band manifest hash.
+- A24-02 closed: Gate D inputs pinned by the external manifest; the 30.23 runner's coordinated-edit and environment-switch gaps are documented as demonstrated.
+- A24-03 PARTIAL: AI comparison of Lean vs revision 3 (SPEC_COMPARISON_REV3.md) with 5 residual differences (rational rho/chi only; finite-expectation modelling step and noise identity outside Lean; L = ceil(h/2) and the |s|>h example not Lean lemmas; m = 0 extension). Human review pending.
+- Original PHASE30_22_INDEPENDENT_TESTS.py and PHASE30_ENV_AXIOM_AUDIT.lean remain missing (BLOCKED); the 30.24 ChatGPT oracle is a different, new file.
+- Not started (by instruction): T2–T5, Phase 30.25.

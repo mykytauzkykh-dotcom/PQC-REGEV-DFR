@@ -1,4 +1,4 @@
-$ lake env lean RegressionTests.lean   # TEST ONLY
+$ lake env lean -R . -o .lake/acceptance/RegressionTests.olean RegressionTests.lean   # TEST ONLY
 (0, 4407)
 (0, 40900)
 (0, 19174)

@@ -1,1 +1,1 @@
-PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)

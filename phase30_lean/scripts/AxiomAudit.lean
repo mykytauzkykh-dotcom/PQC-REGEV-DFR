@@ -1,19 +1,22 @@
 /-
-Phase 30.23 environment-based acceptance auditor (Claude's implementation of the method described in
-PHASE30_22_ACCEPTANCE_AUDIT.md: module provenance + ConstantInfo + Lean.CollectAxioms; the auditor's own file
-PHASE30_ENV_AXIOM_AUDIT.lean was not available to Claude).
+Phase 30.24 environment-based acceptance auditor (Claude's implementation; v2 after finding A24-01).
 
-Run:  lake env lean --run scripts/AxiomAudit.lean
-Exit code 0 only if ALL of the following hold, otherwise 1:
+Run (from scripts/check.sh, after the acceptance/regression files were compiled to .olean files placed first on LEAN_PATH):
+  lake env bash -c 'LEAN_PATH=<acc-olean-dir>:$LEAN_PATH lean --run scripts/AxiomAudit.lean'
+Exit 0 only if ALL of the following hold, otherwise 1:
   * compiler is Lean 4.15.0, githash 11651562caae0a0b3973811508db2ab8903d3854;
-  * the set of `.lean` files under Phase30Formal/ equals the registered module manifest below, and every one of them is
-    imported by `Phase30Formal` (a new or forgotten module cannot escape the audit);
-  * every SAFE constant whose defining module is a project module (theorems incl. private/attributed/indented ones,
-    definitions, equation lemmas and other elaborator-generated declarations) depends only on the axioms propext,
-    Classical.choice, Quot.sound, and is not an axiom, opaque, `extern` or `implemented_by`;
-  * every UNSAFE project constant is a code-generator auxiliary (`compilerAux`); any other unsafe declaration fails;
-  * every main theorem listed below is present as a theorem declaration.
-The list of all checked constants with their kind, provenance and axioms is printed.
+  * PROVENANCE BY FILE ORIGIN (not by name): after importing `Phase30Formal`, `Acceptance`, `RegressionTests`,
+    `RegressionTestsP0`, every imported module whose .olean is NOT inside the toolchain's `lib/lean` directory is a local
+    module; the set of local modules must equal the registered list below (an extra lean_lib, a module outside
+    Phase30Formal/, a package dependency all fail);
+  * every `.lean` file under the project directory (except `.lake/`) is a registered module or a registered script;
+  * every SAFE constant of every local module (library, acceptance and regression files; public, private, attributed,
+    generated) depends only on propext, Classical.choice, Quot.sound, and is not an axiom, opaque, `extern` or
+    `implemented_by`;
+  * no safe local constant depends, transitively through types and values, on any unsafe constant (checked by an explicit
+    traversal; this is independent of any naming convention). Unsafe local constants are listed and counted; their origin
+    (code generation) is NOT asserted;
+  * every main theorem listed below is present as a theorem.
 -/
 import Lean
 open Lean
@@ -22,17 +25,20 @@ def expectedGithash : String := "11651562caae0a0b3973811508db2ab8903d3854"
 def expectedVersion : String := "4.15.0"
 def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-def projectModules : List Name :=
+def libraryModules : List Name :=
   [`Phase30Formal, `Phase30Formal.Defs, `Phase30Formal.Step, `Phase30Formal.Masks, `Phase30Formal.T1M,
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
    `Phase30Formal.Rational, `Phase30Formal.Cor7]
+def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
+def localModules : List Name := libraryModules ++ checkFileModules
+/-- `.lean` files that are not modules of the audited environment. -/
+def registeredScripts : List String := ["scripts/AxiomAudit.lean"]
 
 def mainTheorems : List Name :=
   [`Phase30.step_form, `Phase30.T1M_core, `Phase30.T1M, `Phase30.T1M_small_entries, `Phase30.T1M_small,
    `Phase30.counterexample_q4, `Phase30.inclusion_exclusion, `Phase30.threshold_zero, `Phase30.threshold_attained,
    `Phase30.exact_P0_num, `Phase30.exact_P0_trunc, `Phase30.coef_spec, `Phase30.tcoef_eq, `Phase30.T1M_zero_iff,
    `Phase30.keys_total, `Phase30.P0num_le_total, `Phase30.P0_complement, `Phase30.allMasks_nodup, `Phase30.DFRnum_le,
-   -- Phase 30.23
    `Phase30.NNQ.mk_eq_iff, `Phase30.P0_eq_rect, `Phase30.P0_le_one, `Phase30.P0_nonneg, `Phase30.PrD_add_P0,
    `Phase30.P0_selector_indep, `Phase30.DFR_le_one, `Phase30.dfr_den_pos, `Phase30.denom_pow_pos,
    `Phase30.G_split, `Phase30.coef_eq_T, `Phase30.cor7_printed, `Phase30.cor7_P0, `Phase30.A_coef_reduced,
@@ -42,86 +48,102 @@ def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"
   | .quotInfo _ => "quot" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
 
-/-- Code-generator auxiliaries (`_cstage1/2`, `_spec_n`, `_closed_n`, `_lambda_n`, `_rarg`, `_redArg`, `_boxed`, `._at.`):
-    unsafe constants added by the compiler for executable code. The kernel forbids safe declarations from using unsafe
-    constants, so they cannot enter any proof; they are listed and counted, not axiom-audited. -/
-def compilerAux (n : Name) : Bool :=
-  n.components.any fun c =>
-    let s := c.toString
-    s.startsWith "_cstage" || s.startsWith "_spec_" || s.startsWith "_closed_" || s.startsWith "_lambda_"
-      || s == "_rarg" || s == "_redArg" || s == "_boxed" || s == "_at"
-
-/-- Heuristic label only (the audit itself checks every constant regardless of this label). -/
-def generated (n : Name) : Bool :=
-  n.isInternal || (n.toString.splitOn "match_").length > 1 || (n.toString.splitOn "proof_").length > 1
-    || (n.toString.splitOn ".eq_").length > 1 || (n.toString.splitOn "._unfold").length > 1
-    || (n.toString.splitOn ".induct").length > 1 || (n.toString.splitOn "._sunfold").length > 1
-
 partial def leanFiles (dir : System.FilePath) : IO (Array System.FilePath) := do
   let mut out := #[]
   for e in (← dir.readDir) do
+    if e.fileName == ".lake" || e.fileName == ".git" then continue
     if (← e.path.isDir) then out := out ++ (← leanFiles e.path)
     else if e.path.extension == some "lean" then out := out.push e.path
   return out
 
-def main : IO UInt32 := do
+def relModule (p : System.FilePath) : String :=
+  let comps := (p.withExtension "").components.filter (· != ".")
+  ".".intercalate comps
+
+def main (args : List String) : IO UInt32 := do
   let mut fails : Array String := #[]
+  -- check files to import in this stage (proof stage: Acceptance FrozenSpec; test stage: + RegressionTests RegressionTestsP0)
+  let stageFiles : List Name := args.map String.toName
+  for m in stageFiles do
+    unless checkFileModules.contains m do fails := fails.push s!"argument is not a registered check file: {m}"
+  let expectedLocals : List Name := libraryModules ++ stageFiles
+  IO.println s!"stage check files: {stageFiles}" 
   IO.println s!"Lean.versionString = {Lean.versionString}; Lean.githash = {Lean.githash}"
   if Lean.githash != expectedGithash then fails := fails.push s!"githash {Lean.githash} != {expectedGithash}"
   if Lean.versionString != expectedVersion then fails := fails.push s!"version {Lean.versionString} != {expectedVersion}"
-  -- module manifest vs files on disk
-  let files ← leanFiles "Phase30Formal"
-  let diskMods : List Name := (files.toList.map fun p =>
-      Name.mkSimple "Phase30Formal" ++ Name.mkSimple ((p.fileStem.getD ""))) ++ [`Phase30Formal]
-  for m in diskMods do
-    unless projectModules.contains m do fails := fails.push s!"module file not in manifest: {m}"
-  for m in projectModules do
-    unless diskMods.contains m do fails := fails.push s!"manifest module has no file: {m}"
-  for p in files do
-    if (p.components.length) != 2 then fails := fails.push s!"nested module file not supported by manifest: {p}"
-  -- import the library
-  Lean.initSearchPath (← Lean.findSysroot)
-  let env ← Lean.importModules #[{ module := `Phase30Formal }] {} 0
+  -- every .lean file on disk is registered
+  for p in (← leanFiles ".") do
+    let rel := relModule p
+    let relPath := "/".intercalate ((p.components.filter (· != ".")))
+    unless localModules.contains rel.toName || registeredScripts.contains relPath do
+      fails := fails.push s!"unregistered .lean file on disk: {relPath}"
+  -- import library + check files; provenance by .olean location
+  let sysroot ← Lean.findSysroot
+  let tcLib := (sysroot / "lib" / "lean").toString
+  Lean.initSearchPath sysroot
+  let env ← Lean.importModules ((#[`Phase30Formal] ++ stageFiles.toArray).map fun m => { module := m }) {} 0
   let imported := env.allImportedModuleNames
-  for m in projectModules do
-    unless imported.contains m do fails := fails.push s!"module not imported by Phase30Formal: {m}"
-  -- every project constant
-  let mut nThm := 0; let mut nThmGen := 0; let mut nThmPriv := 0; let mut nAll := 0; let mut nAux := 0; let mut nSafe := 0
+  let mut nTool := 0
+  let mut locals : Array Name := #[]
+  for m in imported do
+    let path ← Lean.findOLean m
+    if path.toString.startsWith (tcLib ++ "/") then nTool := nTool + 1
+    else
+      locals := locals.push m
+      unless expectedLocals.contains m do fails := fails.push s!"unexpected non-toolchain module {m} ({path})"
+  for m in expectedLocals do
+    unless locals.contains m do fails := fails.push s!"registered local module not imported: {m}"
+  IO.println s!"modules: {nTool} toolchain (.olean under {tcLib}), {locals.size} local: {locals.toList}"
+  -- audit every constant of every local module
+  let mut nAll := 0; let mut nSafe := 0; let mut nThm := 0; let mut nPriv := 0; let mut unsafeNames : Array Name := #[]
+  let mut safeLocal : Array Name := #[]
   let mut lines : Array String := #[]
   for (n, ci) in env.constants.map₁.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let mod := imported[idx.toNat]!
-    unless projectModules.contains mod do continue
+    unless locals.contains mod do continue
     nAll := nAll + 1
-    let k := kindOf ci
     if ci.isUnsafe then
-      if compilerAux n then
-        nAux := nAux + 1
-        continue
-      else
-        fails := fails.push s!"unsafe declaration (not a compiler auxiliary): {n}"
-        continue
+      unsafeNames := unsafeNames.push n
+      continue
+    let k := kindOf ci
     if k == "theorem" then
       nThm := nThm + 1
-      if generated n then nThmGen := nThmGen + 1
-      if isPrivateName n then nThmPriv := nThmPriv + 1
+      if isPrivateName n then nPriv := nPriv + 1
     if k == "AXIOM" || k == "OPAQUE" then fails := fails.push s!"forbidden declaration kind {k}: {n}"
     if (Lean.Compiler.implementedByAttr.getParam? env n).isSome then fails := fails.push s!"implemented_by: {n}"
     if Lean.isExtern env n then fails := fails.push s!"extern: {n}"
     nSafe := nSafe + 1
+    safeLocal := safeLocal.push n
     let ((), st) := ((CollectAxioms.collect n).run env).run {}
     let bad := st.axioms.toList.filter (fun a => !allowedAxioms.contains a)
     unless bad.isEmpty do fails := fails.push s!"non-standard axioms in {n}: {bad}"
-    lines := lines.push s!"{k}\t{if generated n then "generated" else "explicit"}\t{if isPrivateName n then "private" else "public"}\t{mod}\t{n}\t{st.axioms.toList}"
+    lines := lines.push s!"{k}\t{if isPrivateName n then "private" else "public"}\t{mod}\t{n}\t{st.axioms.toList}"
+  -- explicit transitive dependency traversal: no safe local constant reaches an unsafe constant
+  let mut visited : NameSet := {}
+  let mut stack : Array Name := safeLocal
+  let mut nVisited := 0
+  while !stack.isEmpty do
+    let n := stack.back!
+    stack := stack.pop
+    if visited.contains n then continue
+    visited := visited.insert n
+    nVisited := nVisited + 1
+    match env.find? n with
+    | none => fails := fails.push s!"dependency not found in environment: {n}"
+    | some ci =>
+      if ci.isUnsafe then fails := fails.push s!"safe local constant reaches unsafe constant {n}"
+      for c in ci.getUsedConstantsAsSet.toList do
+        unless visited.contains c do stack := stack.push c
   for l in lines.qsort (· < ·) do IO.println l
-  -- main theorems
   for t in mainTheorems do
     match env.find? t with
     | some (.thmInfo _) => pure ()
     | _ => fails := fails.push s!"main theorem missing: {t}"
-  IO.println s!"SUMMARY: project constants {nAll} = {nSafe} safe (all axiom-audited) + {nAux} unsafe compiler auxiliaries; theorem declarations {nThm} (generated {nThmGen}, private {nThmPriv}); main theorems {mainTheorems.length}; modules {projectModules.length}"
+  IO.println s!"UNSAFE local constants (not used by any safe constant; origin not asserted): {unsafeNames.size}"
+  IO.println s!"SUMMARY: local constants {nAll} = {nSafe} safe (all axiom-audited) + {unsafeNames.size} unsafe; theorem constants {nThm} (private {nPriv}); dependency closure traversed {nVisited} constants; main theorems {mainTheorems.length}; local modules {locals.size}"
   if fails.isEmpty then
-    IO.println "AXIOM AUDIT PASS: every safe project constant depends only on propext, Classical.choice, Quot.sound"
+    IO.println "AXIOM AUDIT PASS"
     return 0
   else
     for f in fails do IO.eprintln s!"AUDIT FAILURE: {f}"

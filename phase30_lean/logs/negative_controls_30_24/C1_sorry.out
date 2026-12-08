@@ -1,0 +1,2 @@
+manifest ccfbcf4140ec8fa70a778dd89902b8e8ad846f7fa6252555386bdce074494c35: 34 files OK
+CHECK FAILED: forbidden-construct scan (grep exit 0)

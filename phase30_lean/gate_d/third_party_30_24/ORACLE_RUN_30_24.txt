@@ -1,0 +1,10 @@
+oracle sha256 473cca9b5f6ee190dc4ac111f8f5f3400493f49693d767d639b721b10ae71342 (pinned 473cca9b5f6ee190dc4ac111f8f5f3400493f49693d767d639b721b10ae71342)
+target p0_gate_d_strict.py sha256 be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18 (clean clone of a3ec161)
+$ python3 -I PHASE30_24_NEW_ORACLE.py /tmp/clean24
+TEST ONLY: 1000/1000; seed 3024; zero mismatches
+EXIT CODE: 0
+seconds 0.3
+
+$ python3 -I PHASE30_24_NEW_ORACLE.py <30.24 working tree>
+TEST ONLY: 1000/1000; seed 3024; zero mismatches
+EXIT CODE: 0

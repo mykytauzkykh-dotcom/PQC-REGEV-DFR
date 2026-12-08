@@ -1,0 +1,3 @@
+manifest e860af1513405911f411572f5e1319e64a07b57510d4db4cfeebba56e2deeae0: 34 files OK
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)
+CHECK FAILED: RegressionTestsP0 mismatch or grep error

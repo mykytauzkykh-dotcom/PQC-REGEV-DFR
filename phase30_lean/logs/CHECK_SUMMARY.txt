@@ -1,3 +1,4 @@
-PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)
-TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+manifest 0e9d4c78992aed88a14f0aeec6ac84913357399b10f177ed99c4f3b1fe309162: 34 files OK
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)
+TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
 ALL CHECKS PASS

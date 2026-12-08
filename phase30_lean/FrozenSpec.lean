@@ -1,0 +1,103 @@
+/- FrozenSpec (Phase 30.24, A24-03). The literal body of every definition that the main statements depend on is restated
+   here and checked by `rfl`. A change of any definition body (semantic drift) makes this file fail to elaborate even when
+   all proofs still compile and `Acceptance.lean` (which restates the theorem statements) still elaborates.
+   Elaboration of this file says that the Lean objects are exactly these formulas; it does NOT say that these formulas are
+   the objects of revision 3 — that comparison is SPEC_COMPARISON_REV3.md and needs human review.
+   This file is a registered module of the audited environment (compiled to .olean by scripts/check.sh). -/
+import Phase30Formal
+open Phase30
+
+-- decoder, failure function, thresholds (revision 3, Setting)
+example : ∀ q : Int, h q = q / 2 := fun _ => rfl
+example : ∀ q x : Int, cyc q x = min (x % q) (q - x % q) := fun _ _ => rfl
+example : ∀ q d : Int, dec q d = if cyc q d < cyc q (d - h q) then 0 else 1 := fun _ _ => rfl
+example : ∀ q s : Int, f2 q s = (if dec q s ≠ 0 then 1 else 0) + (if dec q (s + h q) ≠ 1 then 1 else 0) :=
+  fun _ _ => rfl
+example : ∀ q : Int, L q = (q - 2) / 4 + 1 := fun _ => rfl
+example : ∀ q : Int, Lm q = if q % 4 = 1 then L q + 1 else L q := fun _ => rfl
+example : ∀ q : Int, a2p q = if q % 4 = 2 then 2 else 1 := fun _ => rfl
+example : ∀ q : Int, a2m q = if q % 4 = 0 then 1 else if q % 4 = 1 then 0 else 2 := fun _ => rfl
+-- centred reduction and the sums U, V (revision 3, Theorem T1-M)
+example : ∀ q x : Int, cent q x = if x % q ≤ h q then x % q else x % q - q := fun _ _ => rfl
+example : posSum [] = 0 := rfl
+example : ∀ (x : Int) (xs : List Int), posSum (x :: xs) = max x 0 + posSum xs := fun _ _ => rfl
+example : negSum [] = 0 := rfl
+example : ∀ (x : Int) (xs : List Int), negSum (x :: xs) = max (-x) 0 + negSum xs := fun _ _ => rfl
+example : ∀ q (e : List Int), U q e = posSum (e.map (cent q)) := fun _ _ => rfl
+example : ∀ q (e : List Int), V q e = negSum (e.map (cent q)) := fun _ _ => rfl
+-- selections and their weights (selector probability rho = a/b)
+example : ∀ bs : List Bool, maskSum [] bs = 0 := fun bs => by cases bs <;> rfl
+example : ∀ (x : Int) (xs : List Int), maskSum (x :: xs) [] = 0 + maskSum xs [] := fun _ _ => rfl
+example : ∀ (x : Int) (xs : List Int) (b : Bool) (bs : List Bool),
+    maskSum (x :: xs) (b :: bs) = (if b then x else 0) + maskSum xs bs := fun _ _ _ _ => rfl
+example : allMasks 0 = [[]] := rfl
+example : ∀ n, allMasks (n + 1) = (allMasks n).map (fun m => true :: m) ++ (allMasks n).map (fun m => false :: m) :=
+  fun _ => rfl
+example : ∀ a b : Nat, weight a b [] = 1 := fun _ _ => rfl
+example : ∀ (a b : Nat) (bs : List Bool), weight a b (true :: bs) = a * weight a b bs := fun _ _ _ => rfl
+example : ∀ (a b : Nat) (bs : List Bool), weight a b (false :: bs) = (b - a) * weight a b bs := fun _ _ _ => rfl
+example : ∀ q (a b : Nat) (e : List Int),
+    DFRnum q a b e = ((allMasks e.length).map (fun msk => weight a b msk * f2 q (maskSum e msk))).sum :=
+  fun _ _ _ _ => rfl
+-- i.i.d. keys, mass, P0 numerator
+example : ∀ d : List (Nat × Int), extend d [] = [] := fun _ => rfl
+example : ∀ (d : List (Nat × Int)) (w : Nat) (k : List Int) (rest : List (Nat × List Int)),
+    extend d ((w, k) :: rest) = d.map (fun p => (w * p.1, p.2 :: k)) ++ extend d rest := fun _ _ _ _ => rfl
+example : ∀ d : List (Nat × Int), keys d 0 = [(1, [])] := fun _ => rfl
+example : ∀ (d : List (Nat × Int)) (m : Nat), keys d (m + 1) = extend d (keys d m) := fun _ _ => rfl
+example : ∀ d : List (Nat × Int), total d = (d.map Prod.fst).sum := fun _ => rfl
+example : ∀ (K : List (Nat × List Int)) (g : List Int → Nat), sumK K g = (K.map (fun p => p.1 * g p.2)).sum :=
+  fun _ _ => rfl
+example : ∀ (q : Int) (a b : Nat) (d : List (Nat × Int)) (m : Nat),
+    P0num q a b d m = sumK (keys d m) (fun k => if DFRnum q a b k = 0 then 1 else 0) := fun _ _ _ _ _ => rfl
+example : ∀ P : List Int → Bool, mass P [] = 0 := fun _ => rfl
+example : ∀ (P : List Int → Bool) (w : Nat) (e : List Int) (rest : List (Nat × List Int)),
+    mass P ((w, e) :: rest) = (if P e then w else 0) + mass P rest := fun _ _ _ _ => rfl
+-- generating function G, coefficients, rectangle
+example : ∀ q x : Int, up q x = (max (cent q x) 0).toNat := fun _ _ => rfl
+example : ∀ q x : Int, vp q x = (max (-cent q x) 0).toNat := fun _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (u v : Nat), coef q d 0 u v = if u = 0 ∧ v = 0 then 1 else 0 :=
+  fun _ _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (m u v : Nat), coef q d (m + 1) u v =
+    (d.map (fun p => if up q p.2 ≤ u ∧ vp q p.2 ≤ v then p.1 * coef q d m (u - up q p.2) (v - vp q p.2) else 0)).sum :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (f : Nat → Nat → Nat) (A B : Nat),
+    rect f A B = ((List.range A).map (fun u => ((List.range B).map (fun v => f u v)).sum)).sum := fun _ _ _ => rfl
+-- the noise laws of the archived tables (used by the specialisation lemmas cbd1_total ... sparse2_total)
+example : ∀ η : Nat, cbd η = (List.range (2 * η + 1)).map (fun i => (binom (2 * η) i, (i : Int) - η)) := fun _ => rfl
+example : ∀ B : Nat, unif B = (List.range (2 * B + 1)).map (fun i : Nat => ((1 : Nat), (i : Int) - (B : Int))) := fun _ => rfl
+example : sparse2 = [(1, -2), (1, 0), (1, 2)] := rfl
+-- rational numbers and normalised probabilities
+example : ∀ x y : QP, QP.R x y = (x.num * y.den = y.num * x.den) := fun _ _ => rfl
+example : ∀ (q : Int) (a b : Nat) (hb : 0 < b) (e : List Int),
+    DFR q a b hb e = NNQ.mk (DFRnum q a b e) (2 * b ^ e.length) (dfr_den_pos b e.length hb) := fun _ _ _ _ _ => rfl
+example : ∀ (q : Int) (a b : Nat) (d : List (Nat × Int)) (m : Nat) (hW : 0 < total d),
+    P0 q a b d m hW = NNQ.mk (P0num q a b d m) (total d ^ m) (denom_pow_pos _ m hW) := fun _ _ _ _ _ _ => rfl
+example : NNQ.zero = NNQ.mk 0 1 (by decide) := rfl
+example : NNQ.one = NNQ.mk 1 1 (by decide) := rfl
+-- Corollary 7 objects
+example : ∀ n : Nat, binom n 0 = 1 := fun n => by cases n <;> rfl
+example : ∀ k : Nat, binom 0 (k + 1) = 0 := fun _ => rfl
+example : ∀ n k : Nat, binom (n + 1) (k + 1) = binom n k + binom n (k + 1) := fun _ _ => rfl
+example : ∀ f : Nat → Nat, rsum 0 f = 0 := fun _ => rfl
+example : ∀ (n : Nat) (f : Nat → Nat), rsum (n + 1) f = rsum n f + f n := fun _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)), w0 q d = (d.map fun p => if up q p.2 = 0 ∧ vp q p.2 = 0 then p.1 else 0).sum :=
+  fun _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (k : Nat),
+    Aco q d k = (d.map fun p => if 0 < k ∧ up q p.2 = k then p.1 else 0).sum := fun _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (k : Nat),
+    Cco q d k = (d.map fun p => if 0 < k ∧ vp q p.2 = k then p.1 else 0).sum := fun _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (k : Nat), pA q d 0 k = if k = 0 then 1 else 0 := fun _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (i k : Nat),
+    pA q d (i + 1) k = rsum (k + 1) (fun j => Aco q d j * pA q d i (k - j)) := fun _ _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (k : Nat), pC q d 0 k = if k = 0 then 1 else 0 := fun _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (j k : Nat),
+    pC q d (j + 1) k = rsum (k + 1) (fun l => Cco q d l * pC q d j (k - l)) := fun _ _ _ _ => rfl
+example : ∀ (q : Int) (d : List (Nat × Int)) (m A B : Nat), cor7rhs q d m A B =
+    rsum (m + 1) (fun i => rsum (m - i + 1) (fun j =>
+      binom m i * binom (m - i) j * rsum A (pA q d i) * rsum B (pC q d j) * w0 q d ^ (m - i - j))) := fun _ _ _ _ _ => rfl
+-- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
+example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
+example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide
+-- ties decode to 1 (q = 4, d = 1: |1| = |1 - 2|), and the even tie s = h
+example : dec 4 1 = 1 ∧ dec 4 2 = 1 ∧ dec 6 3 = 1 ∧ f2 4 1 = 1 ∧ f2 5 (-1) = 0 := by decide

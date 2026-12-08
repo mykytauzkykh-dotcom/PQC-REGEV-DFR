@@ -69,6 +69,16 @@ numerically only in 30.22 (TEST ONLY, `gate_d/`); since 30.23 it is a Lean theor
   by induction with Pascal's rule), `cor7_printed` (rectangle sum = printed binomial double sum, every m incl. 0,
   0^0 = 1), `cor7_P0num`, `cor7_P0` (normalised, in `NNQ`); `tcoef_outside`, `thresholds_pos` (scope of the DP).
 
+## Phase 30.24: acceptance hardening (A24-01..03)
+Acceptance anchor (publish out of band): SHA-256 of `acceptance/ACCEPTANCE_MANIFEST.sha256` =
+`0e9d4c78992aed88a14f0aeec6ac84913357399b10f177ed99c4f3b1fe309162` (34 pinned files incl. Gate D inputs and the rev. 3 TeX).
+Run `scripts/check.sh <anchor>`; Gate D: `gate_d/p0_gate_d_accept.py --mode acceptance --manifest-sha256 <anchor>`.
+The auditor decides module provenance by `.olean` location, audits library and check files (`Acceptance`, `FrozenSpec`,
+regressions), requires every `.lean` file to be registered, and traverses dependencies to show that no safe constant uses an
+unsafe one. `FrozenSpec.lean` freezes every definition body by `rfl`. `SPEC_COMPARISON_REV3.md` compares Lean with revision 3
+(AI comparison; human review pending). Controls: `scripts/negative_controls.sh` (33) and `gate_d/negative_controls_gate_d.py` (20 runs).
+The `check.sh` description above (Phase 30.23) is superseded by the header of `scripts/check.sh`.
+
 ## Not formalised (OPEN)
 L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`

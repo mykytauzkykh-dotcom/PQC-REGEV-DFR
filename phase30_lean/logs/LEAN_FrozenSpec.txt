@@ -1,0 +1,2 @@
+$ lake env lean -R . -o .lake/acceptance/FrozenSpec.olean FrozenSpec.lean
+EXIT CODE: 0

@@ -1,0 +1,5 @@
+$ lake env lean -R . -o .lake/acceptance/Acceptance.olean Acceptance.lean
+'Phase30.cor7_P0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.P0_eq_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.T1M' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT CODE: 0
