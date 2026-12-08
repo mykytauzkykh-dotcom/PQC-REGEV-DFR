@@ -1,6 +1,6 @@
-# REMAINING_BLOCKERS — after the Formal Verification Gate (branch research/phase30-lean-verification, 2026-12-08)
+# REMAINING_BLOCKERS — after Phase 30.22 (branch research/phase30-22-exact-p0, 2026-12-08)
 
-Changes against 7b430c1 are marked **[Lean gate]**.
+Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d) and **[30.22]** (this branch).
 
 Individual status of the original closure issues (C01–C10) and formal obligations (F01–F10); details in FORMAL_PROOF_STATUS.md.
 
@@ -16,18 +16,18 @@ Individual status of the original closure issues (C01–C10) and formal obligati
 | C08 | OPEN | Human mathematical review; the author's own understanding (cannot be supplied by an AI). |
 | C09 | PARTIAL | Rerun in a freshly installed OS image (current rerun: separate clone, recorded versions/exit codes). |
 | C10 | DONE as a record | Author's own statement of contribution. |
-| F01–F07 | **[Lean gate]** F04a CHECKED (Lean equivalent); F01, F02a/b, F04b, F05, F06 PARTIAL; F03, F04c, F07 OPEN | See FORMAL_OBLIGATIONS_MATRIX.csv. |
+| F01–F07 | **[Lean gate]** F04a CHECKED (Lean equivalent, scope B ≤ h); F01, F02a/b, F04b, F06 PARTIAL; F03, F04c, F07 OPEN. **[30.22]** F05 PARTIAL+ (finite i.i.d. key distribution, normalisation W^m, convolution of G^m proved; no link to a sampling procedure) | See FORMAL_OBLIGATIONS_MATRIX.csv. |
 | F08–F09 | OPEN | Verified numerical bridge. |
 | F10 | **[Lean gate]** DONE for Lean core (pinned v4.15.0, exit codes, hashes in logs/) | EasyCrypt run not done. |
 
 ## Mathematical items
 | # | Item | Status |
 |---|---|---|
-| M0 | **[Lean gate]** T1-M (Thm 6), Lemma 1, inclusion–exclusion | Kernel-checked in Lean 4.15.0 core (9 main theorems, 42 lemmas, standard axioms only). Cor. 7 (exact P0), L2, P2, P3, T2–T5 OPEN in Lean. |
+| M0 | **[Lean gate]** T1-M (Thm 6), Lemma 1, inclusion–exclusion. **[30.22]** Cor. 7 in generating-function form (exact P0 numerator = truncated coefficient sum of G^m, also via the truncated DP) | Kernel-checked in Lean 4.15.0 core (19 main theorems, 79 auxiliary lemmas, axioms of all 98 machine-checked: only propext, Classical.choice, Quot.sound). The binomial form of Cor. 7 is checked only numerically (TEST ONLY, 56/56 rows and 1 215 small cases); the rational value P0 itself, L2, P2, P3, T2–T5 OPEN in Lean. |
 | M1 | P5′ (weaker support) | Proof written (by inspection), kept separate from T5; needs human confirmation. |
 | M2 | T5 with correction A2 | Proof revised; needs human confirmation. |
 | M3 | Regime Δ ∝ m; rescaled limit for Δ → ∞ | Open; no claim. |
-| M4 | Is mB ≤ h needed for the positivity criterion of T1? | **Resolved: no** (T1-M, for B ≤ h; after centred reduction for any integer key). Still needed for the probability formulas of T1 and for L2. T1-M needs human review like the rest. |
+| M4 | Is mB ≤ h needed for the positivity criterion of T1? | **Resolved: no** (T1-M, for B ≤ h; after centred reduction for any integer key). **[30.22, synchronised with E1]** mB ≤ h is not needed for T1-M, for the inclusion–exclusion identity, nor for exact P0 (Cor. 7); it is a sufficient condition for the absence of wrap-around in the size formula of L2. Whether the other probability formulas of T1 need it is to be checked separately. T1-M needs human review like the rest. |
 | M5 | Fuller probability-literature search for T5 analogues | Open (needed before any priority statement). |
 
 ## Not blockers but limits

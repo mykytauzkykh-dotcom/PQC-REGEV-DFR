@@ -3,17 +3,22 @@
 Lean 4 **core only** (no Mathlib, no other dependencies). Toolchain pinned in `lean-toolchain`: `leanprover/lean4:v4.15.0`.
 Tested with the official release `lean-4.15.0-linux.zip`
 (SHA-256 `8eceac177fe2e2828f71add0d458e6a91187ce6d4f67d0f0364061b9e3dca59b`), Lean commit `11651562caae`, Lake 5.0.0-1165156.
-There is no `lake-manifest.json` because the package has no dependencies (Lake does not create one in that case).
+`lake-manifest.json` is present and lists no packages (`"packages": []`): the project has no dependencies.
+*(Correction in 30.22: the README of 46ce23d wrongly said there was no manifest.)*
 
 ## Reproduce
 ```
 # with elan:  elan toolchain install leanprover/lean4:v4.15.0   (lean-toolchain selects it)
 # or put the release's bin/ on PATH
-./scripts/check.sh        # clean build + acceptance module + TEST ONLY regressions; logs in logs/
+./scripts/check.sh        # fail-closed: scan, clean build, statements, axioms of EVERY theorem, then TEST ONLY; logs in logs/
 ```
-`check.sh` deletes `.lake`, runs `lake build`, runs `lake env lean Acceptance.lean` (exact statements + `#print axioms`) and
-`lake env lean RegressionTests.lean` (bounded `#eval` checks, TEST ONLY, not proofs), and scans the sources for
-`sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `extern`.
+`check.sh` (`set -euo pipefail`) fails on any command error. It scans the proof sources for `sorry`, `admit`,
+`native_decide`, `axiom`, `sorryAx`, `implemented_by`, `extern`, `unsafe`, `opaque` (grep exit 1 = none found; 0 or >1 fails),
+deletes `.lake`, runs `lake build`, prints the main statements (`Acceptance.lean`), generates `#print axioms` for every
+`theorem` in `Phase30Formal/` (98) and fails unless every report lists only `propext`, `Classical.choice`, `Quot.sound`.
+Only then it runs the TEST ONLY modules `RegressionTests.lean` and `RegressionTestsP0.lean` (bounded `#eval`, not proofs).
+Negative controls (a planted `sorry`; a planted `Lean.ofReduceBool` proof without forbidden words) make it fail:
+`logs/negative_controls/`.
 
 ## Model (literal, revision 3)
 `Phase30Formal/Defs.lean`: `h = q/2`; `cyc q x = min (x % q) (q - x % q)` (Euclidean `%`); `dec` outputs 0 iff `cyc d < cyc (d-h)`
@@ -33,9 +38,21 @@ Probability bridge (`Bridge.lean`): ρ = a/b with natural numbers 0 < a < b; mas
 | `counterexample_q4` | B6: q = 4, e = (4): no failing selection although posSum = 4 ≥ L = 1 |
 | `inclusion_exclusion` | B8a: mass(D) + mass(both) = mass(U ≥ L) + mass(V ≥ L₋) for any finite weighted key list |
 | `threshold_zero`, `threshold_attained` | F04 (deterministic part): m·B < L ⇒ DFR = 0; m·B ≥ L ⇒ the all-B key has DFR > 0 |
-Plus 42 auxiliary lemmas (see `logs/LEAN_AXIOM_AUDIT.txt`).
+Plus 42 auxiliary lemmas (46ce23d). With Phase 30.22: 19 main theorems + 79 auxiliary = 98 theorems, axioms of each in `logs/LEAN_AXIOM_AUDIT.txt`.
+
+## Phase 30.22: exact P0 (`Phase30Formal/ExactP0.lean`)
+| Lean name | Statement |
+|---|---|
+| `exact_P0_num` | P0num = Σ_{u<L} Σ_{v<L₋} [XᵘYᵛ] Gᵐ for q ≥ 4, any m, 0 < a < b, any finite atom list (duplicates, zero weights) |
+| `exact_P0_trunc` | the same through the truncated DP `tcoef` (states with u ≥ L or v ≥ L₋ dropped each step) |
+| `coef_spec`, `tcoef_eq` | [XᵘYᵛ] Gᵐ = weight of keys with U = u, V = v; truncation loses nothing inside the rectangle |
+| `T1M_zero_iff` | DFRnum = 0 ⇔ U < L ∧ V < L₋ |
+| `keys_total`, `P0num_le_total`, `P0_complement` | Σ key weights = Wᵐ (m = 0: one empty key of weight 1); P0num ≤ Wᵐ; mass(D) + P0num = Wᵐ |
+| `allMasks_nodup`, `DFRnum_le` | every mask listed once; 0 ≤ DFRnum ≤ 2bᵐ |
+P0 = P0num / Wᵐ with Wᵐ > 0 (`denom_pos`); rational division is not formalised. The binomial form of Cor. 7 is checked
+numerically only (TEST ONLY, `gate_d/`).
 
 ## Not formalised (OPEN)
-Cor. 7 (exact P0 with truncated polynomial coefficients), L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
+Binomial form of Cor. 7 (TEST ONLY), the rational P0 value, L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`
 (contains `sorry`) is superseded and not part of this build.

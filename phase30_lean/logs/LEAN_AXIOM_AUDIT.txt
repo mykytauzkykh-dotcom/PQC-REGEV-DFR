@@ -1,65 +1,100 @@
-$ lake env lean Acceptance.lean
-T1M : ∀ (q : Int),
-  4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), 0 < DFRnum q a b e ↔ L q ≤ U q e ∨ Lm q ≤ V q e
-T1M_small : ∀ (q B : Int),
-  4 ≤ q →
-    B ≤ h q →
-      ∀ (a b : Nat),
-        0 < a →
-          a < b →
-            ∀ (e : List Int),
-              (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) → (0 < DFRnum q a b e ↔ L q ≤ posSum e ∨ Lm q ≤ negSum e)
-T1M_core : ∀ (q : Int),
-  4 ≤ q → ∀ (e : List Int), (∃ b, b.length = e.length ∧ 0 < f2 q (maskSum e b)) ↔ L q ≤ U q e ∨ Lm q ≤ V q e
-T1M_small_entries : ∀ (q B : Int),
-  4 ≤ q →
-    B ≤ h q →
-      ∀ (e : List Int),
-        (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) →
-          ((∃ b, b.length = e.length ∧ 0 < f2 q (maskSum e b)) ↔ L q ≤ posSum e ∨ Lm q ≤ negSum e)
-step_form : ∀ (q s : Int),
-  4 ≤ q →
-    -h q ≤ s →
-      s ≤ h q → f2 q s = if -L q < s ∧ s < L q then 0 else if s = L q then a2p q else if s = -L q then a2m q else 2
-inclusion_exclusion : ∀ (q : Int),
-  4 ≤ q →
-    ∀ (a b : Nat),
-      0 < a →
-        a < b →
-          ∀ (keys : List (Nat × List Int)),
-            mass (fun e => decide (0 < DFRnum q a b e)) keys +
-                mass (fun e => decide (L q ≤ U q e ∧ Lm q ≤ V q e)) keys =
-              mass (fun e => decide (L q ≤ U q e)) keys + mass (fun e => decide (Lm q ≤ V q e)) keys
-counterexample_q4 : (¬∃ b, b.length = [4].length ∧ 0 < f2 4 (maskSum [4] b)) ∧ L 4 ≤ posSum [4]
-weight_total : ∀ (a b : Nat), a ≤ b → ∀ (n : Nat), (List.map (weight a b) (allMasks n)).sum = b ^ n
-threshold_zero : ∀ (q B : Int),
-  4 ≤ q →
-    B ≤ h q →
-      ∀ (a b : Nat),
-        0 < a →
-          a < b → ∀ (e : List Int), (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) → ↑e.length * B < L q → DFRnum q a b e = 0
-threshold_attained : ∀ (q B : Int),
-  4 ≤ q →
-    0 ≤ B → B ≤ h q → ∀ (a b : Nat), 0 < a → a < b → ∀ (m : Nat), L q ≤ ↑m * B → 0 < DFRnum q a b (List.replicate m B)
+$ lake env lean logs/AxiomAuditAll.lean   (98 theorems)
+'Phase30.mem_allMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.length_of_mem_allMasks' depends on axioms: [propext, Quot.sound]
+'Phase30.weight_pos' depends on axioms: [propext, Quot.sound]
+'Phase30.nat_sum_append' depends on axioms: [propext, Quot.sound]
+'Phase30.nat_sum_map_mul' depends on axioms: [propext]
+'Phase30.weight_total' depends on axioms: [propext, Quot.sound]
+'Phase30.sum_pos_iff' depends on axioms: [propext, Quot.sound]
+'Phase30.DFRnum_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase30.T1M' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase30.T1M_small' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.T1M_core' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.T1M_small_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.step_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.sum_map_congr' does not depend on any axioms
+'Phase30.sum_map_le' does not depend on any axioms
+'Phase30.sum_map_add' depends on axioms: [propext, Quot.sound]
+'Phase30.sum_map_zero' depends on axioms: [propext]
+'Phase30.allMasks_nodup' depends on axioms: [propext, Quot.sound]
+'Phase30.allMasks_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.f2_le_two' depends on axioms: [propext, Quot.sound]
+'Phase30.DFRnum_le' depends on axioms: [propext, Quot.sound]
+'Phase30.T1M_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.keys_zero' does not depend on any axioms
+'Phase30.keys_length' depends on axioms: [propext, Quot.sound]
+'Phase30.sumK_append' depends on axioms: [propext, Quot.sound]
+'Phase30.sumK_zero' depends on axioms: [propext]
+'Phase30.sumK_add' depends on axioms: [propext, Quot.sound]
+'Phase30.sumK_congr' depends on axioms: [Quot.sound]
+'Phase30.sumK_le' does not depend on any axioms
+'Phase30.sumK_ite' depends on axioms: [propext, Quot.sound]
+'Phase30.sumK_extend' depends on axioms: [propext, Quot.sound]
+'Phase30.keys_total' depends on axioms: [propext, Quot.sound]
+'Phase30.denom_pos' does not depend on any axioms
+'Phase30.mass_eq_sumK' depends on axioms: [propext]
+'Phase30.up_cast' depends on axioms: [propext, Quot.sound]
+'Phase30.vp_cast' depends on axioms: [propext, Quot.sound]
+'Phase30.posSum_nonneg' depends on axioms: [propext, Quot.sound]
+'Phase30.negSum_nonneg' depends on axioms: [propext, Quot.sound]
+'Phase30.U_nonneg' depends on axioms: [propext, Quot.sound]
+'Phase30.V_nonneg' depends on axioms: [propext, Quot.sound]
+'Phase30.U_cons' depends on axioms: [propext, Quot.sound]
+'Phase30.V_cons' depends on axioms: [propext, Quot.sound]
+'Phase30.indUV_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.coef_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.sum_sumK' depends on axioms: [propext, Quot.sound]
+'Phase30.range_ind_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.range_ind_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.rect_sumK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.exact_P0_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.P0num_le_total' depends on axioms: [propext, Quot.sound]
+'Phase30.tcoef_eq' depends on axioms: [propext, Quot.sound]
+'Phase30.rect_congr' depends on axioms: [propext, Quot.sound]
+'Phase30.exact_P0_trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.P0_complement' depends on axioms: [propext, Quot.sound]
+'Phase30.cbd1_total' does not depend on any axioms
+'Phase30.cbd2_total' does not depend on any axioms
+'Phase30.cbd3_total' does not depend on any axioms
+'Phase30.unif1_total' does not depend on any axioms
+'Phase30.unif2_total' does not depend on any axioms
+'Phase30.sparse2_total' does not depend on any axioms
 'Phase30.inclusion_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.counterexample_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.weight_total' depends on axioms: [propext, Quot.sound]
-'Phase30.dec0_region' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.dec1_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.maskSum_nil' depends on axioms: [propext]
+'Phase30.maskSum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.exists_single' depends on axioms: [propext]
 'Phase30.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.maskSum_neg' depends on axioms: [propext, Quot.sound]
+'Phase30.posSum_neg' depends on axioms: [propext]
+'Phase30.exists_full_mask' depends on axioms: [propext]
+'Phase30.cent_emod' depends on axioms: [propext]
+'Phase30.cent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.maskSum_congr' depends on axioms: [propext]
+'Phase30.emod_cases' depends on axioms: [propext, Quot.sound]
+'Phase30.dec_eq_zero_iff' depends on axioms: [propext]
+'Phase30.f2_eq' depends on axioms: [propext]
+'Phase30.cyc_congr' does not depend on any axioms
+'Phase30.f2_congr' depends on axioms: [propext]
+'Phase30.L_pos' depends on axioms: [propext, Quot.sound]
+'Phase30.L_le_h' depends on axioms: [propext, Quot.sound]
+'Phase30.Lm_le_h' depends on axioms: [propext, Quot.sound]
 'Phase30.two_L_sub_two' depends on axioms: [propext, Quot.sound]
 'Phase30.two_Lm_sub_two' depends on axioms: [propext, Quot.sound]
-'Phase30.f2_congr' depends on axioms: [propext]
-'Phase30.cent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.DFRnum_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.L_le_Lm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.Lm_spec' depends on axioms: [propext]
+'Phase30.dec0_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.dec1_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.step_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.f2_zero_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.f2_pos_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.f2_pos_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.mem_le_posSum' depends on axioms: [propext, Quot.sound]
+'Phase30.mem_le_negSum' depends on axioms: [propext, Quot.sound]
+'Phase30.T1M_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.cent_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.map_cent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.T1M_small_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.counterexample_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.posSum_le' depends on axioms: [propext, Quot.sound]
+'Phase30.negSum_le' depends on axioms: [propext, Quot.sound]
 'Phase30.threshold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.posSum_replicate' depends on axioms: [propext, Quot.sound]
 'Phase30.threshold_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Phase30.emod_cases' depends on axioms: [propext, Quot.sound]
-'Phase30.maskSum_congr' depends on axioms: [propext]
-'Phase30.exists_full_mask' depends on axioms: [propext]
-EXIT CODE: 0
+RESULT: 98 theorems, 98 axiom reports, only {propext, Classical.choice, Quot.sound}; sorryAx: 0

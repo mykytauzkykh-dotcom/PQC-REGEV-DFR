@@ -1,4 +1,5 @@
-/- Acceptance module: run with `lake env lean Acceptance.lean` after `lake build`. Prints the exact statements and the axioms. -/
+/- Acceptance module (statements). The axioms of EVERY theorem are printed and machine-checked by scripts/check.sh.
+   Acceptance module: run with `lake env lean Acceptance.lean` after `lake build`. Prints the exact statements and the axioms. -/
 import Phase30Formal
 
 open Phase30
@@ -14,6 +15,20 @@ open Phase30
 #check @Phase30.weight_total
 #check @Phase30.threshold_zero
 #check @Phase30.threshold_attained
+-- Phase 30.22 (exact P0)
+#check @Phase30.exact_P0_num
+#check @Phase30.exact_P0_trunc
+#check @Phase30.coef_spec
+#check @Phase30.tcoef_eq
+#check @Phase30.T1M_zero_iff
+#check @Phase30.keys_total
+#check @Phase30.P0num_le_total
+#check @Phase30.P0_complement
+#check @Phase30.allMasks_nodup
+#check @Phase30.DFRnum_le
+#check @Phase30.keys_length
+#check @Phase30.keys_zero
+#check @Phase30.denom_pos
 
 #print axioms Phase30.T1M
 #print axioms Phase30.T1M_small

@@ -1,0 +1,4 @@
+Negative control B: appended 'theorem planted_native : plantedB = true := Lean.ofReduceBool plantedB true rfl' (no forbidden word) to a copy
+CHECK FAILED: non-standard axioms: Lean.ofReduceBool
+Lean.trustCompiler
+'Phase30.planted_native' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

@@ -1,0 +1,5 @@
+Matched Lean regression ranges: [4407, 40900, 19174] total 64481
+Step form independently checked: 125493
+Random extended cases: 10000
+All independent tests: PASS, zero mismatches
+EXIT CODE: 0

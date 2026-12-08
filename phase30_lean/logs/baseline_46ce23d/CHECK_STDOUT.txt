@@ -1,0 +1,3 @@
+lake build exit 0
+acceptance exit 0
+regression exit 0

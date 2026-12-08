@@ -30,3 +30,6 @@ def mismatchesRaw (qmax n : Nat) : Nat × Nat :=
 #eval mismatchesRaw 9 4        -- |e_i| <= h with m*h > h (mB > h)
 #eval (decide (0 < DFRnum 4 1 2 [4]), critRaw 4 [4], crit 4 [4])   -- B > h: (false, true, false)
 #eval (List.range 8).map (fun (i : Nat) => let q : Int := 4 + (i : Int); (q, q % 4, L q, Lm q, a2p q, a2m q))
+
+-- Phase 30.22 fail-closed guard (TEST ONLY): print MISMATCH if any of the counts above is nonzero.
+#eval (if (mismatches 12 2 1 2).1 + (mismatches 9 3 1 3).1 + (mismatchesRaw 9 4).1 = 0 then "guard: 0 mismatches" else "MISMATCH")

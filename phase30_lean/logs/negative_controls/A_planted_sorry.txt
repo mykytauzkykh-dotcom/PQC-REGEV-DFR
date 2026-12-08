@@ -1,0 +1,2 @@
+Negative control A: appended 'theorem planted_bad : (1 : Nat) = 2 := by sorry' to a copy of ExactP0.lean
+CHECK FAILED: forbidden-construct scan (grep exit 0)

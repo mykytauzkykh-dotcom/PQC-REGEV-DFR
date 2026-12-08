@@ -1,0 +1,4 @@
+PROOF CHECK PASS: build, acceptance, axioms (98 theorems)
+TEST ONLY RegressionTests: exit 0, no mismatch
+TEST ONLY RegressionTestsP0: exit 0, no mismatch
+ALL CHECKS PASS

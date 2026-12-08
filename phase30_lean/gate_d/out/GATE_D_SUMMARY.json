@@ -1,0 +1,19 @@
+{
+ "rows": 56,
+ "methodG_equals_methodC": 56,
+ "equals_phase30_21_claude": 56,
+ "equals_phase30_21_thirdparty": 56,
+ "inside_archived_exact_bounds": 56,
+ "num_le_den": 56,
+ "mB_gt_h_rows": 21,
+ "small_domain_cases": 1215,
+ "small_domain_mismatches": 0,
+ "small_domain_examples": [],
+ "input_sha256": {
+  "/home/claude/p30lean/repo/expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv": "7131eeed908a652531d4f1af365a9680d31061ae3c6653bfbf42699bcc457f74",
+  "/home/claude/p30lean/repo/phase30_closure/P0_EXACT_56_CLAUDE.csv": "ea55215ef5aede9297179e83c4eba65f0044fd6f4390b2776685636aa2e4b373",
+  "/home/claude/p30lean/repo/phase30_closure/third_party/P0_EXACT_56.csv": "aa6958dee53f9fa51ebc172521b4516eac3392ef9f239e2ef30a7be4d2005a13"
+ },
+ "seconds": 33.8,
+ "status": "TEST ONLY"
+}

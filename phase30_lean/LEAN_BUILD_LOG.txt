@@ -1,20 +1,20 @@
 $ lake build
-⚠ [2/10] Built Phase30Formal.Defs
+⚠ [2/11] Built Phase30Formal.Defs
 warning: ././././Phase30Formal/Defs.lean:48:4: unused variable `x`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [3/10] Built Phase30Formal.Step
+⚠ [3/11] Built Phase30Formal.Step
 warning: ././././Phase30Formal/Step.lean:9:32: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: ././././Phase30Formal/Step.lean:49:33: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: ././././Phase30Formal/Step.lean:50:34: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [4/10] Built Phase30Formal.Masks
+⚠ [4/11] Built Phase30Formal.Masks
 warning: ././././Phase30Formal/Masks.lean:77:31: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-✔ [5/10] Built Phase30Formal.T1M
-✔ [6/10] Built Phase30Formal.Bridge
-⚠ [7/10] Built Phase30Formal.InclusionExclusion
+✔ [5/11] Built Phase30Formal.T1M
+✔ [6/11] Built Phase30Formal.Bridge
+⚠ [7/11] Built Phase30Formal.InclusionExclusion
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
@@ -23,7 +23,9 @@ warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has b
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
-✔ [8/10] Built Phase30Formal.Threshold
-✔ [9/10] Built Phase30Formal
+✔ [8/11] Built Phase30Formal.Threshold
+✔ [9/11] Built Phase30Formal.ExactP0
+✔ [10/11] Built Phase30Formal
 Build completed successfully.
 EXIT CODE: 0
+warnings: 13
