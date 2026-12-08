@@ -1,0 +1,32 @@
+{
+ "T1M": {
+  "exhaustive_and_random_keys": 304367,
+  "exhaustive": 284367,
+  "random": 20000,
+  "T1M_mismatches": 0,
+  "raw_criterion_keys_with_max_abs_le_h": 36642,
+  "raw_mismatches": 0,
+  "examples": [],
+  "counterexample_B_gt_h": {
+   "q": 4,
+   "e": [
+    4
+   ],
+   "dfr_positive": false,
+   "raw_criterion": true,
+   "T1M": false
+  }
+ },
+ "P0": {
+  "archive_member": "MATHCRYPT_PQC_RESEARCH/PERKEY_P0_CERTIFIED.csv",
+  "member_sha256": "7131eeed908a652531d4f1af365a9680d31061ae3c6653bfbf42699bcc457f74",
+  "rows": 56,
+  "inside": 56,
+  "mB_le_h": 35,
+  "mB_gt_h": 21,
+  "mB_gt_h_ternary": 6,
+  "equal_to_chatgpt": 56,
+  "compared_with_chatgpt": 56,
+  "all_B_le_h": true
+ }
+}

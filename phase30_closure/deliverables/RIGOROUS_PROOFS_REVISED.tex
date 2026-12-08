@@ -3,16 +3,16 @@
 \usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
-\title{Phase 30 closure: revised written proofs (revision 2)\\\large Boundary-layer asymptotics of key-dependent decryption failure probabilities in Regev LWE}
-\author{Project author: Mykyta Uzkykh\\[2pt] \small Derivations and proofs drafted by Claude (Anthropic AI);\\ \small corrections A1, A2 and the $H(z)$ form proposed in a ChatGPT (OpenAI) audit and re-checked by Claude}
-\date{8 December 2026}
+\title{Phase 30 closure: revised written proofs (revision 3)\\\large Boundary-layer asymptotics of key-dependent decryption failure probabilities in Regev LWE}
+\author{Project author: Mykyta Uzkykh\\[2pt] \small Derivations and proofs drafted by Claude (Anthropic AI);\\ \small corrections A1, A2, the $H(z)$ form and Theorem T1-M proposed in ChatGPT (OpenAI) audits and re-checked by Claude}
+\date{8 December 2026 (revision 3: addendum 30.21)}
 \begin{document}\maketitle
 \noindent\textbf{Status.} Written proofs only; \emph{not machine-checked} (no proof checker could be run) and \emph{not reviewed by a human
 mathematician}. Supersedes the baseline text of commit 57b6070 (kept unchanged). Every exact identity and finite-$m$ inequality was checked
 with exact rational arithmetic; asymptotic statements were checked numerically (REPRODUCTION\_LOGS). Numerical agreement is not a proof.
 \section{Results and proofs}
 % --- inlined from phase30_closure/proofs_body_revised.tex ---
-% Phase 30 closure revision (rev. 2, 2026-12-07). Supersedes phase30/proofs_body.tex (kept unchanged).
+% Phase 30 closure revision (rev. 3, 2026-12-08: addendum 30.21 -- Thm T1-M, Cor. P0, wording fixes; rev. 2 of 2026-12-07). Supersedes phase30/proofs_body.tex (kept unchanged).
 % Changes: notation/conditioning (Sect. 1), L2 labels, Prop. 2 (bit-wise thresholds), T1 inclusion-exclusion,
 % Prop. 3 (exact ternary law via H(z)), A1 in Thm 2, A2 in Thm 5, Prop. 5' (weaker support, separate), Remarks on standard facts.
 % None of this is machine-checked.
@@ -127,6 +127,40 @@ $q=13$, $m=4$, $\chi_{1/2}$ gives a different probability (unit test \texttt{tes
 (iii) For $mB\le M^\ast$ the theorem gives $\Pr[D]=0$, consistent with Theorem~4 of Phase~29.3.
 \end{remark}
 
+\begin{theorem}[Positivity criterion without $mB\le h$ (T1-M)]\label{thm:T1M}
+Let $\rho\in(0,1)$, $q\ge4$, $m\ge1$ and $e\in\mathbb Z^m$ arbitrary. Let $c_i$ be the representative of $e_i\bmod q$ in $[-h,h]$, with
+$c_i=+h$ when $q$ is even and $e_i\equiv h$. Put $U=\sum_i\max(c_i,0)$, $V=\sum_i\max(-c_i,0)$. Then
+$\mathrm{DFR}(e)>0$ iff $U\ge L$ or $V\ge L_-$. In particular, if $|e_i|\le B\le h$ for all $i$, then $\mathrm{DFR}(e)>0$ iff
+$\Sigma^+(e)\ge L$ or $\Sigma^-(e)\ge L_-$, for every $m$ (the hypothesis $mB\le h$ of Theorem~\ref{thm:nonzero} is not needed for the
+criterion; it is still needed for the probability formulas there and for Lemma~\ref{lem:perkey}).
+\end{theorem}
+\begin{proof}
+Replacing $e_i$ by $c_i$ changes no subset sum modulo $q$, and $f$ depends only on $s\bmod q$. Every subset $I$ is selected with
+probability $\rho^{|I|}(1-\rho)^{m-|I|}>0$, so $\mathrm{DFR}(e)>0$ iff $f(\sum_{i\in I}c_i)>0$ for some $I$.
+\emph{If $U<L$ and $V<L_-$:} every subset sum lies in $[-V,U]\subseteq[-(L_--1),L-1]$, an interval inside $[-h,h]$ on which $f=0$ by
+Lemma~\ref{lem:step} (for $L_-=L+1$ also $f(-L)=\alpha_-=0$). So $\mathrm{DFR}(e)=0$.
+\emph{If $U\ge L$:} if some $c_i\ge L$, then $L\le c_i\le h$ and $f(c_i)>0$ (take $I=\{i\}$). Otherwise every positive $c_i$ is at most
+$L-1$; add the positive $c_i$ one by one and stop at the first partial sum $s\ge L$. Then $s\le(L-1)+(L-1)=2L-2\le h-1$ because
+$L=\lceil h/2\rceil\le(h+1)/2$; so $L\le s\le h$ and $f(s)>0$.
+\emph{If $V\ge L_-$:} symmetrically, either some $-c_i\in[L_-,h]$ (for even $q$ the convention $c_i\ne-h$ gives $-c_i\le h-1$), so
+$f(c_i)>0$; or the first partial sum of the moduli of the negative $c_i$ with value $\ge L_-$ is at most $2L_--2$. If $L_-=L$ this is
+$\le h-1$; if $L_-=L+1$ then $q=4k+1$, $h=2k$, $L=k$ and $2L_--2=2k=h$. In both cases $-h\le-s\le-L_-$ and $f(-s)>0$ by Lemma~\ref{lem:step}.
+For $|e_i|\le B\le h$: $c_i=e_i$ unless $q$ is even and $e_i=-h$; then $c_i=h$, and the single-coordinate subset already gives
+$f(h)=1$ (as $h>L$ for $q\ge4$), while also $\Sigma^-\ge h\ge L_-$; so both criteria are true for such keys and agree for all keys.
+\end{proof}
+\noindent\emph{Status:} T1-M and its proof were proposed in the ChatGPT post-closure audit (2026-12-08); the proof above is Claude's
+independent re-check (written out with the bounds $2L-2\le h-1$ and $2L_--2\le h$ made explicit). Without reduction the statement is false
+for $B>h$: $q=4$, $e=(4)$ gives $\mathrm{DFR}(e)=0$ although $\Sigma^+=4\ge L=1$.
+
+\begin{corollary}[Exact zero mass for every $m$]\label{cor:P0}
+Let the reduced one-coordinate law of $c$ have rational weights $w(v)/W$, and put $A(z)=\sum_{v>0}w(v)z^v$, $C(z)=\sum_{v<0}w(v)z^{-v}$,
+$a_i=\sum_{k<L}[z^k]A(z)^i$, $b_j=\sum_{k<L_-}[z^k]C(z)^j$. Then
+\[\Pr_e[\mathrm{DFR}(e)=0]=W^{-m}\sum_{i+j\le m}\binom mi\binom{m-i}{j}\,a_i\,b_j\,w(0)^{m-i-j}.\]
+\end{corollary}
+\begin{proof}Choose the positions of the $i$ positive and $j$ negative reduced coordinates; the event of Theorem~\ref{thm:T1M} is
+$\{U<L\}\cap\{V<L_-\}$, and given the positions $U$ and $V$ are independent sums of the positive and of the negative parts.\end{proof}
+
+
 \subsection{Ternary noise: exact per-key law}
 \begin{proposition}[Exact ternary per-key law via $H(z)$]\label{prop:H}
 Let $\chi=\chi_p$, $\rho\in(0,1)$, $m\le h$, $m<L+L_-$, and let the key have $P$ coordinates $+1$, $N$ coordinates $-1$.
@@ -134,7 +168,11 @@ Put $H_{P,N}(z)=(\rho+(1-\rho)z)^P((1-\rho)+\rho z)^N$. If $P\ge L$ (positive br
 \[\mathrm{DFR}(e)=\alpha_+[z^{P-L}]H_{P,N}+\sum_{j=0}^{P-L-1}[z^j]H_{P,N}.\]
 If $N\ge L_-$ (negative branch): the same with $(P,N)$ exchanged and $\alpha_+$ replaced by $\alpha_-$ when $\alpha_->0$; when $\alpha_-=0$
 the threshold is $L+1$ with weight $1$, i.e.\ $\mathrm{DFR}(e)=\sum_{j=0}^{N-L-1}[z^j]H_{N,P}$. Otherwise $\mathrm{DFR}(e)=0$.
-At $\rho=\tfrac12$, $H_{P,N}=2^{-(P+N)}(1+z)^{P+N}$, which gives the recovered ChatGPT formula $Y_m=2^Z\sum_{i\le\Delta-J}\binom{m-Z}{i}$.
+At $\rho=\tfrac12$, $H_{P,N}=2^{-(P+N)}(1+z)^{P+N}$. If moreover $q\equiv2\pmod4$ (so $\alpha_+=\alpha_-=1$, $L_-=L$), then on the positive
+branch, with $J=m-P$ (number of non-$(+1)$ coordinates) and $Z$ the number of zero coordinates, $Y_m:=2^m\mathrm{DFR}(e)=2^Z\sum_{i=0}^{\Delta-J}\binom{m-Z}{i}$,
+which is the recovered ChatGPT formula; on the negative branch the same holds with $J=m-N$. For other residues the weight $\alpha_\pm$ of
+the endpoint term must be kept: e.g.\ $q=8$, $m=2$, $e=(1,1)$, $\rho=\tfrac12$ ($\Delta=0$, $\alpha_+=\tfrac12$) gives $Y_m=\tfrac12$, whereas the
+unweighted formula gives $1$.
 \end{proposition}
 \begin{proof}On the positive branch write $S=P-U$, where $U$ counts the omitted $+1$ coordinates plus the selected $-1$ coordinates; these
 are independent Bernoulli variables with probabilities $1-\rho$ and $\rho$, so $\mathbb Ez^U=H_{P,N}(z)$. Opposite-branch failures are impossible
@@ -190,7 +228,7 @@ where $S$ is unconditional. As $q\to\infty$ in a fixed residue class with $\Delt
 \mathbb E[W_m\mid D]\longrightarrow\bar\alpha\,\kappa^\Delta,\quad \kappa=\frac{2(1-\rho p)}{2-p},
 \qquad\text{whereas}\qquad \mathbb E W=\bar\alpha\,(1-\theta\rho)^\Delta=\bar\alpha\Big(\frac{2-p-\rho p}{2-p}\Big)^\Delta .
 \]
-The ratio of the two is $R^\Delta$ with $R=\frac{2-2\rho p}{2-p-\rho p}>1$; the limits coincide iff $\Delta=0$.
+The ratio of the two is $R^\Delta$ with $R=\frac{2-2\rho p}{2-p-\rho p}$; here $R>1$ always (as $p>0$, $\rho<1$), so $R^\Delta>1$ iff $\Delta\ge1$: the limits coincide iff $\Delta=0$.
 For $\mathrm{CBD}(1)$ and $\rho=\tfrac12$: $\kappa=1$, so the conditional mean tends to $\bar\alpha$ for every $\Delta$, while $\mathbb EW=\bar\alpha(5/6)^\Delta$.
 \end{theorem}
 \begin{proof}
@@ -201,8 +239,8 @@ $\mathbb E[W_m\mid D]=\bar\alpha\,\kappa^\Delta(1+O(1/m))$ because $\tau_\Delta/
 (the binomial coefficients cancel and $u=\rho a$). Next $\mathbb E W=\mathbb EA\cdot\mathbb E(1-\rho)^{N_\Delta}=\bar\alpha(1-\theta\rho)^\Delta$, and
 $\kappa-(1-\theta\rho)=p(1-\rho)/(2-p)>0$.
 \end{proof}
-\begin{remark}[Mechanism]
-The sequence $(W_m\mid D)$ is not uniformly integrable. Keys with $P=L+i$ ($1\le i\le\Delta$) have conditional probability
+\begin{remark}[Mechanism; $\Delta\ge1$]
+Let $\Delta\ge1$. (For $\Delta=0$, $W_m=A$ exactly on $D$ and uniform integrability is trivial.) The sequence $(W_m\mid D)$ is not uniformly integrable. Keys with $P=L+i$ ($1\le i\le\Delta$) have conditional probability
 $\Theta(m^{-i})$, so they disappear from the limit law, but their scaled DFR is $\Theta(m^{i})$ (it contains $\binom{L+i}{i}$), so each of
 them contributes a non-vanishing amount $\Theta(1)$ to the conditional mean.
 \end{remark}
@@ -339,7 +377,10 @@ mismatch factor $R^\Delta$ (Theorem~\ref{thm:mean}) and the moment threshold $s=
 \end{remark}
 
 \begin{remark}[Necessary and sufficient conditions]
-Under the hypotheses of Theorems~\ref{thm:moments} and~\ref{thm:generalB}: $\mathbb E[W_m^s\mid D]\to\mathbb E[\lim W_m^s]$ iff $s<B$ or $\Delta<B$.
+Under the hypotheses of Theorems~\ref{thm:moments} and~\ref{thm:generalB}, write $W_\infty$ for a random variable with the limit law
+($W$ for $B=1$, $A$ for $B\ge2$; convergence is in law, so there is no pointwise limit of $W_m$). Then $\mathbb E[W_m^s\mid D]\to\mathbb E[W_\infty^s]$
+(the moment of the limit law) iff $s<B$ or $\Delta<B$. If $\Delta\ge B$: for $s=B$ the limit exists, is finite and strictly larger than
+$\mathbb E[W_\infty^B]$; for $s>B$ the moments diverge.
 The conditional mean converges to the mean of the limit law iff $B\ge2$ or $\Delta=0$.
 For $B=1$ the full-support hypothesis is replaced by $p\in(0,1]$ (the coordinate $0$ is not needed).
 \end{remark}

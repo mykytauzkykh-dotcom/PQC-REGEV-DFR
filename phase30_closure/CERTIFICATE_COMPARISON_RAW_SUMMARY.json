@@ -1,0 +1,19 @@
+{
+ "configurations": 180,
+ "exact_rows": 100,
+ "exact_inside_stored": 100,
+ "interval_rows": 80,
+ "interval_overlap": 80,
+ "interval_independent_inside_stored": 80,
+ "interval_stored_inside_independent": 0,
+ "recheck_from_strings_all": true,
+ "max_rel_width_independent": 9.818115042959133e-35,
+ "versions": {
+  "python": "3.13.18",
+  "gmpy2": "2.3.2",
+  "mpfr": "MPFR 4.2.2",
+  "flint": "0.9.0"
+ },
+ "seconds": 19.4,
+ "scope": "180 Phase 29.2 recertification configurations only; 595 obsolete records excluded; Arb is trusted runtime (not formally verified)"
+}

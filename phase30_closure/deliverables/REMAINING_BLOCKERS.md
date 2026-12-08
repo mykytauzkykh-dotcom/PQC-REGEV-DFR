@@ -1,16 +1,16 @@
-# REMAINING_BLOCKERS — Phase 30 closure (2026-12-08)
+# REMAINING_BLOCKERS — Phase 30 closure, revision 3 with addendum 30.21 (2026-12-08)
 
 Individual status of the original closure issues (C01–C10) and formal obligations (F01–F10); details in FORMAL_PROOF_STATUS.md.
 
 | ID | Status | What is still missing |
 |---|---|---|
 | C01 | PARTIAL | External provenance of the standalone Phase 29.2 bundle (hash against an independently kept original). |
-| C02 | DONE (scope: 180 configurations) | — (Arb remains a trusted runtime; see C04/F08). |
+| C02 | DONE (scope: 180 configurations) | — Raw exact endpoints now stored (CERTIFICATE_COMPARISON_RAW.csv: exact DFR numerator/denominator, Arb dyadic mantissa/exponent, archived binary64 hex) and re-checked with fractions only (step 36). Arb remains a trusted runtime (C04/F08). |
 | C03 | BLOCKED | Pinned EasyCrypt (or Lean) install and run; toolchain install refused in this session. |
 | C04 | OPEN | Machine proof of F08–F10 or a formally delimited trusted checker. |
 | C05 | DONE (180 configurations, Arb/MPFR) | — |
 | C06 | PARTIAL | Stehlé 2026/3104 full text (inaccessible here); D'Anvers et al. PKC 2019 full text (server error here). |
-| C07 | DONE (latent-noise/full-key conditioning) | Public-key-only conditioning deliberately not studied. |
+| C07 | DONE (latent-noise/full-key conditioning) | Exact P0 for all 56/56 archived rows (35 with mB ≤ h, 21 with mB > h) inside the archived exact rational bounds, via T1-M/Cor. P0; identical to ChatGPT's P0_EXACT_56.csv. Public-key-only conditioning deliberately not studied and not claimed. |
 | C08 | OPEN | Human mathematical review; the author's own understanding (cannot be supplied by an AI). |
 | C09 | PARTIAL | Rerun in a freshly installed OS image (current rerun: separate clone, recorded versions/exit codes). |
 | C10 | DONE as a record | Author's own statement of contribution. |
@@ -24,7 +24,7 @@ Individual status of the original closure issues (C01–C10) and formal obligati
 | M1 | P5′ (weaker support) | Proof written (by inspection), kept separate from T5; needs human confirmation. |
 | M2 | T5 with correction A2 | Proof revised; needs human confirmation. |
 | M3 | Regime Δ ∝ m; rescaled limit for Δ → ∞ | Open; no claim. |
-| M4 | Is the T1 hypothesis mB ≤ h needed for the criterion? | Open; no counterexample found (CE4). |
+| M4 | Is mB ≤ h needed for the positivity criterion of T1? | **Resolved: no** (T1-M, for B ≤ h; after centred reduction for any integer key). Still needed for the probability formulas of T1 and for L2. T1-M needs human review like the rest. |
 | M5 | Fuller probability-literature search for T5 analogues | Open (needed before any priority statement). |
 
 ## Not blockers but limits

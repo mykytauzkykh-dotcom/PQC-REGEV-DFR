@@ -1,0 +1,1 @@
+/root/.claude-science/cc/042486f3ed904967/compute.envs/gen/e98635136df8bd1d41de7981c67ad5106753aec3d7a2ebf59fd7fa2e23ca082d/bin/python phase30_closure/third_party/verify_modular_t1_p0.py /home/claude/MATHCRYPT_PQC_RESEARCH_PHASE29.1.zip /root/claude-science-work/claude-042486f3/.tmp/tmp.CnMuoJDCpA/P0_EXACT_56_rerun.csv
