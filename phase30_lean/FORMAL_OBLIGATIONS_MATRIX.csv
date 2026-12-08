@@ -1,0 +1,29 @@
+id,mathematical_statement,lean_declaration,status,axioms,log_reference
+L1,"Step form of f2 for every q>=4 and |s|<=h, residue table (2a+,2a-)",Phase30.step_form,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt; logs/LEAN_BUILD_LOG.txt
+L1-aux,Decoder regions for bit 0 / bit 1 in the window |s|<=h,Phase30.dec0_region; Phase30.dec1_region,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B4,2L-2<=h-1 and 2L_- - 2<=h for q>=4 (incl. q=1 mod 4),Phase30.two_L_sub_two; Phase30.two_Lm_sub_two,CHECKED (Lean kernel),"[propext, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B3,"Selected sums in [-V,U]; single element; first-crossing window lemma; congruence mod q",Phase30.maskSum_bounds; exists_single; window; maskSum_congr; exists_full_mask,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B5,T1-M combinatorial core: exists selection with f2>0 iff U>=L or V>=L_-,Phase30.T1M_core,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B6,|e_i|<=B<=h: unreduced criterion for every m (incl. even tie e=-h),Phase30.T1M_small_entries; Phase30.T1M_small,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B6-CE,"q=4, e=(4): no failing selection although posSum>=L",Phase30.counterexample_q4,"CHECKED (Lean kernel, decide)","[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B7,"Full T1-M (Thm 6) for rational rho=a/b in (0,1): DFRnum>0 iff U>=L or V>=L_-; DFR=DFRnum/(2b^m) by definition",Phase30.T1M; Phase30.DFRnum_pos_iff; Phase30.weight_total,CHECKED (Lean kernel); rational DFR value itself not formalised,"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B8a,"Inclusion-exclusion for Pr[D] over any finite weighted key list, no mB<=h",Phase30.inclusion_exclusion,CHECKED (Lean kernel),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+B8b,"Cor. 7 exact P0 (truncated polynomial coefficients, multinomial positions)",-,OPEN,-,-
+T1-prob,T1 binomial-tail formulas for ternary noise,-,OPEN,-,-
+L2,Size formula of DFR(e) under mB<=h,-,OPEN,-,-
+P2,Fixed-bit thresholds,-,OPEN,-,-
+P3,Exact ternary per-key law H(z),-,OPEN,-,-
+"T2-T5,P5',P6,C7","Limit laws, rates, moments (asymptotic)",-,OPEN (dependency map only),-,-
+F01,"Euclidean remainder range, distance, periodicity, symmetry",Phase30.emod_cases; Phase30.cyc_congr; Phase30.f2_congr; Phase30.cent_range,PARTIAL (no min-over-multiples or symmetry lemma),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F02a/F02b,Decoder = arc characterisation (bit 0 / bit 1),Phase30.dec0_region; Phase30.dec1_region,PARTIAL (window |x|<=h only; global form not stated),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F03,"Noise identity d - mu h = <r,e> mod q lifted to sums",-,OPEN,-,-
+F04a,"m*B<=M*: every key in [-B,B]^m decrypts correctly",Phase30.threshold_zero (with T1M_core for every binary selection),"CHECKED (Lean-equivalent, B<=h)","[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F04b,m*B>M*: a failing key exists,Phase30.threshold_attained,PARTIAL (deterministic; not the specific r=all-ones/message-0 witness; probabilistic part OPEN),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F04c,Average DFR >= (1/2)P(S=M+1)>0 under full support,-,OPEN,-,-
+F05,"Normalised residue distributions, convolution",Phase30.weight_total (Bernoulli mask weights only),PARTIAL,"[propext, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F06,Decoder equivalence and message-weighted failure identity,Phase30.f2_eq; Phase30.DFRnum (definition),PARTIAL (finite-sum definition; no link to a sampling procedure),"[propext, Classical.choice, Quot.sound]",logs/LEAN_AXIOM_AUDIT.txt
+F07,"Fixed-noise convolution, sign flip, Markov, conditioning",-,OPEN,-,-
+F08a-f,Numerical certificate lemmas,-,"OPEN (Arb/fraction checks are computation, not Lean proofs)",-,-
+F09,Checker refines specification,-,OPEN,-,-
+F10,"Pinned toolchain, checker run, exit codes, hashes",lean-toolchain v4.15.0; scripts/check.sh,DONE for Lean core; EasyCrypt run not done (C03 BLOCKED),-,logs/ENVIRONMENT.txt; logs/LEAN_BUILD_LOG.txt; logs/SOURCE_SHA256.txt
+TESTS,"Bounded regressions: all q mod 4, even tie, entries beyond one period, mB>h, B>h",RegressionTests.lean (#eval),"TEST ONLY (64,481 cases, 0 mismatches)",-,logs/REGRESSION_TESTS_TEST_ONLY.txt

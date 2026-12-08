@@ -1,0 +1,65 @@
+$ lake env lean Acceptance.lean
+T1M : ∀ (q : Int),
+  4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), 0 < DFRnum q a b e ↔ L q ≤ U q e ∨ Lm q ≤ V q e
+T1M_small : ∀ (q B : Int),
+  4 ≤ q →
+    B ≤ h q →
+      ∀ (a b : Nat),
+        0 < a →
+          a < b →
+            ∀ (e : List Int),
+              (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) → (0 < DFRnum q a b e ↔ L q ≤ posSum e ∨ Lm q ≤ negSum e)
+T1M_core : ∀ (q : Int),
+  4 ≤ q → ∀ (e : List Int), (∃ b, b.length = e.length ∧ 0 < f2 q (maskSum e b)) ↔ L q ≤ U q e ∨ Lm q ≤ V q e
+T1M_small_entries : ∀ (q B : Int),
+  4 ≤ q →
+    B ≤ h q →
+      ∀ (e : List Int),
+        (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) →
+          ((∃ b, b.length = e.length ∧ 0 < f2 q (maskSum e b)) ↔ L q ≤ posSum e ∨ Lm q ≤ negSum e)
+step_form : ∀ (q s : Int),
+  4 ≤ q →
+    -h q ≤ s →
+      s ≤ h q → f2 q s = if -L q < s ∧ s < L q then 0 else if s = L q then a2p q else if s = -L q then a2m q else 2
+inclusion_exclusion : ∀ (q : Int),
+  4 ≤ q →
+    ∀ (a b : Nat),
+      0 < a →
+        a < b →
+          ∀ (keys : List (Nat × List Int)),
+            mass (fun e => decide (0 < DFRnum q a b e)) keys +
+                mass (fun e => decide (L q ≤ U q e ∧ Lm q ≤ V q e)) keys =
+              mass (fun e => decide (L q ≤ U q e)) keys + mass (fun e => decide (Lm q ≤ V q e)) keys
+counterexample_q4 : (¬∃ b, b.length = [4].length ∧ 0 < f2 4 (maskSum [4] b)) ∧ L 4 ≤ posSum [4]
+weight_total : ∀ (a b : Nat), a ≤ b → ∀ (n : Nat), (List.map (weight a b) (allMasks n)).sum = b ^ n
+threshold_zero : ∀ (q B : Int),
+  4 ≤ q →
+    B ≤ h q →
+      ∀ (a b : Nat),
+        0 < a →
+          a < b → ∀ (e : List Int), (∀ (x : Int), x ∈ e → -B ≤ x ∧ x ≤ B) → ↑e.length * B < L q → DFRnum q a b e = 0
+threshold_attained : ∀ (q B : Int),
+  4 ≤ q →
+    0 ≤ B → B ≤ h q → ∀ (a b : Nat), 0 < a → a < b → ∀ (m : Nat), L q ≤ ↑m * B → 0 < DFRnum q a b (List.replicate m B)
+'Phase30.T1M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.T1M_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.T1M_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.T1M_small_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.step_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.inclusion_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.counterexample_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.weight_total' depends on axioms: [propext, Quot.sound]
+'Phase30.dec0_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.dec1_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.two_L_sub_two' depends on axioms: [propext, Quot.sound]
+'Phase30.two_Lm_sub_two' depends on axioms: [propext, Quot.sound]
+'Phase30.f2_congr' depends on axioms: [propext]
+'Phase30.cent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.DFRnum_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.threshold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.threshold_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase30.emod_cases' depends on axioms: [propext, Quot.sound]
+'Phase30.maskSum_congr' depends on axioms: [propext]
+'Phase30.exists_full_mask' depends on axioms: [propext]
+EXIT CODE: 0
