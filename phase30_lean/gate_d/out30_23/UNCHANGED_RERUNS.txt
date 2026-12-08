@@ -1,0 +1,27 @@
+$ python3 -I p0_gate_d.py (Phase 30.22 runner, unchanged)
+small domains (direct keys x masks vs G-DP vs Cor.7): 1215 cases, 0 mismatches []
+{
+ "rows": 56,
+ "methodG_equals_methodC": 56,
+ "equals_phase30_21_claude": 56,
+ "equals_phase30_21_thirdparty": 56,
+ "inside_archived_exact_bounds": 56,
+ "num_le_den": 56,
+ "mB_gt_h_rows": 21,
+ "small_domain_cases": 1215,
+ "small_domain_mismatches": 0,
+ "small_domain_examples": [],
+ "seconds": 28.0,
+ "status": "TEST ONLY"
+}
+EXIT CODE: 0
+
+$ python3 -I third_party/PHASE30_LEAN_INDEPENDENT_TESTS.py (ChatGPT, unchanged)
+Matched Lean regression ranges: [4407, 40900, 19174] total 64481
+Step form independently checked: 125493
+Random extended cases: 10000
+All independent tests: PASS, zero mismatches
+EXIT CODE: 0
+
+script sha256: {'p0_gate_d.py': 'c5a4a05fbaf0830ad876f4f66a54d67dc2caf35f069c934701a354445d484f4b', 'p0_gate_d_strict.py': 'be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18', 'third_party/PHASE30_LEAN_INDEPENDENT_TESTS.py': '9322529424767f8c27f13f74b47b20dd76e506106d581ba0199acf1e27303d3d'}
+NOT RUN (BLOCKED): PHASE30_22_INDEPENDENT_TESTS.py (ChatGPT 1000-case oracle) — file not supplied to Claude.

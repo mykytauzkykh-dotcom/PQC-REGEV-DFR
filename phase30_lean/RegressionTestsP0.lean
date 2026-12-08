@@ -27,3 +27,14 @@ def runAll : Nat × Nat :=
 #eval (if runAll.1 = 0 then "guard: 0 mismatches" else "MISMATCH")
 -- tiny exact values: CBD(1), q = 6 (L = 2), m = 2: P0num / 4^2
 #eval (P0num 6 1 2 (cbd 1) 2, rect (coef 6 (cbd 1) 2) 2 2, total (cbd 1) ^ 2)
+
+-- Phase 30.23 (TEST ONLY): printed Cor. 7 right-hand side vs the direct key enumeration, same domain as above.
+def runCor7 : Nat × Nat :=
+  laws.foldl (fun acc (_, d) =>
+    (List.range 10).foldl (fun acc2 (i : Nat) =>
+      let q : Int := 4 + (i : Int)
+      (List.range 5).foldl (fun (bad, tot) m =>
+        let ok := P0num q 1 2 d m == cor7rhs q d m (L q).toNat (Lm q).toNat
+        (bad + (if ok then 0 else 1), tot + 1)) acc2) acc) (0, 0)
+#eval runCor7
+#eval (if runCor7.1 = 0 then "guard cor7: 0 mismatches" else "MISMATCH")

@@ -1,0 +1,13 @@
+control	script	expected_exit	observed_exit	verdict	failing_stage
+C0_unmodified	scripts/check.sh	0	0	OK	ALL CHECKS PASS
+C1_sorry	scripts/check.sh	nonzero	1	OK	CHECK FAILED: forbidden-construct scan (grep exit 0)
+C2_ofReduceBool	scripts/check.sh	nonzero	1	OK	CHECK FAILED: axiom audit (see logs/LEAN_AXIOM_AUDIT.txt)
+C3_private_old	scripts/check_3add1e6.sh	0	0	OK	ALL CHECKS PASS
+C3_private_new	scripts/check.sh	nonzero	1	OK	CHECK FAILED: axiom audit (see logs/LEAN_AXIOM_AUDIT.txt)
+C4_indented_attr	scripts/check.sh	nonzero	1	OK	CHECK FAILED: axiom audit (see logs/LEAN_AXIOM_AUDIT.txt)
+C5_module_not_imported	scripts/check.sh	nonzero	1	OK	CHECK FAILED: axiom audit (see logs/LEAN_AXIOM_AUDIT.txt)
+C6_module_unregistered	scripts/check.sh	nonzero	1	OK	CHECK FAILED: axiom audit (see logs/LEAN_AXIOM_AUDIT.txt)
+C7_wrong_toolchain	scripts/check.sh	nonzero	1	OK	CHECK FAILED: wrong Lean: Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 0000000000aa, Release)
+C8_build_failure	scripts/check.sh	nonzero	1	OK	CHECK FAILED: lake build
+C9_main_renamed	scripts/check.sh	nonzero	1	OK	CHECK FAILED: Acceptance.lean (main statements)
+C10_test_mismatch	scripts/check.sh	nonzero	1	OK	CHECK FAILED: RegressionTestsP0 mismatch or grep error

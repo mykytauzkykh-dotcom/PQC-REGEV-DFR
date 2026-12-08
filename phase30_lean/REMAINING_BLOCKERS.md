@@ -1,6 +1,6 @@
-# REMAINING_BLOCKERS — after Phase 30.22 (branch research/phase30-22-exact-p0, 2026-12-08)
+# REMAINING_BLOCKERS — after Phase 30.23 (branch research/phase30-23-hardened, 2026-12-08)
 
-Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d) and **[30.22]** (this branch).
+Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d), **[30.22]** (3add1e6) and **[30.23]** (this branch).
 
 Individual status of the original closure issues (C01–C10) and formal obligations (F01–F10); details in FORMAL_PROOF_STATUS.md.
 
@@ -23,7 +23,7 @@ Individual status of the original closure issues (C01–C10) and formal obligati
 ## Mathematical items
 | # | Item | Status |
 |---|---|---|
-| M0 | **[Lean gate]** T1-M (Thm 6), Lemma 1, inclusion–exclusion. **[30.22]** Cor. 7 in generating-function form (exact P0 numerator = truncated coefficient sum of G^m, also via the truncated DP) | Kernel-checked in Lean 4.15.0 core (19 main theorems, 79 auxiliary lemmas, axioms of all 98 machine-checked: only propext, Classical.choice, Quot.sound). The binomial form of Cor. 7 is checked only numerically (TEST ONLY, 56/56 rows and 1 215 small cases); the rational value P0 itself, L2, P2, P3, T2–T5 OPEN in Lean. |
+| M0 | **[Lean gate]** T1-M (Thm 6), Lemma 1, inclusion–exclusion. **[30.23]** Cor. 7 exactly as printed (binomial form) and normalised P0 in ℚ≥0 CHECKED; A4 fail-closed audit hardened. **[30.22]** Cor. 7 in generating-function form (exact P0 numerator = truncated coefficient sum of G^m, also via the truncated DP) | Kernel-checked in Lean 4.15.0 core (19 main theorems, 79 auxiliary lemmas, axioms of all 98 machine-checked: only propext, Classical.choice, Quot.sound). [30.23: the binomial form and the rational value are now kernel-checked; see PHASE30_23_FORMAL_REPORT_UK.md.] L2, P2, P3, T2–T5 OPEN in Lean. |
 | M1 | P5′ (weaker support) | Proof written (by inspection), kept separate from T5; needs human confirmation. |
 | M2 | T5 with correction A2 | Proof revised; needs human confirmation. |
 | M3 | Regime Δ ∝ m; rescaled limit for Δ → ∞ | Open; no claim. |
@@ -32,3 +32,6 @@ Individual status of the original closure issues (C01–C10) and formal obligati
 
 ## Not blockers but limits
 Toy one-bit Regev model; correctness only; no statement about LWE hardness, IND-CCA security or ML-KEM.
+
+## [30.23] Open inputs
+- PHASE30_ENV_AXIOM_AUDIT.lean and PHASE30_22_INDEPENDENT_TESTS.py (ChatGPT) were not supplied to Claude: the supplied auditor could not be integrated or compared (Claude's own environment auditor implements the described method), and the 1000-case ChatGPT oracle could not be run unchanged (BLOCKED). Claude ran its own seeded reachable-residue oracle instead (1000/1000, TEST ONLY).

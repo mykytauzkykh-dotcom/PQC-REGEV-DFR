@@ -1,0 +1,6 @@
+control	mode	expected	observed	verdict	message
+tampered_thirdparty_value	hash	nonzero	1	OK	['GATE D FAIL: provenance: phase30_closure/third_party/P0_EXACT_56.csv sha256 15fb3203ad41e932cea0d673648bae43d04ddc4ca09a41184a639a1909ecf429 != pinned aa6958dee53f9fa51ebc172521b4516eac3392ef9f239e2ef30a7be4d2005a13']
+tampered_thirdparty_value	skip_hash	nonzero	1	OK	["GATE D FAIL: ('CBD(1)', 64, 130): differs from third-party table"]
+duplicate_archive_key	skip_hash	nonzero	1	OK	['GATE D FAIL: duplicate archive key']
+invalid_bound	skip_hash	nonzero	1	OK	["GATE D FAIL: ('CBD(1)', 64, 130): invalid archived bounds"]
+missing_key_in_table	skip_hash	nonzero	1	OK	['GATE D FAIL: key set of phase30_closure/third_party/P0_EXACT_56.csv differs from the archive']

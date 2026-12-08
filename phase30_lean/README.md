@@ -12,13 +12,22 @@ Tested with the official release `lean-4.15.0-linux.zip`
 # or put the release's bin/ on PATH
 ./scripts/check.sh        # fail-closed: scan, clean build, statements, axioms of EVERY theorem, then TEST ONLY; logs in logs/
 ```
-`check.sh` (`set -euo pipefail`) fails on any command error. It scans the proof sources for `sorry`, `admit`,
-`native_decide`, `axiom`, `sorryAx`, `implemented_by`, `extern`, `unsafe`, `opaque` (grep exit 1 = none found; 0 or >1 fails),
-deletes `.lake`, runs `lake build`, prints the main statements (`Acceptance.lean`), generates `#print axioms` for every
-`theorem` in `Phase30Formal/` (98) and fails unless every report lists only `propext`, `Classical.choice`, `Quot.sound`.
-Only then it runs the TEST ONLY modules `RegressionTests.lean` and `RegressionTestsP0.lean` (bounded `#eval`, not proofs).
-Negative controls (a planted `sorry`; a planted `Lean.ofReduceBool` proof without forbidden words) make it fail:
-`logs/negative_controls/`.
+`check.sh` (Phase 30.23, `set -euo pipefail`, fail-closed) in this order:
+1. verifies the toolchain: `lean-toolchain` = `leanprover/lean4:v4.15.0`, `lean --version` contains `version 4.15.0` and
+   `commit 11651562caae`, `lake --version` contains `5.0.0-1165156`;
+2. scans the proof sources for `sorry`, `admit`, `native_decide`, `axiom`, `sorryAx`, `implemented_by`, `extern`, `unsafe`,
+   `opaque` (grep exit 1 = none; 0 or >1 fails);
+3. clean `lake build`;
+4. elaborates `Acceptance.lean`, which restates every main theorem verbatim as the type of an `example`;
+5. runs the environment auditor `lake env lean --run scripts/AxiomAudit.lean`: it imports `Phase30Formal`, checks the
+   compiler githash, compares the module files on disk with a registered manifest (and that all are imported), and runs
+   `Lean.CollectAxioms` on **every safe constant defined in a project module** (public, private, attributed, indented,
+   elaborator-generated), rejecting anything outside {propext, Classical.choice, Quot.sound}, any project axiom/opaque/
+   `extern`/`implemented_by`, and any unsafe constant that is not a code-generator auxiliary; missing main theorems fail;
+6. only then the TEST ONLY modules. Proof and test outcomes: `logs/PROOF_STATUS.txt`, `logs/TEST_STATUS.txt`.
+`scripts/negative_controls.sh` runs 11 controls (planted `sorry`; `Lean.ofReduceBool` in an ordinary, a private, and an
+indented attributed theorem; unimported and unregistered modules; fake toolchain; build failure; renamed main theorem;
+test mismatch; and the old 3add1e6 script on the private-theorem bypass): `logs/negative_controls/NEGATIVE_CONTROLS.tsv`.
 
 ## Model (literal, revision 3)
 `Phase30Formal/Defs.lean`: `h = q/2`; `cyc q x = min (x % q) (q - x % q)` (Euclidean `%`); `dec` outputs 0 iff `cyc d < cyc (d-h)`
@@ -38,7 +47,7 @@ Probability bridge (`Bridge.lean`): ρ = a/b with natural numbers 0 < a < b; mas
 | `counterexample_q4` | B6: q = 4, e = (4): no failing selection although posSum = 4 ≥ L = 1 |
 | `inclusion_exclusion` | B8a: mass(D) + mass(both) = mass(U ≥ L) + mass(V ≥ L₋) for any finite weighted key list |
 | `threshold_zero`, `threshold_attained` | F04 (deterministic part): m·B < L ⇒ DFR = 0; m·B ≥ L ⇒ the all-B key has DFR > 0 |
-Plus 42 auxiliary lemmas (46ce23d). With Phase 30.22: 19 main theorems + 79 auxiliary = 98 theorems, axioms of each in `logs/LEAN_AXIOM_AUDIT.txt`.
+Plus 42 auxiliary lemmas (46ce23d). With Phase 30.22: 19 main theorems + 79 auxiliary = 98 theorems. With Phase 30.23: 149 source-level `theorem` declarations (36 main); the environment audit checks all 224 theorem constants (incl. elaborator-generated) and every other safe project constant (`logs/LEAN_AXIOM_AUDIT.txt`).
 
 ## Phase 30.22: exact P0 (`Phase30Formal/ExactP0.lean`)
 | Lean name | Statement |
@@ -49,10 +58,18 @@ Plus 42 auxiliary lemmas (46ce23d). With Phase 30.22: 19 main theorems + 79 auxi
 | `T1M_zero_iff` | DFRnum = 0 ⇔ U < L ∧ V < L₋ |
 | `keys_total`, `P0num_le_total`, `P0_complement` | Σ key weights = Wᵐ (m = 0: one empty key of weight 1); P0num ≤ Wᵐ; mass(D) + P0num = Wᵐ |
 | `allMasks_nodup`, `DFRnum_le` | every mask listed once; 0 ≤ DFRnum ≤ 2bᵐ |
-P0 = P0num / Wᵐ with Wᵐ > 0 (`denom_pos`); rational division is not formalised. The binomial form of Cor. 7 is checked
-numerically only (TEST ONLY, `gate_d/`).
+P0 = P0num / Wᵐ with Wᵐ > 0 (`denom_pos`); rational division is not formalised. The binomial form of Cor. 7 was checked
+numerically only in 30.22 (TEST ONLY, `gate_d/`); since 30.23 it is a Lean theorem (`cor7_printed`, `cor7_P0`).
+
+## Phase 30.23: normalised P0 and printed Corollary 7
+* `Rational.lean`: `NNQ`, the nonnegative rationals as a quotient of fractions with positive denominator (no library);
+  `P0 = P0num / W^m`, `P0_eq_rect`, `0 ≤ P0 ≤ 1`, `Pr[D] + P0 = 1`, `P0_selector_indep`, `DFR(e) ∈ [0,1]`,
+  `denom_pow_pos` (W>0 ⇒ W^m>0), `dfr_den_pos` (b>0 ⇒ 2b^m>0).
+* `Cor7.lean`: `G_split` (G = w(0) + A(X) + C(Y), aggregating duplicate/zero atoms), `coef_eq_T` (trinomial closed form
+  by induction with Pascal's rule), `cor7_printed` (rectangle sum = printed binomial double sum, every m incl. 0,
+  0^0 = 1), `cor7_P0num`, `cor7_P0` (normalised, in `NNQ`); `tcoef_outside`, `thresholds_pos` (scope of the DP).
 
 ## Not formalised (OPEN)
-Binomial form of Cor. 7 (TEST ONLY), the rational P0 value, L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
+L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`
 (contains `sorry`) is superseded and not part of this build.

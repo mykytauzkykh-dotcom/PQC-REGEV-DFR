@@ -2,3 +2,5 @@ $ lake env lean RegressionTestsP0.lean   # TEST ONLY
 (0, 350)
 "guard: 0 mismatches"
 (14, 14, 16)
+(0, 350)
+"guard cor7: 0 mismatches"

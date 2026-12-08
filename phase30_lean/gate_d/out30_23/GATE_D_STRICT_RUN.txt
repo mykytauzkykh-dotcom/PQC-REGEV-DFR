@@ -1,0 +1,17 @@
+$ python3 -I p0_gate_d_strict.py [main acceptance run]
+{
+ "input_sha256": {
+  "expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv": "7131eeed908a652531d4f1af365a9680d31061ae3c6653bfbf42699bcc457f74",
+  "phase30_closure/P0_EXACT_56_CLAUDE.csv": "ea55215ef5aede9297179e83c4eba65f0044fd6f4390b2776685636aa2e4b373",
+  "phase30_closure/third_party/P0_EXACT_56.csv": "aa6958dee53f9fa51ebc172521b4516eac3392ef9f239e2ef30a7be4d2005a13"
+ },
+ "rows": 56,
+ "mB_gt_h_rows": 21,
+ "small_domain_cases": 1215,
+ "oracle_random_cases": 1000,
+ "oracle_seed": 3023,
+ "output_sha256": "357f4195f6f513cbf7cacceeceb8f1b2ccf8f9e277f634338d08f008e4f74583",
+ "seconds": 28.4,
+ "status": "TEST ONLY: PASS"
+}
+EXIT CODE: 0

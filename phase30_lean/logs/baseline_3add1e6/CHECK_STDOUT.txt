@@ -1,0 +1,5 @@
+RESULT: 98 theorems, 98 axiom reports, only {propext, Classical.choice, Quot.sound}; sorryAx: 0
+PROOF CHECK PASS: build, acceptance, axioms (98 theorems)
+TEST ONLY RegressionTests: exit 0, no mismatch
+TEST ONLY RegressionTestsP0: exit 0, no mismatch
+ALL CHECKS PASS

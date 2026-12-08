@@ -1,0 +1,8 @@
+theorem	explicit	public	Phase30Formal.Cor7	Phase30.planted_native	[Lean.ofReduceBool, Lean.trustCompiler]
+theorem	generated	public	Phase30Formal.Bridge	Phase30.allMasksAUDIT FAILURE: non-standard axioms in Phase30.planted_native: [Lean.ofReduceBool, Lean.trustCompiler]
+theorem	generated	private	Phase30Formal.ExactP0	_private.Phase30Formal.ExactP0.0.Phase30.auditHidden	[Lean.ofReduceBool, Lean.trustCompiler]
+theorem	generateAUDIT FAILURE: non-standard axioms in _private.Phase30Formal.ExactP0.0.Phase30.auditHidden: [Lean.ofReduceBool, Lean.trustCompiler]
+theorem	explicit	public	Phase30Formal.Cor7	Phase30.planted_attr	[Lean.ofReduceBool, Lean.trustCompiler]
+theorem	generated	public	Phase30Formal.Bridge	Phase30.allMasks.eAUDIT FAILURE: non-standard axioms in Phase30.planted_attr: [Lean.ofReduceBool, Lean.trustCompiler]
+theorem	generateAUDIT FAILURE: module file not in manifest: Phase30Formal.Extra
+theorem	generateAUDIT FAILURE: module file not in manifest: Phase30Formal.Extra

@@ -6,3 +6,5 @@ import Phase30Formal.Bridge
 import Phase30Formal.InclusionExclusion
 import Phase30Formal.Threshold
 import Phase30Formal.ExactP0
+import Phase30Formal.Rational
+import Phase30Formal.Cor7
