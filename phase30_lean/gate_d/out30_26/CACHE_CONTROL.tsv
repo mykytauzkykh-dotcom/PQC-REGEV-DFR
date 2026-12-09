@@ -1,0 +1,7 @@
+case	expected_exit	expected_marker	observed_exit	observed_marker	verdict	source_sha256	manifest_entry	last_line
+old 30.24 runner, acceptance, python -I	0	True	0	True	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	}
+old 30.24 runner, acceptance, python -I -B	0	True	0	True	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	}
+new runner, acceptance, python -I	0	False	0	False	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	}
+new runner via verified launcher, python -I	0	False	0	False	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	}
+new runner, negative-control mode	3	False	3	False	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	}
+verified launcher without -I (refused)	1	False	1	False	OK	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18	LAUNCHER FAIL: run with python3 -I (isolated mode: no user site, no PYTHON* variables, script dir not trusted)

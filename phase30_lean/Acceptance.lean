@@ -106,6 +106,68 @@ example : h 4 < 3 ∧ f2 4 3 = 1 ∧ stepRHS 4 3 = 2 ∧ f2 4 3 ≠ stepRHS 4 3 
 example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat),
     DFRnum q a b [] = 0 ∧ U q [] = 0 ∧ V q [] = 0 ∧ U q [] < L q ∧ V q [] < Lm q := @T1M_m0
 
+-- Phase 30.26 per-key law (appended; all statements above unchanged)
+example : ∀ (q s : Int), 4 ≤ q → -h q ≤ s → s ≤ h q → (fbit q 0 s = 1 ↔ (Lp0 q ≤ s ∨ s ≤ -Lm0 q)) := @bit0_iff
+example : ∀ (q s : Int), 4 ≤ q → -h q ≤ s → s ≤ h q → (fbit q 1 s = 1 ↔ (Lp1 q ≤ s ∨ s ≤ -Lm1 q)) := @bit1_iff
+example : ∀ (q : Int), 4 ≤ q → min (Lp0 q) (Lp1 q) = L q ∧ min (Lm0 q) (Lm1 q) = Lm q := @bit_thresholds_min
+example : ∀ (q : Int), 4 ≤ q →
+    fbit q 0 (L q) + fbit q 1 (L q) = a2p q ∧ fbit q 0 (-L q) + fbit q 1 (-L q) = a2m q := @bits_at_L
+example : ∀ (q : Int) (a b : Nat) (e : List Int), DFRnum q a b e = DFRbit q 0 a b e + DFRbit q 1 a b e := @DFRnum_eq_bits
+example : ∀ (q : Int) (a b : Nat) (e : List Int),
+    DFRnum q a b e = 0 ↔ max (DFRbit q 0 a b e) (DFRbit q 1 a b e) = 0 := @zero_sets_equal
+example : ∀ (q B : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), (∀ x ∈ e, -B ≤ x ∧ x ≤ B) →
+    e.length * B ≤ h q → (0 < DFRbit q 0 a b e ↔ (Lp0 q ≤ posSum e ∨ Lm0 q ≤ negSum e)) := @DFRbit0_pos_iff
+example : ∀ (q B : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), (∀ x ∈ e, -B ≤ x ∧ x ≤ B) →
+    e.length * B ≤ h q → (0 < DFRbit q 1 a b e ↔ (Lp1 q ≤ posSum e ∨ Lm1 q ≤ negSum e)) := @DFRbit1_pos_iff
+example : ∀ (q B : Int) (e : List Int), (∀ x ∈ e, -B ≤ x ∧ x ≤ B) → e.length * B < L q + Lm q →
+    ¬ (L q ≤ posSum e ∧ Lm q ≤ negSum e) := @branch_disjoint
+example : ∀ (q B : Int), 4 ≤ q → ∀ (a b : Nat) (e : List Int), (∀ x ∈ e, -B ≤ x ∧ x ≤ B) → e.length * B ≤ h q →
+    DFRnum q a b e = a2p q * wmass a b e (fun s => decide (s = L q)) + 2 * wmass a b e (fun s => decide (L q < s))
+      + a2m q * wmass a b e (fun s => decide (s = -L q)) + 2 * wmass a b e (fun s => decide (s < -L q)) := @perkey_fixed
+example : ∀ (q B : Int), 4 ≤ q → ∀ (a b : Nat) (d : List (Nat × Int)) (m : Nat), (∀ p ∈ d, -B ≤ p.2 ∧ p.2 ≤ B) →
+    (m : Int) * B ≤ h q → SymLaw d →
+    sumK (keys d m) (fun k => DFRnum q a b k)
+      = (a2p q + a2m q) * jmass a b d m (fun s => decide (s = L q)) + 4 * jmass a b d m (fun s => decide (L q < s)) :=
+  @perkey_uncond_sym
+example : ∀ (d : List (Nat × Int)), SymLaw d → ∀ (m : Nat) (t : Int),
+    sumK (keys d m) (fun k => if t ≤ negSum k then 1 else 0) = sumK (keys d m) (fun k => if t ≤ posSum k then 1 else 0) :=
+  @exchangeable
+example : ∀ (wn w0 wp m j : Nat),
+    pmass (tern wn w0 wp) m j = if j ≤ m then binom m j * wp ^ j * (wn + w0) ^ (m - j) else 0 := @pmass_tern
+example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (w w0 m : Nat), (m : Int) < L q + Lm q →
+    sumK (keys (tern w w0 w) m) (fun k => if 0 < DFRnum q a b k then 1 else 0)
+      = rsum (m + 1) (fun j => if (L q).toNat ≤ j then binom m j * w ^ j * (w + w0) ^ (m - j) else 0)
+        + rsum (m + 1) (fun j => if (Lm q).toNat ≤ j then binom m j * w ^ j * (w + w0) ^ (m - j) else 0) := @nonzero_ternary
+example : sumK (keys (tern 1 0 1) 4) (fun k => if 0 < DFRnum 8 1 2 k then 1 else 0) = 16
+      ∧ sumK (keys (tern 1 0 1) 4) (fun k => if L 8 ≤ posSum k then 1 else 0) = 11
+      ∧ sumK (keys (tern 1 0 1) 4) (fun k => if Lm 8 ≤ negSum k then 1 else 0) = 11
+      ∧ total (tern 1 0 1) ^ 4 = 16 ∧ L 8 + Lm 8 = 4 := overlap_counterexample_q8
+example : ∀ (a b : Nat), a ≤ b → ∀ (σ : Int), (σ = 1 ∨ σ = -1) → ∀ (e : List Int), Tern e →
+    ∀ j, ((allMasks e.length).map (fun msk => weight a b msk * (if cntU σ e msk = j then 1 else 0))).sum
+      = b ^ (e.count 0) * Hco a b (e.count σ) (e.count (-σ)) j := @cnt_dist
+example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), Tern e →
+    (e.length : Int) ≤ h q → (e.length : Int) < L q + Lm q → L q ≤ (e.count 1 : Int) →
+    DFRnum q a b e = b ^ (e.count 0) * (a2p q * Hco a b (e.count 1) (e.count (-1)) (e.count 1 - (L q).toNat)
+      + 2 * rsum (e.count 1 - (L q).toNat) (Hco a b (e.count 1) (e.count (-1)))) := @propH_pos
+example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), Tern e →
+    (e.length : Int) ≤ h q → (e.length : Int) < L q + Lm q → Lm q ≤ (e.count (-1) : Int) →
+    DFRnum q a b e = b ^ (e.count 0) * (a2m q * Hco a b (e.count (-1)) (e.count 1) (e.count (-1) - (L q).toNat)
+      + 2 * rsum (e.count (-1) - (L q).toNat) (Hco a b (e.count (-1)) (e.count 1))) := @propH_neg
+example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat), 0 < a → a < b → ∀ (e : List Int), Tern e →
+    (e.count 1 : Int) < L q → (e.count (-1) : Int) < Lm q → DFRnum q a b e = 0 := @propH_zero
+example : ∀ (P N j : Nat), Hco 1 2 P N j = binom (P + N) j := @Hco_half
+example : ∀ (q : Int), 4 ≤ q → q % 4 = 2 → ∀ (e : List Int), Tern e →
+    (e.length : Int) ≤ h q → (e.length : Int) < L q + Lm q → L q ≤ (e.count 1 : Int) →
+    DFRnum q 1 2 e = 2 * (2 ^ (e.count 0) * rsum (e.count 1 - (L q).toNat + 1) (fun i => binom (e.length - e.count 0) i)) :=
+  @propH_half_q2_pos
+example : ∀ (q : Int), 4 ≤ q → q % 4 = 2 → ∀ (e : List Int), Tern e →
+    (e.length : Int) ≤ h q → (e.length : Int) < L q + Lm q → Lm q ≤ (e.count (-1) : Int) →
+    DFRnum q 1 2 e = 2 * (2 ^ (e.count 0) * rsum (e.count (-1) - (L q).toNat + 1) (fun i => binom (e.length - e.count 0) i)) :=
+  @propH_half_q2_neg
+example : DFRnum 8 1 2 [1, 1] = 1 ∧ a2p 8 = 1 ∧ L 8 = 2 ∧ h 8 = 4 ∧ Lm 8 = 2
+      ∧ 2 ^ 0 * (a2p 8 * Hco 1 2 2 0 0 + 2 * rsum 0 (Hco 1 2 2 0)) = 1
+      ∧ 2 * (2 ^ 0 * rsum (2 - 2 + 1) (fun i => binom 2 i)) = 2 := propH_counterexample_q8
+
 #print axioms Phase30.cor7_P0
 #print axioms Phase30.P0_eq_rect
 #print axioms Phase30.T1M

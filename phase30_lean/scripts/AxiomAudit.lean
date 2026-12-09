@@ -28,7 +28,8 @@ def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 def libraryModules : List Name :=
   [`Phase30Formal, `Phase30Formal.Defs, `Phase30Formal.Step, `Phase30Formal.Masks, `Phase30Formal.T1M,
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
-   `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge]
+   `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge,
+   `Phase30Formal.PerKey, `Phase30Formal.PropH]
 def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
 def localModules : List Name := libraryModules ++ checkFileModules
 /-- `.lean` files that are not modules of the audited environment. -/
@@ -49,7 +50,14 @@ def mainTheorems : List Name :=
    -- Phase 30.25 semantic bridge
    `Phase30.T1M_any_positive_weights, `Phase30.weight_eq_pow, `Phase30.weight_append, `Phase30.marginal_true,
    `Phase30.marginal_false, `Phase30.regev_noise_identity, `Phase30.f2_eq_regev_failures, `Phase30.dec_congr,
-   `Phase30.L_eq_ceil_half_h, `Phase30.step_form_fails_beyond_h, `Phase30.T1M_m0]
+   `Phase30.L_eq_ceil_half_h, `Phase30.step_form_fails_beyond_h, `Phase30.T1M_m0,
+   -- Phase 30.26 per-key law
+   `Phase30.bit0_iff, `Phase30.bit1_iff, `Phase30.bit_thresholds_min, `Phase30.bits_at_L, `Phase30.DFRnum_eq_bits,
+   `Phase30.zero_sets_equal, `Phase30.DFRbit0_pos_iff, `Phase30.DFRbit1_pos_iff, `Phase30.branch_disjoint,
+   `Phase30.perkey_fixed, `Phase30.perkey_uncond, `Phase30.perkey_uncond_sym, `Phase30.keys_sym, `Phase30.exchangeable,
+   `Phase30.pmass_tern, `Phase30.nonzero_ternary, `Phase30.overlap_counterexample_q8, `Phase30.Hco_N_succ,
+   `Phase30.cnt_dist, `Phase30.maskSum_tern, `Phase30.propH_pos, `Phase30.propH_neg, `Phase30.propH_zero, `Phase30.Hco_half,
+   `Phase30.propH_half_q2_pos, `Phase30.propH_half_q2_neg, `Phase30.propH_counterexample_q8, `Phase30.delta_minus_J]
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"

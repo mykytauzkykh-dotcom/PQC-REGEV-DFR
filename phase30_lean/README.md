@@ -87,7 +87,14 @@ New anchor (SHA-256 of `acceptance/ACCEPTANCE_MANIFEST.sha256`, 39 files):
 `Phase30Formal/SemanticBridge.lean`, `SEMANTIC_BRIDGE_OBLIGATIONS.md`. Recovered 30.22 files:
 `gate_d/third_party_30_22_recovered/` (with `AUDITOR_COMPARISON.md`).
 
+## Phase 30.26: per-key law, prop:bits, prop:H
+New anchor (44 files): `85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e` (older anchors stay valid for
+their own trees). New modules `Phase30Formal/PerKey.lean` (prop:bits, lem:perkey, finite parts of thm:nonzero) and
+`Phase30Formal/PropH.lean` (prop:H with an independently defined coefficient array). Matrix: `PHASE30_26_OBLIGATIONS.md`.
+TEST ONLY enumeration: `gate_d/p2p3_enumeration.py` (results in `gate_d/out30_26/`). Real ρ, the sampler and the
+modular Regev correspondence remain OPEN.
+
 ## Not formalised (OPEN)
-L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
+L2 (size formula), P2 (fixed bit) and P3 [30.26: now CHECKED for rational ρ, see above], T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`
 (contains `sorry`) is superseded and not part of this build.

@@ -9,3 +9,5 @@ import Phase30Formal.ExactP0
 import Phase30Formal.Rational
 import Phase30Formal.Cor7
 import Phase30Formal.SemanticBridge
+import Phase30Formal.PerKey
+import Phase30Formal.PropH

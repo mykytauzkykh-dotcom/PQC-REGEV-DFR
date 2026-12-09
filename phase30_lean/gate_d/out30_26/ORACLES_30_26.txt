@@ -1,0 +1,15 @@
+python 3.13.18
+$ python3 -I -B PHASE30_22_INDEPENDENT_TESTS.py <pristine copy> [.pyc before: 0] [30.22 original (recovered), sha256 488da15dd6ff53689d7e6620376d154f64839f50a6a16451929f50bf994c2200]
+Independent reachable-residue oracle: 1000 seeded random cases, zero mismatches
+EXIT CODE: 0
+seconds 0.6
+
+$ python3 -I -B PHASE30_24_NEW_ORACLE.py <pristine copy> [.pyc before: 0] [30.24 new, sha256 473cca9b5f6ee190dc4ac111f8f5f3400493f49693d767d639b721b10ae71342]
+TEST ONLY: 1000/1000; seed 3024; zero mismatches
+EXIT CODE: 0
+seconds 0.6
+
+$ python3 -I -B semantic_bridge_oracle.py  [.pyc before: 0] [30.25 supplied semantic bridge oracle, sha256 c8ef89ef3c81c6cfb58dc8371493fa9d0c12fc3f30cd50bcd4c559da693b4ca6]
+TEST ONLY: 10000 modular-Regev cases, 2000 arbitrary-positive-weight cases, 1000 Bernoulli cases, 9997 threshold/empty-key cases; all PASS
+EXIT CODE: 0
+seconds 1.1

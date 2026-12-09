@@ -1,0 +1,55 @@
+{
+ "mode": "acceptance",
+ "manifest_sha256": "85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e",
+ "inputs_sha256": {
+  "expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv": "7131eeed908a652531d4f1af365a9680d31061ae3c6653bfbf42699bcc457f74",
+  "phase30_closure/P0_EXACT_56_CLAUDE.csv": "ea55215ef5aede9297179e83c4eba65f0044fd6f4390b2776685636aa2e4b373",
+  "phase30_closure/third_party/P0_EXACT_56.csv": "aa6958dee53f9fa51ebc172521b4516eac3392ef9f239e2ef30a7be4d2005a13",
+  "phase30_lean/gate_d/out/GATE_D_SUMMARY.json": "f4e14102bdcaf32bf11481c470cab924aad8893f8f9f775eb601e4084da15972",
+  "phase30_lean/gate_d/out/P0_EXACT_56_PHASE30_22.csv": "e4b7e46ec6a97da4743df43634f79469a5aae2a7ee0ecd90a1de4a0733f31add",
+  "phase30_lean/gate_d/p0_gate_d_strict.py": "be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18"
+ },
+ "strict_module_loaded_from": "exact verified bytes via compile()/exec (no importlib, no .pyc)",
+ "phase30_22_fields_compared": {
+  "table": [
+   "law",
+   "m",
+   "q",
+   "archived_rho",
+   "L",
+   "L_minus",
+   "W",
+   "B",
+   "scope",
+   "B_le_h",
+   "p0num",
+   "p0den",
+   "p0_reduced",
+   "methodG_equals_methodC",
+   "num_le_den",
+   "equals_phase30_21_claude",
+   "equals_phase30_21_thirdparty",
+   "inside_archived_exact_bounds"
+  ],
+  "summary": [
+   "rows",
+   "methodG_equals_methodC",
+   "equals_phase30_21_claude",
+   "equals_phase30_21_thirdparty",
+   "inside_archived_exact_bounds",
+   "num_le_den",
+   "mB_gt_h_rows",
+   "small_domain_cases",
+   "small_domain_mismatches",
+   "small_domain_examples",
+   "input_sha256",
+   "status"
+  ]
+ },
+ "rows": 56,
+ "mB_gt_h_rows": 21,
+ "small_domain_cases": 1215,
+ "oracle_cases": 1000,
+ "seconds": 49.6,
+ "status": "TEST ONLY: PASS (acceptance mode)"
+}

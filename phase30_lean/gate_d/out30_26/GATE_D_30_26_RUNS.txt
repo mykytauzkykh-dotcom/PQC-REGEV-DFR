@@ -1,0 +1,100 @@
+python 3.13.18; .pyc files in pristine copy before runs: 0
+
+launch_gate_d.py sha256 2b170033803e049fb597597ba7ced22dbd930deabe7a7428bfd24d5b1ac58395
+p0_gate_d_accept.py sha256 81a963d8c41ec8d6d79d6ba1449863cc41db972128601cdacca961b8a231ed71
+
+$ python3 -I launch_gate_d.py --root <pristine 30.26 copy> --out <copy>/phase30_lean/gate_d/out30_26_accept --manifest-sha256 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e
+launcher: manifest 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e OK; runner sha256 81a963d8c41ec8d6d79d6ba1449863cc41db972128601cdacca961b8a231ed71 OK; executing verified bytes
+{
+ "mode": "acceptance",
+ "manifest_sha256": "85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e",
+ "inputs_sha256": {
+  "expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv": "7131eeed908a652531d4f1af365a9680d31061ae3c6653bfbf42699bcc457f74",
+  "phase30_closure/P0_EXACT_56_CLAUDE.csv": "ea55215ef5aede9297179e83c4eba65f0044fd6f4390b2776685636aa2e4b373",
+  "phase30_closure/third_party/P0_EXACT_56.csv": "aa6958dee53f9fa51ebc172521b4516eac3392ef9f239e2ef30a7be4d2005a13",
+  "phase30_lean/gate_d/out/GATE_D_SUMMARY.json": "f4e14102bdcaf32bf11481c470cab924aad8893f8f9f775eb601e4084da15972",
+  "phase30_lean/gate_d/out/P0_EXACT_56_PHASE30_22.csv": "e4b7e46ec6a97da4743df43634f79469a5aae2a7ee0ecd90a1de4a0733f31add",
+  "phase30_lean/gate_d/p0_gate_d_strict.py": "be002f5bdecb02d716edfa42763889a2c0f61197d98bedc126f65a4ad546ec18"
+ },
+ "strict_module_loaded_from": "exact verified bytes via compile()/exec (no importlib, no .pyc)",
+ "phase30_22_fields_compared": {
+  "table": [
+   "law",
+   "m",
+   "q",
+   "archived_rho",
+   "L",
+   "L_minus",
+   "W",
+   "B",
+   "scope",
+   "B_le_h",
+   "p0num",
+   "p0den",
+   "p0_reduced",
+   "methodG_equals_methodC",
+   "num_le_den",
+   "equals_phase30_21_claude",
+   "equals_phase30_21_thirdparty",
+   "inside_archived_exact_bounds"
+  ],
+  "summary": [
+   "rows",
+   "methodG_equals_methodC",
+   "equals_phase30_21_claude",
+   "equals_phase30_21_thirdparty",
+   "inside_archived_exact_bounds",
+   "num_le_den",
+   "mB_gt_h_rows",
+   "small_domain_cases",
+   "small_domain_mismatches",
+   "small_domain_examples",
+   "input_sha256",
+   "status"
+  ]
+ },
+ "rows": 56,
+ "mB_gt_h_rows": 21,
+ "small_domain_cases": 1215,
+ "oracle_cases": 1000,
+ "seconds": 49.6,
+ "status": "TEST ONLY: PASS (acceptance mode)"
+}
+EXIT CODE: 0
+seconds 50.0
+
+$ python3 -I negative_controls_gate_d.py <pristine 30.26 copy> 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e GATE_D_NEGATIVE_CONTROLS.tsv
+G0 unmodified	new acceptance	0	0	OK	 "status": "TEST ONLY: PASS (acceptance mode)"
+G0 unmodified	old strict (30.23)	0	0	OK	}
+G0b unmodified	new negative-control mode	3	3	OK	 "status": "NEGATIVE-CONTROL MODE: completed without failure; this is NOT an acceptance result"
+G1 coordinated: 30.21 table bytes changed + 30.22 summary hash updated	old strict (30.23)	0	0	OK	}
+G1 coordinated: same	new acceptance	nonzero	1	OK	GATE D FAIL: provenance: phase30_closure/P0_EXACT_56_CLAUDE.csv differs from the manifest
+G2 30.22 table: non-compared field flipped	old strict (30.23)	0	0	OK	}
+G2 same	new acceptance	nonzero	1	OK	GATE D FAIL: provenance: phase30_lean/gate_d/out/P0_EXACT_56_PHASE30_22.csv differs from the manifest
+G2 same	new negative-control mode (field check alone)	1	1	OK	GATE D FAIL: ('CBD(1)', 64, 206): 30.22 table field B_le_h = 'False' != recomputed 'True'
+G3 30.21 table bytes changed + env GATE_D_NEGATIVE_CONTROL_SKIP_HASH=1	old strict (30.23)	0	0	OK	}
+G3 same env switch	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode refuses environment switches ['GATE_D_NEGATIVE_CONTROL_SKIP_HASH']
+G4 env switch on unmodified inputs	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode refuses environment switches ['GATE_D_NEGATIVE_CONTROL_SKIP_HASH']
+G5 no manifest hash	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode needs --manifest-sha256 (published out of band)
+G5b wrong manifest hash	new acceptance	nonzero	1	OK	GATE D FAIL: manifest sha256 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e != expected 0000000000000000000000000000000000000000000000000000000000000000
+G6 coordinated: third-party value + manifest line updated, published hash kept	new acceptance	nonzero	1	OK	GATE D FAIL: manifest sha256 67a02127dc8807bf13abc6a541c8c5c5d3b3eb2121723cd9d13a0dca210ca5cc != expected 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e
+G6b same, attacker also replaces the published hash: still caught by the value check	new acceptance	nonzero	1	OK	GATE D FAIL: ('CBD(1)', 64, 130): differs from third-party table
+G7 duplicate archive key	new negative-control mode	1	1	OK	GATE D FAIL: duplicate key in expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv
+G8 invalid archived bound	new negative-control mode	1	1	OK	GATE D FAIL: ('CBD(1)', 64, 130): invalid archived bounds
+G9 missing key in third-party table	new negative-control mode	1	1	OK	GATE D FAIL: key set of third party table differs from the archive
+G10 30.22 summary field changed	new negative-control mode	1	1	OK	GATE D FAIL: 30.22 summary field rows = 55 != recomputed 56
+G11 negative-control mode given a manifest hash	new negative-control mode	1	1	OK	GATE D FAIL: negative-control mode does not take a manifest hash
+GATE D NEGATIVE CONTROLS: all as expected
+EXIT CODE: 0
+seconds 236.8
+
+$ python3 -I cache_control.py <1983309 tree> 0e9d4c78992aed88a14f0aeec6ac84913357399b10f177ed99c4f3b1fe309162 <30.26 copy> 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e CACHE_CONTROL.tsv
+old 30.24 runner, acceptance, python -I	0	True	0	True	OK | src==manifest: True
+old 30.24 runner, acceptance, python -I -B	0	True	0	True	OK | src==manifest: True
+new runner, acceptance, python -I	0	False	0	False	OK | src==manifest: True
+new runner via verified launcher, python -I	0	False	0	False	OK | src==manifest: True
+new runner, negative-control mode	3	False	3	False	OK | src==manifest: True
+verified launcher without -I (refused)	1	False	1	False	OK | src==manifest: True
+CACHE CONTROL: all as expected
+EXIT CODE: 0
+seconds 152.2

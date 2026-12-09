@@ -1,0 +1,2 @@
+manifest 85ed54f72ceb490e0f7dbee52497813685ee489fae1f5cca5d56393813dce60e: 44 files OK
+CHECK FAILED: wrong Lean: Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 0000000000aa, Release)

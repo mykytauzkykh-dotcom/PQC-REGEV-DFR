@@ -114,6 +114,40 @@ example : ∀ (q : Int) (s : List Int) (rows : List (List Int × Int)) (r : List
     regevV q s rows r μ = maskSum (rows.map (fun p => dot p.1 s + p.2)) r + μ * h q := fun _ _ _ _ _ => rfl
 example : ∀ (q : Int) (n : Nat) (s : List Int) (rows : List (List Int × Int)) (r : List Bool) (μ : Int),
     regevD q n s rows r μ = regevV q s rows r μ - dot (regevU n rows r) s := fun _ _ _ _ _ _ => rfl
+-- Phase 30.26 per-key objects (new definitions; baseline definitions above unchanged)
+example : ∀ (q μ s : Int), fbit q μ s = if dec q (s + μ * h q) ≠ μ then 1 else 0 := fun _ _ _ => rfl
+example : ∀ q : Int, cc q = q - h q := fun _ => rfl
+example : ∀ q : Int, Lp0 q = L q := fun _ => rfl
+example : ∀ q : Int, Lm0 q = (cc q + 1) / 2 := fun _ => rfl
+example : ∀ q : Int, Lp1 q = cc q / 2 + 1 := fun _ => rfl
+example : ∀ q : Int, Lm1 q = h q / 2 + 1 := fun _ => rfl
+example : ∀ (q μ : Int) (a b : Nat) (e : List Int),
+    DFRbit q μ a b e = ((allMasks e.length).map (fun msk => weight a b msk * fbit q μ (maskSum e msk))).sum := fun _ _ _ _ _ => rfl
+example : ∀ (a b : Nat) (e : List Int) (P : Int → Bool),
+    wmass a b e P = ((allMasks e.length).map (fun msk => weight a b msk * (if P (maskSum e msk) then 1 else 0))).sum :=
+  fun _ _ _ _ => rfl
+example : ∀ k : List Int, negList k = k.map (fun x => -x) := fun _ => rfl
+example : ∀ d : List (Nat × Int), SymLaw d =
+    ∀ G : Int → Nat, (d.map (fun p => p.1 * G p.2)).sum = (d.map (fun p => p.1 * G (-p.2))).sum := fun _ => rfl
+example : ∀ (a b : Nat) (d : List (Nat × Int)) (m : Nat) (P : Int → Bool),
+    jmass a b d m P = sumK (keys d m) (fun k => wmass a b k P) := fun _ _ _ _ _ => rfl
+example : ∀ (wn w0 wp : Nat), tern wn w0 wp = [(wn, -1), (w0, 0), (wp, 1)] := fun _ _ _ => rfl
+example : ∀ (d : List (Nat × Int)) (m j : Nat), pmass d m j = sumK (keys d m) (fun k => if posSum k = j then 1 else 0) :=
+  fun _ _ _ => rfl
+example : ∀ (a b j : Nat), H0 a b 0 j = if j = 0 then 1 else 0 := fun _ _ _ => rfl
+example : ∀ (a b N j : Nat), H0 a b (N + 1) j = (b - a) * H0 a b N j + a * (if j = 0 then 0 else H0 a b N (j - 1)) :=
+  fun _ _ _ _ => rfl
+example : ∀ (a b N j : Nat), Hco a b 0 N j = H0 a b N j := fun _ _ _ _ => rfl
+example : ∀ (a b P N j : Nat), Hco a b (P + 1) N j = a * Hco a b P N j + (b - a) * (if j = 0 then 0 else Hco a b P N (j - 1)) :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (σ x : Int) (t : Bool), cval σ x t = (if x = σ ∧ t = false then 1 else 0) + (if x = -σ ∧ t = true then 1 else 0) :=
+  fun _ _ _ => rfl
+example : ∀ (σ x : Int) (xs : List Int) (t : Bool) (ts : List Bool), cntU σ (x :: xs) (t :: ts) = cval σ x t + cntU σ xs ts :=
+  fun _ _ _ _ _ => rfl
+example : ∀ e : List Int, Tern e = ∀ x ∈ e, x = -1 ∨ x = 0 ∨ x = 1 := fun _ => rfl
+-- prop:bits thresholds for each residue class (q = 8, 9, 10, 11)
+example : (Lp0 8, Lm0 8, Lp1 8, Lm1 8) = (2, 2, 3, 3) ∧ (Lp0 9, Lm0 9, Lp1 9, Lm1 9) = (2, 3, 3, 3)
+    ∧ (Lp0 10, Lm0 10, Lp1 10, Lm1 10) = (3, 3, 3, 3) ∧ (Lp0 11, Lm0 11, Lp1 11, Lm1 11) = (3, 3, 4, 3) := by decide
 -- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
 example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
 example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide

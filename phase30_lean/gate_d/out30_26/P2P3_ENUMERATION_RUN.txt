@@ -1,0 +1,35 @@
+script sha256 33706f63aa33fa238d87832952688d3c1ecbb4b96b38bf98e1bd0023fd5a3e40; python 3.13.18
+$ python3 -I -B p2p3_enumeration.py out30_26/P2P3_ENUMERATION.json
+{
+ "status": "TEST ONLY",
+ "checks": {
+  "A bit threshold": 160786,
+  "A minima": 397,
+  "A endpoints": 397,
+  "B fixed bit 0": 31114,
+  "B fixed bit 1": 31114,
+  "B message-averaged": 31114,
+  "B zero sets": 31114,
+  "B perkey identity": 31114,
+  "C disjointness": 12237,
+  "D propH": 296093,
+  "E zero branch": 41718,
+  "E printed formula (-)": 663,
+  "E printed formula (+)": 663,
+  "F ternary Pr[D]": 636,
+  "F q=1 mod 4: 2Pr[Bin>=L] differs (remark ii)": 60,
+  "G q=8 m=4 overlap": 1,
+  "G q=8 m=2 alpha=1/2": 1
+ },
+ "failures": [],
+ "n_failures": 0,
+ "negative_controls_detections": {
+  "NC1 swapped endpoint weights alpha+ <-> alpha-": 890,
+  "NC2 threshold shifted L -> L+1": 1568,
+  "NC3 bit-1 threshold shifted L1+ -> L1+ - 1": 37,
+  "NC4 unweighted printed formula at q=8": 1
+ },
+ "all_negative_controls_detected": true
+}
+EXIT CODE: 0
+seconds 395.6

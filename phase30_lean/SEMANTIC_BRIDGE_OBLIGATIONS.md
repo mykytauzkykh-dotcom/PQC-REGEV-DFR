@@ -20,3 +20,20 @@ understanding or about human validation.
 * No claim that the Lean model equals the manuscript's scheme: SB3(i), SPEC_COMPARISON_REV3.md and human review (H0–H5,
   C08) remain the anchors.
 * No journal submission, publication readiness, novelty or security claim.
+
+## [30.26] SB1: ordinary (paper) proof for real ρ — recorded separately, NOT a Lean theorem
+
+Claim. For real ρ ∈ (0,1), fixed key e and DFR(e) = Σ_I ρ^{|I|}(1−ρ)^{m−|I|} f(S_I): DFR(e) > 0 ⇔ some selection I has f(S_I) > 0;
+and every identity of PerKey.lean / PropH.lean holds with ρ in place of a/b.
+
+Proof sketch (AI-written, unreviewed). (1) Each weight ρ^{|I|}(1−ρ)^{m−|I|} is a product of positive reals, hence > 0; f ≥ 0, so a finite sum of
+nonnegative terms is 0 iff every term is 0. The combinatorial side is `T1M_any_positive_weights` and the fixed-bit criteria of PerKey.lean.
+(2) The identities proved in Lean are polynomial identities in a, b with b > 0 after dividing by b^m: both sides are polynomials in
+ρ = a/b of degree ≤ m (the Lean Nat statements fix them at the infinitely many rational points a/b ∈ (0,1)), and two real polynomials that agree on
+infinitely many points are equal; so the identity holds for every real ρ. Step (2) is the standard polynomial-identity argument; it is not
+formalised (no Mathlib, no ℝ).
+
+Status: P26-R1 remains OPEN in Lean. An isolated, pinned Mathlib prototype (separate lake project, not a dependency of phase30_lean) could
+formalise (1)–(2); it is proposed only and was NOT added.
+
+The modular Regev correspondence on well-formed dimensions (SB3(i)) and the sampler modelling (SB2) remain separate OPEN obligations.
