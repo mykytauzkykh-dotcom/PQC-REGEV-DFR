@@ -29,7 +29,8 @@ def libraryModules : List Name :=
   [`Phase30Formal, `Phase30Formal.Defs, `Phase30Formal.Step, `Phase30Formal.Masks, `Phase30Formal.T1M,
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
    `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge,
-   `Phase30Formal.PerKey, `Phase30Formal.PropH, `Phase30Formal.CountLaw, `Phase30Formal.CondLaw, `Phase30Formal.CondMean]
+   `Phase30Formal.PerKey, `Phase30Formal.PropH, `Phase30Formal.CountLaw, `Phase30Formal.CondLaw, `Phase30Formal.CondMean,
+   `Phase30Formal.Moments, `Phase30Formal.GeneralB]
 def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
 def localModules : List Name := libraryModules ++ checkFileModules
 /-- `.lean` files that are not modules of the audited environment. -/
@@ -70,7 +71,17 @@ def mainTheorems : List Name :=
    `Phase30.MD_sum, `Phase30.key_PL1_big, `Phase30.T2c, `Phase30.T2_tv_eventually, `Phase30.J_thin, `Phase30.J_point, `Phase30.trterm_zero,
    `Phase30.J_gt, `Phase30.EN_pushforward, `Phase30.T3_exact, `Phase30.trterm_ratio, `Phase30.finite_a, `Phase30.tau_step,
    `Phase30.tau_tail, `Phase30.tau_kappa, `Phase30.EW_closed, `Phase30.V0_split, `Phase30.R_gt_one, `Phase30.ratio_pow,
-   `Phase30.cbd1_half, `Phase30.finite_b, `Phase30.finite_c]
+   `Phase30.cbd1_half, `Phase30.finite_b, `Phase30.finite_c,
+   -- Phase 30.28 T4/T5 finite
+   `Phase30.binom_fct, `Phase30.tri_fct, `Phase30.rising_binom, `Phase30.fct_binom_le, `Phase30.H0_explicit, `Phase30.Hco_explicit,
+   `Phase30.Hco_factor, `Phase30.class_pos, `Phase30.class_pos_lb, `Phase30.class_neg0, `Phase30.mom_pushforward, `Phase30.MomN_eq_MomD,
+   `Phase30.scaling_identity, `Phase30.momG_ref, `Phase30.mom_Delta0, `Phase30.ref_moment, `Phase30.binom_mono_le, `Phase30.H0_partial_le,
+   `Phase30.class_pos_ub, `Phase30.deficit_ge_one, `Phase30.deficit_eq_one_iff, `Phase30.posSum_add_defi, `Phase30.t_le_defi, `Phase30.posD_iff,
+   `Phase30.D_iff_budget, `Phase30.a2_le, `Phase30.a2_eq_iff, `Phase30.a2_counterexample, `Phase30.expo_le, `Phase30.expo_lt_max_iff,
+   `Phase30.expo_crit_max_iff, `Phase30.expo_super_max_iff, `Phase30.expo_mirror_lt, `Phase30.pascal_sum, `Phase30.selSum_block, `Phase30.f2_split,
+   `Phase30.DFRnum_split, `Phase30.DFRneg_zero, `Phase30.nonB_len, `Phase30.DFRpos_decomp, `Phase30.defi_nonB, `Phase30.gk_vanish,
+   `Phase30.gk_vanish0, `Phase30.gk_top_pos, `Phase30.gk_top_pos0, `Phase30.dominant_exact, `Phase30.pattern_mass, `Phase30.all_value_mass,
+   `Phase30.gk_allBm1, `Phase30.dominant_mass]
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"

@@ -1,0 +1,8 @@
+manifest b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0: 55 files OK
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)
+TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
+ALL CHECKS PASS
+
+real	1m55.764s
+user	1m51.005s
+sys	0m2.832s

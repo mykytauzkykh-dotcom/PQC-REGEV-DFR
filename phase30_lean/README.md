@@ -99,6 +99,11 @@ New modules `Phase30Formal/CountLaw.lean`, `CondLaw.lean`, `CondMean.lean`; anch
 `PHASE30_27_OBLIGATIONS.md`; ordinary asymptotic proofs and Mathlib assessment: `PHASE30_27_ASYMPTOTICS.md`.
 TEST ONLY: `gate_d/t2t3_enumeration.py`, supplied `gate_d/third_party_30_26/phase26_independent_oracle.py`.
 
+## Phase 30.28: T4/T5 finite cores
+New modules `Phase30Formal/Moments.lean` (T4) and `Phase30Formal/GeneralB.lean` (T5/P5'); anchor `b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0` (55 files).
+Matrix: `PHASE30_28_OBLIGATIONS.md`; ordinary proofs of the real-exponent/limit parts: `PHASE30_28_ORDINARY_PROOFS.md`.
+TEST ONLY: `gate_d/t4t5_enumeration.py`, supplied `gate_d/third_party_30_27/phase27_independent_oracle.py`.
+
 ## Not formalised (OPEN)
 L2 (size formula), P2 (fixed bit) and P3 [30.26: now CHECKED for rational ρ, see above], T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`

@@ -1,0 +1,21 @@
+control	runner	expected_exit	observed_exit	verdict	message
+G0 unmodified	new acceptance	0	0	OK	 "status": "TEST ONLY: PASS (acceptance mode)"
+G0 unmodified	old strict (30.23)	0	0	OK	}
+G0b unmodified	new negative-control mode	3	3	OK	 "status": "NEGATIVE-CONTROL MODE: completed without failure; this is NOT an acceptance result"
+G1 coordinated: 30.21 table bytes changed + 30.22 summary hash updated	old strict (30.23)	0	0	OK	}
+G1 coordinated: same	new acceptance	nonzero	1	OK	GATE D FAIL: provenance: phase30_closure/P0_EXACT_56_CLAUDE.csv differs from the manifest
+G2 30.22 table: non-compared field flipped	old strict (30.23)	0	0	OK	}
+G2 same	new acceptance	nonzero	1	OK	GATE D FAIL: provenance: phase30_lean/gate_d/out/P0_EXACT_56_PHASE30_22.csv differs from the manifest
+G2 same	new negative-control mode (field check alone)	1	1	OK	GATE D FAIL: ('CBD(1)', 64, 206): 30.22 table field B_le_h = 'False' != recomputed 'True'
+G3 30.21 table bytes changed + env GATE_D_NEGATIVE_CONTROL_SKIP_HASH=1	old strict (30.23)	0	0	OK	}
+G3 same env switch	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode refuses environment switches ['GATE_D_NEGATIVE_CONTROL_SKIP_HASH']
+G4 env switch on unmodified inputs	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode refuses environment switches ['GATE_D_NEGATIVE_CONTROL_SKIP_HASH']
+G5 no manifest hash	new acceptance	nonzero	1	OK	GATE D FAIL: acceptance mode needs --manifest-sha256 (published out of band)
+G5b wrong manifest hash	new acceptance	nonzero	1	OK	GATE D FAIL: manifest sha256 b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0 != expected 0000000000000000000000000000000000000000000000000000000000000000
+G6 coordinated: third-party value + manifest line updated, published hash kept	new acceptance	nonzero	1	OK	GATE D FAIL: manifest sha256 36ec0001b2f654d149493c3391c79c6c961b0df04a7ee0f143bfb819612c10fd != expected b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0
+G6b same, attacker also replaces the published hash: still caught by the value check	new acceptance	nonzero	1	OK	GATE D FAIL: ('CBD(1)', 64, 130): differs from third-party table
+G7 duplicate archive key	new negative-control mode	1	1	OK	GATE D FAIL: duplicate key in expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv
+G8 invalid archived bound	new negative-control mode	1	1	OK	GATE D FAIL: ('CBD(1)', 64, 130): invalid archived bounds
+G9 missing key in third-party table	new negative-control mode	1	1	OK	GATE D FAIL: key set of third party table differs from the archive
+G10 30.22 summary field changed	new negative-control mode	1	1	OK	GATE D FAIL: 30.22 summary field rows = 55 != recomputed 56
+G11 negative-control mode given a manifest hash	new negative-control mode	1	1	OK	GATE D FAIL: negative-control mode does not take a manifest hash

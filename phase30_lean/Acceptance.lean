@@ -242,6 +242,59 @@ example : V0w 1 2 1 2 = 2 * (1 + 2) ∧ 1 * (2 - 1) + 2 * 2 = 5 := cbd1_half
 example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), gP wa w0 m (L q).toNat 0 ≤ sumK (KT wa w0 m) (fun k => if (L q).toNat ≤ k.count 1 then 1 else 0) ∧ sumK (KT wa w0 m) (fun k => if (L q).toNat ≤ k.count 1 then 1 else 0) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ gP wa w0 m (L q).toNat 0 * (((L q).toNat + 1) * (wa + w0)) ∧ sig q * gP wa w0 m (L q).toNat 0 ≤ ZD q r s wa w0 m ∧ ZD q r s wa w0 m * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ sig q * gP wa w0 m (L q).toNat 0 * (((L q).toNat + 1) * (wa + w0) + (m - (L q).toNat) * wa) := @finite_b
 example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (hε' : (m - (L q).toNat) * (r * wa) ≤ ((L q).toNat + 1) * V0w r s wa w0), r ^ (L q).toNat * ZD q r s wa w0 m * (a2p q + a2m q) * V0w r s wa w0 ^ (m - (L q).toNat) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ EN q r s wa w0 m * sig q * (wa + w0) ^ (m - (L q).toNat) * (((L q).toNat + 1) * (wa + w0) + (m - (L q).toNat) * wa) ∧ EN q r s wa w0 m * sig q * (wa + w0) ^ (m - (L q).toNat) * (((L q).toNat + 1) * V0w r s wa w0 - (m - (L q).toNat) * (r * wa)) * (((L q).toNat + 1) * V0w r s wa w0 ^ 2 - (m - (L q).toNat) ^ 2 * (r * wa) ^ 2) ≤ r ^ (L q).toNat * ZD q r s wa w0 m * (a2p q + a2m q) * V0w r s wa w0 ^ (m - (L q).toNat) * (((L q).toNat + 1) * V0w r s wa w0 + 3 * ((m - (L q).toNat) * (r * wa))) * (((L q).toNat + 1) * V0w r s wa w0 ^ 2) := @finite_c
 
+-- Phase 30.28 Moments (appended; all statements above unchanged)
+example : ∀ (n : Nat), ∀ k, k ≤ n → binom n k * fct k * fct (n - k) = fct n := @Phase30.binom_fct
+example : ∀ (m A B : Nat) (h : A + B ≤ m), tri m A B * (fct A * fct B * fct (m - A - B)) = fct m := @Phase30.tri_fct
+example : ∀ (L i : Nat), fct i * binom (L + i) i = rising L i := @Phase30.rising_binom
+example : ∀ (n : Nat), ∀ x, fct x * binom n x ≤ n ^ x := @Phase30.fct_binom_le
+example : ∀ (a b : Nat) (N : Nat), ∀ j, H0 a b N j = binom N j * a ^ j * (b - a) ^ (N - j) := @Phase30.H0_explicit
+example : ∀ (a b N : Nat) (P : Nat), ∀ j, Hco a b P N j = rsum (j + 1) (fun y => H0 a b N y * HP a b P (j - y)) := @Phase30.Hco_explicit
+example : ∀ (r s n L' i' j : Nat) (hj : j ≤ i'), Hco r s (L' + i') n j = r ^ L' * rsum (j + 1) (fun y => tm r s n (L' + i') i' j y) := @Phase30.Hco_factor
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (i : Nat) (hP : e.count 1 = (L q).toNat + i), DFRnum q r s e = r ^ (L q).toNat * (s ^ e.count 0 * (a2p q * ((s - r) ^ (i + e.count (-1)) * binom ((L q).toNat + i) i) + RemP q r s (e.count (-1)) ((L q).toNat + i) i)) ∧ RemP q r s (e.count (-1)) ((L q).toNat + i) i ≤ ((L q).toNat + i) ^ (i - 1) * KP q r s (e.count (-1)) i := @Phase30.class_pos
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (i : Nat) (hP : e.count 1 = (L q).toNat + i), r ^ (L q).toNat * s ^ e.count 0 * (a2p q * ((s - r) ^ (i + e.count (-1)) * binom ((L q).toNat + i) i)) ≤ DFRnum q r s e := @Phase30.class_pos_lb
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (ha : a2m q = 0) (e : List Int) (he : Tern e) (hl : e.length = m) (i : Nat) (hi : 1 ≤ i) (hN : e.count (-1) = (L q).toNat + i), DFRnum q r s e = r ^ ((L q).toNat + 1) * (s ^ e.count 0 * (2 * ((s - r) ^ ((i - 1) + e.count 1) * binom ((L q).toNat + i) (i - 1)) + RemN r s (e.count 1) ((L q).toNat + i) (i - 1))) ∧ RemN r s (e.count 1) ((L q).toNat + i) (i - 1) ≤ ((L q).toNat + i) ^ (i - 2) * KN r s (e.count 1) (i - 1) := @Phase30.class_neg0
+example : ∀ (q : Int) (r s wa w0 m j : Nat) (hrs : r ≤ s), MomD q r s wa w0 m j = rsum (2 * s ^ m + 1) (fun v => v ^ j * MD q r s wa w0 m v) := @Phase30.mom_pushforward
+example : ∀ (q : Int) (r s wa w0 m j : Nat) (hj : 1 ≤ j), MomN q r s wa w0 m j = MomD q r s wa w0 m j := @Phase30.MomN_eq_MomD
+example : ∀ (q : Int) (r s wa w0 Lq Δ j : Nat) (hj : 1 ≤ j), MomN q r s wa w0 (Lq + Δ) j * ((s ^ Lq) ^ j * (total (tern wa w0 wa)) ^ (Lq + Δ) * ((2 * s ^ Δ * r ^ Lq) ^ j * ZD q r s wa w0 (Lq + Δ))) = (r ^ Lq) ^ j * ZD q r s wa w0 (Lq + Δ) * MomD q r s wa w0 (Lq + Δ) j * ((2 * s ^ (Lq + Δ)) ^ j * (total (tern wa w0 wa)) ^ (Lq + Δ)) := @Phase30.scaling_identity
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (j V : Nat), rsum (V + 1) (fun v => v ^ j * MG q r s wa w0 m v) * ZR q wa w0 (m - (L q).toNat) = rsum (V + 1) (fun v => v ^ j * RW q r s wa w0 (m - (L q).toNat) v) * ZG q wa w0 m := @Phase30.momG_ref
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (h0 : m = (L q).toNat) (j : Nat), MomD q r s wa w0 m j * ZR q wa w0 (m - (L q).toNat) = rsum (2 * s ^ m + 1) (fun v => v ^ j * RW q r s wa w0 (m - (L q).toNat) v) * ZD q r s wa w0 m := @Phase30.mom_Delta0
+example : ∀ (q : Int) (r s wa w0 Δ V j : Nat) (hrs : r ≤ s) (hV : 2 * s ^ Δ * r ^ (L q).toNat ≤ V), rsum (V + 1) (fun v => v ^ j * RW q r s wa w0 Δ v) = (a2p q ^ j + (if 0 < a2m q then a2m q ^ j else 0)) * (r ^ (L q).toNat) ^ j * (wa * (s - r) ^ j + w0 * s ^ j) ^ Δ := @Phase30.ref_moment
+example : ∀ (P i : Nat) (h : 2 * i ≤ P), ∀ x, x ≤ i → binom P x ≤ binom P i := @Phase30.binom_mono_le
+example : ∀ (r s n j : Nat) (hrs : r ≤ s), rsum (j + 1) (H0 r s n) ≤ s ^ n := @Phase30.H0_partial_le
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (i : Nat) (hP : e.count 1 = (L q).toNat + i), DFRnum q r s e ≤ 2 * (i + 1) * binom ((L q).toNat + i) i * r ^ (L q).toNat * s ^ (m - (L q).toNat) := @Phase30.class_pos_ub
+-- Phase 30.28 GeneralB (appended; all statements above unchanged)
+example : ∀ (B x : Int) (hB : 2 ≤ B) (hx : -B ≤ x ∧ x ≤ B) (hne : x ≠ B), 1 ≤ B - max x 0 := @Phase30.deficit_ge_one
+example : ∀ (B x : Int) (hB : 2 ≤ B) (_hx : -B ≤ x ∧ x ≤ B) (_hne : x ≠ B), B - max x 0 = 1 ↔ x = B - 1 := @Phase30.deficit_eq_one_iff
+example : ∀ (B : Int) (k : List Int), posSum k + defi B k = (k.length : Int) * B := @Phase30.posSum_add_defi
+example : ∀ (B : Int) (hB : 2 ≤ B) (k : List Int) (hk : ∀ x ∈ k, -B ≤ x ∧ x ≤ B), ((nonB B k).length : Int) ≤ defi B k := @Phase30.t_le_defi
+example : ∀ (q B Δ : Int) (e : List Int) (hm : (e.length : Int) * B = L q + Δ), L q ≤ posSum e ↔ defi B e ≤ Δ := @Phase30.posD_iff
+example : ∀ (q B Δ : Int) (hq : 4 ≤ q) (hBh : B ≤ h q) (r s : Nat) (hr : 0 < r) (hrs : r < s) (e : List Int) (he : ∀ x ∈ e, -B ≤ x ∧ x ≤ B) (hm : (e.length : Int) * B = L q + Δ), 0 < DFRnum q r s e ↔ (defi B e ≤ Δ ∨ defi B (negList e) + (Lm q - L q) ≤ Δ) := @Phase30.D_iff_budget
+example : ∀ (B d u : Nat) (h : u ≤ d), (d - u) / B ≤ d / B := @Phase30.a2_le
+example : ∀ (B d u : Nat) (hB : 0 < B) (h : u ≤ d), (d - u) / B = d / B ↔ u ≤ d % B := @Phase30.a2_eq_iff
+example : (nonB 2 [0]).length = 1 ∧ defi 2 [0] = 2 ∧ (1 - 1) / 2 = 1 / 2 ∧ (2 - 2) / 2 = (2 - 1) / 2 := Phase30.a2_counterexample
+example : ∀ (B Δ j t δ : Nat) (_hB : 0 < B) (htd : t ≤ δ) (hdΔ : δ ≤ Δ), expo B Δ j t δ ≤ Δ + (j - B) * (Δ / B) := @Phase30.expo_le
+example : ∀ (B Δ j t δ : Nat) (hjB : j < B) (htd : t ≤ δ) (hdΔ : δ ≤ Δ), expo B Δ j t δ ≤ Δ ∧ (expo B Δ j t δ = Δ ↔ t = Δ) := @Phase30.expo_lt_max_iff
+example : ∀ (B Δ t δ : Nat) (_hB : 0 < B) (htd : t ≤ δ) (hdΔ : δ ≤ Δ), expo B Δ B t δ ≤ Δ ∧ (expo B Δ B t δ = Δ ↔ (δ = t ∧ (Δ - t) % B = 0)) := @Phase30.expo_crit_max_iff
+example : ∀ (B Δ j t δ : Nat) (hB : 0 < B) (hjB : B < j) (htd : t ≤ δ) (hdΔ : δ ≤ Δ), expo B Δ j t δ ≤ Δ + (j - B) * (Δ / B) ∧ (expo B Δ j t δ = Δ + (j - B) * (Δ / B) ↔ (δ = t ∧ t = Δ - B * (Δ / B))) := @Phase30.expo_super_max_iff
+example : ∀ (B Δ j t δ : Nat) (hB : 0 < B) (htd : t ≤ δ) (hdΔ : δ + 1 ≤ Δ), expo B (Δ - 1) j t δ < Δ + (j - B) * (Δ / B) := @Phase30.expo_mirror_lt
+example : ∀ (a b c : Nat) (F : Nat → Nat), rsum (c + 2) (fun K => binom (c + 1) K * a ^ (c + 1 - K) * b ^ K * F (c + 1 - K)) = a * rsum (c + 1) (fun K => binom c K * a ^ (c - K) * b ^ K * F (c + 1 - K)) + b * rsum (c + 1) (fun K => binom c K * a ^ (c - K) * b ^ K * F (c - K)) := @Phase30.pascal_sum
+example : ∀ (r s : Nat) (v : Int) (k : List Int), ∀ G : Int → Nat, selSum r s k G = rsum (k.count v + 1) (fun K => binom (k.count v) K * r ^ (k.count v - K) * (s - r) ^ K * selSum r s (k.filter (fun x => x != v)) (fun y => G (v * ((k.count v - K : Nat) : Int) + y))) := @Phase30.selSum_block
+example : ∀ (q s0 : Int) (hq : 4 ≤ q) (h1 : -h q ≤ s0) (h2 : s0 ≤ h q), f2 q s0 = fpos (L q) (a2p q) s0 + fpos (L q) (a2m q) (-s0) := @Phase30.f2_split
+example : ∀ (q B : Int) (hq : 4 ≤ q) (r s : Nat) (e : List Int) (he : ∀ x ∈ e, -B ≤ x ∧ x ≤ B) (hmh : (e.length : Int) * B ≤ h q), DFRnum q r s e = DFRpos q r s e + DFRneg q r s e := @Phase30.DFRnum_split
+example : ∀ (q : Int) (_hq : 4 ≤ q) (r s : Nat) (e : List Int) (hn : negSum e < Lm q), DFRneg q r s e = 0 := @Phase30.DFRneg_zero
+example : ∀ (B : Int) (e : List Int), (e.filter (fun x => x != B)).length + e.count B = e.length := @Phase30.nonB_len
+example : ∀ (q B Δ : Int) (r s : Nat) (e : List Int) (hm : (e.length : Int) * B = L q + Δ), DFRpos q r s e = rsum (e.count B + 1) (fun K => binom (e.count B) K * r ^ (e.count B - K) * (s - r) ^ K * gk B Δ (nonB B e) (a2p q) r s K) := @Phase30.DFRpos_decomp
+example : ∀ (B : Int) (hB : 0 ≤ B) (k : List Int), defi B (nonB B k) = defi B k := @Phase30.defi_nonB
+example : ∀ (B Δ : Int) (π : List Int) (w r s K : Nat) (hK : Δ - defi B π < B * (K : Int)), gk B Δ π w r s K = 0 := @Phase30.gk_vanish
+example : ∀ (B Δ : Int) (π : List Int) (r s K : Nat) (hK : Δ - defi B π ≤ B * (K : Int)), gk B Δ π 0 r s K = 0 := @Phase30.gk_vanish0
+example : ∀ (B Δ : Int) (π : List Int) (w r s K : Nat) (hw : 1 ≤ w) (hr : 0 < r) (hrs : r < s) (hK : B * (K : Int) ≤ Δ - defi B π), 0 < gk B Δ π w r s K := @Phase30.gk_top_pos
+example : ∀ (B Δ : Int) (π : List Int) (r s K : Nat) (hr : 0 < r) (hrs : r < s) (hK : B * (K : Int) + 1 ≤ Δ - defi B π), 0 < gk B Δ π 0 r s K := @Phase30.gk_top_pos0
+example : ∀ (q B Δ : Int) (hq : 4 ≤ q) (hB : 2 ≤ B) (r s : Nat) (_hr : 0 < r) (_hrs : r < s) (e : List Int) (he : ∀ x ∈ e, x = B - 1 ∨ x = B) (hΔ : ((nonB B e).length : Int) = Δ) (hm : (e.length : Int) * B = L q + Δ) (hmh : (e.length : Int) * B ≤ h q), DFRnum q r s e = a2p q * r ^ e.length := @Phase30.dominant_exact
+example : ∀ (d : List (Nat × Int)) (B : Int) (m : Nat), ∀ (t : Nat) (g : List Int → Nat), sumK (keys d m) (fun k => if (nonB B k).length = t then g (nonB B k) else 0) = binom m t * wAt d B ^ (m - t) * sumK (keys (lawNot d B) t) g := @Phase30.pattern_mass
+example : ∀ (d : List (Nat × Int)) (v : Int) (t : Nat), sumK (keys d t) (fun k => if k.all (fun x => x == v) then 1 else 0) = wAt d v ^ t := @Phase30.all_value_mass
+example : ∀ (B Δ : Int) (hB : 2 ≤ B) (π : List Int) (hπ : ∀ x ∈ π, x = B - 1) (w r s k : Nat) (hΔ : Δ = (π.length : Int) + B * (k : Int)), gk B Δ π w r s k = w * r ^ π.length := @Phase30.gk_allBm1
+example : ∀ (d : List (Nat × Int)) (B : Int) (m Δ : Nat), sumK (keys d m) (fun k => if (nonB B k).length = Δ then (if (nonB B k).all (fun x => x == B - 1) then 1 else 0) else 0) = binom m Δ * wAt d B ^ (m - Δ) * wAt (lawNot d B) (B - 1) ^ Δ := @Phase30.dominant_mass
+
 #print axioms Phase30.cor7_P0
 #print axioms Phase30.P0_eq_rect
 #print axioms Phase30.T1M

@@ -1,0 +1,3 @@
+PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)
+TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+ALL CHECKS PASS

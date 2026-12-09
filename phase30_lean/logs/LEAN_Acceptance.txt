@@ -171,6 +171,180 @@ Acceptance.lean:243:43: warning: unused variable `hs`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 Acceptance.lean:243:62: warning: unused variable `hε'`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:247:27: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:252:35: warning: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:253:37: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:253:71: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:253:85: warning: unused variable `hl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:253:115: warning: unused variable `hP`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:254:37: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:254:71: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:254:85: warning: unused variable `hl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:254:115: warning: unused variable `hP`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:37: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:56: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:88: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:102: warning: unused variable `hl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:132: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:255:145: warning: unused variable `hN`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:256:45: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:257:45: warning: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:258:48: warning: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:259:43: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:260:43: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:260:62: warning: unused variable `h0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:261:47: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:261:61: warning: unused variable `hV`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:262:25: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:263:29: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:264:37: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:264:71: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:264:85: warning: unused variable `hl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:264:115: warning: unused variable `hP`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:266:25: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:266:38: warning: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:266:60: warning: unused variable `hne`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:267:25: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:269:23: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:269:51: warning: unused variable `hk`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:270:42: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:27: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:40: warning: unused variable `hBh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:68: warning: unused variable `hr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:81: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:110: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:271:141: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:272:27: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:273:27: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:273:40: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:275:45: warning: unused variable `htd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:275:59: warning: unused variable `hdΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:276:31: warning: unused variable `hjB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:276:45: warning: unused variable `htd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:276:59: warning: unused variable `hdΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:277:43: warning: unused variable `htd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:277:57: warning: unused variable `hdΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:278:31: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:278:44: warning: unused variable `hjB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:278:58: warning: unused variable `htd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:278:72: warning: unused variable `hdΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:279:31: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:279:44: warning: unused variable `htd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:279:58: warning: unused variable `hdΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:282:26: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:282:39: warning: unused variable `h1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:282:56: warning: unused variable `h2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:283:25: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:283:65: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:283:96: warning: unused variable `hmh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:284:64: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:286:54: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:287:23: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:288:56: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:289:54: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:290:56: warning: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:290:69: warning: unused variable `hr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:290:82: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:290:96: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:291:54: warning: unused variable `hr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:291:67: warning: unused variable `hrs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:291:81: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:27: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:40: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:109: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:143: warning: unused variable `hΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:180: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:292:218: warning: unused variable `hmh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:295:25: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:295:53: warning: unused variable `hπ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Acceptance.lean:295:95: warning: unused variable `hΔ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
 'Phase30.cor7_P0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase30.P0_eq_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase30.T1M' depends on axioms: [propext, Classical.choice, Quot.sound]

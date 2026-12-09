@@ -204,6 +204,38 @@ example : ∀ (q : Int) (r s wa w0 m : Nat), EN q r s wa w0 m = sumK (KT wa w0 m
   fun _ _ _ _ _ _ => rfl
 -- sanity values (kernel decide): q = 8, Δ = 1 joint masses and thinned weights for CBD(1), ρ = 1/2
 example : tri 3 2 1 = 3 ∧ tri 3 1 1 = 6 ∧ V0w 1 2 1 2 = 6 ∧ sig 8 = 2 ∧ sig 9 = 1 ∧ cq 9 = 2 := by decide
+-- Phase 30.28 moment and pattern objects (new definitions; earlier definitions unchanged)
+example : fct 0 = 1 ∧ ∀ n, fct (n + 1) = (n + 1) * fct n := ⟨rfl, fun _ => rfl⟩
+example : ∀ L, rising L 0 = 1 ∧ ∀ i, rising L (i + 1) = rising L i * (L + i + 1) := fun _ => ⟨rfl, fun _ => rfl⟩
+example : ∀ (a b P k : Nat), HP a b P k = binom P k * (b - a) ^ k * a ^ (P - k) := fun _ _ _ _ => rfl
+example : ∀ (r s n P i' j y : Nat), tm r s n P i' j y = H0 r s n y * (binom P (j - y) * (s - r) ^ (j - y) * r ^ (i' - (j - y))) :=
+  fun _ _ _ _ _ _ _ => rfl
+example : ∀ (r s n i' j y : Nat), tm1 r s n i' j y = H0 r s n y * ((s - r) ^ (j - y) * r ^ (i' - (j - y))) :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s n P i : Nat), RemP q r s n P i
+    = a2p q * rsum i (fun y => tm r s n P i i (y + 1)) + 2 * rsum i (fun j => rsum (j + 1) (fun y => tm r s n P i j y)) :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (r s n P i' : Nat), RemN r s n P i'
+    = 2 * rsum i' (fun j => rsum (j + 1) (fun y => tm r s n P i' j y)) + 2 * rsum i' (fun y => tm r s n P i' i' (y + 1)) :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m j : Nat), MomD q r s wa w0 m j
+    = sumK (KT wa w0 m) (fun k => if 0 < DFRnum q r s k then DFRnum q r s k ^ j else 0) := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m j : Nat), MomN q r s wa w0 m j = sumK (KT wa w0 m) (fun k => DFRnum q r s k ^ j) :=
+  fun _ _ _ _ _ _ _ => rfl
+example : ∀ (B : Int) (k : List Int), nonB B k = k.filter (fun x => x != B) := fun _ _ => rfl
+example : ∀ (B : Int), defi B [] = 0 ∧ ∀ x xs, defi B (x :: xs) = (B - max x 0) + defi B xs := fun _ => ⟨rfl, fun _ _ => rfl⟩
+example : ∀ (B Δ j t δ : Nat), expo B Δ j t δ = t + j * ((Δ - δ) / B) := fun _ _ _ _ _ => rfl
+example : ∀ (T : Int) (w : Nat) (x : Int), fpos T w x = if x = T then w else if T < x then 2 else 0 := fun _ _ _ => rfl
+example : ∀ (w : Nat) (z : Int), fposz w z = if z = 0 then w else if 0 < z then 2 else 0 := fun _ _ => rfl
+example : ∀ (q : Int) (r s : Nat) (e : List Int), DFRpos q r s e = selSum r s e (fpos (L q) (a2p q)) := fun _ _ _ _ => rfl
+example : ∀ (q : Int) (r s : Nat) (e : List Int), DFRneg q r s e = selSum r s e (fun y => fpos (L q) (a2m q) (-y)) :=
+  fun _ _ _ _ => rfl
+example : ∀ (B Δ : Int) (π : List Int) (w r s K : Nat),
+    gk B Δ π w r s K = selSum r s π (fun y => fposz w (Δ - B * (π.length : Int) - B * (K : Int) + y)) := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (d : List (Nat × Int)) (v : Int), wAt d v = (d.map (fun p => if p.2 = v then p.1 else 0)).sum := fun _ _ => rfl
+example : ∀ (d : List (Nat × Int)) (v : Int), lawNot d v = d.filter (fun p => p.2 != v) := fun _ _ => rfl
+-- sanity values (kernel decide): factorials, A2 counterexample pattern, exponents for B = 2, Δ = 5
+example : fct 5 = 120 ∧ rising 3 2 = 20 ∧ expo 2 5 2 1 1 = 5 ∧ expo 2 5 3 1 1 = 7 ∧ expo 2 5 1 5 5 = 5 := by decide
 -- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
 example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
 example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide

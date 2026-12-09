@@ -1,0 +1,35 @@
+control	kind	expected_exit	observed_exit	verdict	failing_stage	proof_status	test_status
+O1_extra_lean_lib	OLD	0	0	OK	ALL CHECKS PASS	PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)	TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+O2_bad_thm_in_Acceptance	OLD	0	0	OK	ALL CHECKS PASS	PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)	TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+O3_bad_thm_in_regression	OLD	0	0	OK	ALL CHECKS PASS	PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)	TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+O4_private_thm_3add1e6_script	OLD	0	0	OK	ALL CHECKS PASS	PROOF: PASS (toolchain pinned, scan clean, build, verbatim statements, environment axiom audit)	TEST ONLY: PASS (RegressionTests, RegressionTestsP0: exit 0, no mismatch)
+A0_unmodified	ANCHORED	0	0	OK	ALL CHECKS PASS	PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)	TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
+A1_no_manifest_hash	ANCHORED	nonzero	1	OK	CHECK FAILED: usage: scripts/check.sh <expected manifest sha256> (no argument given)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+A2_wrong_manifest_hash	ANCHORED	nonzero	1	OK	CHECK FAILED: manifest sha256 b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0 != expected 0000000000000000000000000000000000000000000000000000000000000000	PROOF: NOT RUN	TEST ONLY: NOT RUN
+A3_coordinated_drift_weight_swap	ANCHORED	nonzero	1	OK	CHECK FAILED: manifest sha256 eedf1ed263c09d800534041c11c1c2e33d1d6579bf51286ba11bbb233c1cf98b != expected b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0	PROOF: NOT RUN	TEST ONLY: NOT RUN
+A4_coordinated_drift_anchor_replaced	ANCHOR-REPLACED	any	0	INFO	ALL CHECKS PASS	PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)	TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
+A5_coordinated_drift_published_anchor	ANCHORED	nonzero	1	OK	CHECK FAILED: manifest sha256 01f420a8411b1729a55c29b9559243f282065f8981586a8aa4601827040022c6 != expected b25be6992dabf45424c2352ad8e8eed81d1a2b7c5660a8827cf45c9980c8d8d0	PROOF: NOT RUN	TEST ONLY: NOT RUN
+I0_unmodified	ISOLATED	0	0	OK	ALL CHECKS PASS	PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)	TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
+C1_sorry	ISOLATED	nonzero	1	OK	CHECK FAILED: forbidden-construct scan (grep exit 0)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C2_ofReduceBool	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C3_private_audit_probe	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C4_indented_attr	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C5_module_not_imported	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C6_module_unregistered	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C7_wrong_toolchain	ISOLATED	nonzero	1	OK	CHECK FAILED: wrong Lean: Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 0000000000aa, Release)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C8_build_failure	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C9_main_renamed	ISOLATED	nonzero	1	OK	CHECK FAILED: Acceptance.lean	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C11_def_with_native	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+C10_test_mismatch	ISOLATED	nonzero	1	OK	CHECK FAILED: RegressionTestsP0 mismatch or grep error	PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)	TEST ONLY: FAIL (RegressionTestsP0, grep 0)
+N1_extra_lean_lib	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+N2_root_module_no_lib	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+N3_bad_thm_in_Acceptance	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+N4_bad_thm_in_regression	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, test stage	PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)	TEST ONLY: FAIL (audit of regression files)
+N5_stray_unimported_file	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+N6_bad_thm_in_FrozenSpec	ISOLATED	nonzero	1	OK	CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S1_weight_swap	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S2_decoder_tie	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S3_cent_tie	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S4_threshold_L	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S6_sparse_law	ISOLATED	nonzero	1	OK	CHECK FAILED: FrozenSpec.lean	PROOF: NOT RUN	TEST ONLY: NOT RUN
+S5_keys_m0_weight	ISOLATED	nonzero	1	OK	CHECK FAILED: lake build	PROOF: NOT RUN	TEST ONLY: NOT RUN
