@@ -168,6 +168,80 @@ example : DFRnum 8 1 2 [1, 1] = 1 ∧ a2p 8 = 1 ∧ L 8 = 2 ∧ h 8 = 4 ∧ Lm 8
       ∧ 2 ^ 0 * (a2p 8 * Hco 1 2 2 0 0 + 2 * rsum 0 (Hco 1 2 2 0)) = 1
       ∧ 2 * (2 ^ 0 * rsum (2 - 2 + 1) (fun i => binom 2 i)) = 2 := propH_counterexample_q8
 
+-- Phase 30.27 CountLaw (appended; all statements above unchanged)
+example : ∀ (n : Nat), ∀ k, binom n (k + 1) * (k + 1) = binom n k * (n - k) := @binom_succ_mul
+example : ∀ (n k : Nat), binom (n + 1) k * (n + 1 - k) = binom n k * (n + 1) := @binom_succ_left_mul
+example : ∀ (n : Nat), ∀ k, k ≤ n → binom n k = binom n (n - k) := @binom_symm
+example : ∀ (m A B : Nat), tri (m + 1) A B = (if B = 0 then 0 else tri m A (B - 1)) + tri m A B + (if A = 0 then 0 else tri m (A - 1) B) := @tri_succ
+example : ∀ (m A B : Nat), tri m (A + 1) (B + 1) * ((A + 1) * (B + 1)) = tri m A B * ((m - A - B) * (m - A - B - 1)) := @tri_ratio
+example : ∀ (wn w0 wp : Nat) (m : Nat), ∀ A B, cmass wn w0 wp m A B = tri m A B * wp ^ A * wn ^ B * w0 ^ (m - A - B) := @cmass_closed
+example : ∀ (wn w0 wp m : Nat) (G : Nat → Nat → Nat), sumK (keys (tern wn w0 wp) m) (fun k => G (k.count 1) (k.count (-1))) = rsum (m + 1) (fun A => rsum (m + 1) (fun B => cmass wn w0 wp m A B * G A B)) := @sumK_counts
+example : ∀ (wn w0 wp m j : Nat), sumK (keys (tern wn w0 wp) m) (fun k => if k.count 1 = j then 1 else 0) = if j ≤ m then binom m j * wp ^ j * (wn + w0) ^ (m - j) else 0 := @count1_mass
+example : ∀ (w w0 m A B : Nat), cmass w w0 w m A B = cmass w w0 w m B A := @cmass_symm
+example : ∀ (w w0 m j : Nat), sumK (keys (tern w w0 w) m) (fun k => if k.count (-1) = j then 1 else 0) = if j ≤ m then binom m j * w ^ j * (w + w0) ^ (m - j) else 0 := @countm1_mass
+example : ∀ (x y n : Nat), rsum (n + 1) (fun j => binom n j * x ^ j * y ^ (n - j)) = (x + y) ^ n := @binom_thm
+example : ∀ (r s : Nat) (d : List (Nat × Int)) (m : Nat), ∀ G : Int → Nat, sumK (keys d m) (fun k => selSum r s k G) = sumK (keys (thin r s d) m) (fun k => G k.sum) := @thin_sum
+example : ∀ (d d' : List (Nat × Int)) (hd : LawEq d d') (m : Nat), ∀ G : Int → Nat, sumK (keys d m) (fun k => G k.sum) = sumK (keys d' m) (fun k => G k.sum) := @law_equiv_sum
+example : ∀ (r s w w0 : Nat), LawEq (thin r s (tern w w0 w)) (tern (r * w) (r * w0 + (s - r) * (w + w0 + w)) (r * w)) := @thin_tern
+example : ∀ (k : List Int) (hk : Tern k), k.sum = (k.count 1 : Int) - (k.count (-1) : Int) := @sum_tern
+-- Phase 30.27 CondLaw (appended; all statements above unchanged)
+example : ∀ (f : Nat → Nat) (En Ed : Nat) (h : ∀ i, f (i + 1) * Ed ≤ f i * En), ∀ k, rsum k (fun i => f (i + 1)) * Ed ≤ (f 0 + rsum k (fun i => f (i + 1))) * En := @geom_tail
+example : ∀ (a b P N : Nat), Hco a b P N 0 = a ^ P * (b - a) ^ N := @Hco_zero
+example : ∀ (a b P N : Nat), P * a ^ P * (b - a) ^ (N + 1) ≤ a * Hco a b P N 1 := @Hco_one_lb
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m), 0 < DFRnum q r s e ↔ (L q ≤ (e.count 1 : Int) ∨ Lm q ≤ (e.count (-1) : Int)) := @key_D
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (hP : e.count 1 = (L q).toNat), DFRnum q r s e = s ^ (m - (L q).toNat - e.count (-1)) * (a2p q * (r ^ (L q).toNat * (s - r) ^ e.count (-1))) := @key_on_PL
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (hN : e.count (-1) = (L q).toNat) (ha : 0 < a2m q), DFRnum q r s e = s ^ (m - (L q).toNat - e.count 1) * (a2m q * (r ^ (L q).toNat * (s - r) ^ e.count 1)) := @key_on_NL
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (hP : e.count 1 = (L q).toNat + 1), s ^ e.count 0 * (a2p q * (((L q).toNat + 1) * r ^ ((L q).toNat + 1) * (s - r) ^ (e.count (-1) + 1))) ≤ r * DFRnum q r s e := @key_on_PL1
+example : ∀ (μG μC ν : Nat → Nat) (ZG' ZC' Zν V : Nat) (hG : ∀ v, μG v * Zν = ν v * ZG') (hC : rsum (V + 1) μC ≤ ZC') (hν : rsum (V + 1) ν ≤ Zν), tvN (fun v => μG v + μC v) ν (ZG' + ZC') Zν V ≤ 2 * Zν * ZC' := @tv_mixture_le
+example : ∀ (μ ν : Nat → Nat) (Zμ Zν V t : Nat) (hμ : rsum (V + 1) μ = Zμ) (hν : rsum (V + 1) ν = Zν) (h0 : ∀ v, t < v → ν v = 0), 2 * Zν * rsum (V + 1) (fun v => if t < v then μ v else 0) ≤ tvN μ ν Zμ Zν V := @tv_lower
+example : ∀ (K : List (Nat × List Int)) (P : List Int → Prop) [DecidablePred P] (g : List Int → Nat) (V : Nat) (hb : ∀ p ∈ K, P p.2 → g p.2 ≤ V), rsum (V + 1) (fun v => sumK K (fun k => if P k ∧ g k = v then 1 else 0)) = sumK K (fun k => if P k then 1 else 0) := @value_sum_eq
+example : ∀ (wa w0 m Lq n : Nat), cmass wa w0 wa m Lq n = (binom m Lq * wa ^ Lq) * (binom (m - Lq) n * wa ^ n * w0 ^ (m - Lq - n)) := @joint_PL
+example : ∀ (wa w0 m Lq n : Nat), cmass wa w0 wa m n Lq = (binom m Lq * wa ^ Lq) * (binom (m - Lq) n * wa ^ n * w0 ^ (m - Lq - n)) := @joint_NL
+example : ∀ (wa w0 m Lq : Nat) (hwa : 0 < wa) (hLm : Lq ≤ m), 0 < gP wa w0 m Lq 0 := @tDelta_pos
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (v : Nat), MG q r s wa w0 m v = binom m (L q).toNat * wa ^ (L q).toNat * RW q r s wa w0 (m - (L q).toNat) v := @MG_eq
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), ZG q wa w0 m = sig q * gP wa w0 m (L q).toNat 0 := @ZG_eq
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (v : Nat), MG q r s wa w0 m v * ZR q wa w0 (m - (L q).toNat) = RW q r s wa w0 (m - (L q).toNat) v * ZG q wa w0 m := @T2a
+example : ∀ (q : Int) (wa w0 Δ : Nat) (hwa : 0 < wa), 0 < ZR q wa w0 Δ := @ZR_pos
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (hwa : 0 < wa), 0 < ZG q wa w0 m := @ZG_pos
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), ZC q r s wa w0 m = 2 * Rt wa w0 m (L q).toNat := @ZC_eq
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), ZD q r s wa w0 m = sig q * gP wa w0 m (L q).toNat 0 + 2 * Rt wa w0 m (L q).toNat := @ZD_eq
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), ZD q r s wa w0 m = ZG q wa w0 m + ZC q r s wa w0 m := @ZD_split
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (v : Nat), MD q r s wa w0 m v = MG q r s wa w0 m v + MC q r s wa w0 m v := @MD_split
+example : ∀ (wa w0 m Lq i : Nat), gP wa w0 m Lq i = if Lq + i ≤ m then binom m (Lq + i) * wa ^ (Lq + i) * (wa + w0) ^ (m - (Lq + i)) else 0 := @gP_closed
+example : ∀ (wa w0 m Lq : Nat) (hLm : Lq ≤ m) (i : Nat), gP wa w0 m Lq (i + 1) * ((Lq + 1) * (wa + w0)) ≤ gP wa w0 m Lq i * ((m - Lq) * wa) := @gP_ratio
+example : ∀ (wa w0 m Lq : Nat) (hLm : Lq ≤ m), gP wa w0 m Lq 1 * ((Lq + 1) * (wa + w0)) = gP wa w0 m Lq 0 * ((m - Lq) * wa) := @gP_first
+example : ∀ (wa w0 m Lq : Nat) (hLm : Lq ≤ m), Rt wa w0 m Lq * ((Lq + 1) * (wa + w0)) ≤ (gP wa w0 m Lq 0 + Rt wa w0 m Lq) * ((m - Lq) * wa) := @Rt_geom
+example : ∀ (q : Int) (r s wa w0 Δ V : Nat), rsum (V + 1) (RW q r s wa w0 Δ) ≤ ZR q wa w0 Δ ∧ ((∀ n, n ≤ Δ → refVal q r s Δ (a2p q) n ≤ V ∧ refVal q r s Δ (a2m q) n ≤ V) → rsum (V + 1) (RW q r s wa w0 Δ) = ZR q wa w0 Δ) := @RW_sum
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (V : Nat), tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) V ≤ 2 * ZR q wa w0 (m - (L q).toNat) * ZC q r s wa w0 m := @T2b_tv_le
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), ZC q r s wa w0 m * (((L q).toNat + 1) * (wa + w0)) ≤ ZC q r s wa w0 m * ((m - (L q).toNat) * wa) + cq q * ((m - (L q).toNat) * wa) * ZD q r s wa w0 m := @T2b_GC_add
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (V : Nat) (_hε : (m - (L q).toNat) * wa < ((L q).toNat + 1) * (wa + w0)), ZC q r s wa w0 m * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ cq q * ((m - (L q).toNat) * wa) * ZD q r s wa w0 m ∧ tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) V * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ 2 * ZR q wa w0 (m - (L q).toNat) * (cq q * ((m - (L q).toNat) * wa) * ZD q r s wa w0 m) := @T2b
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (h0 : m = (L q).toNat) (V : Nat), ZC q r s wa w0 m = 0 ∧ ZD q r s wa w0 m = ZG q wa w0 m ∧ tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) V = 0 := @T2_Delta0
+example : ∀ (q : Int) (r s Δ a2 n : Nat) (ha2 : a2 ≤ 2) (hrs : r ≤ s) (hn : n ≤ Δ), refVal q r s Δ a2 n ≤ 2 * s ^ Δ * r ^ (L q).toNat := @refVal_le
+example : ∀ (q : Int) (r s wa w0 Δ v : Nat) (hrs : r ≤ s) (hv : 2 * s ^ Δ * r ^ (L q).toNat < v), RW q r s wa w0 Δ v = 0 := @RW_zero_above
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hrs : r ≤ s), rsum (2 * s ^ m + 1) (MD q r s wa w0 m) = ZD q r s wa w0 m := @MD_sum
+example : ∀ (q : Int) (r s m : Nat) (hs : Std q r s m) (e : List Int) (he : Tern e) (hl : e.length = m) (hP : e.count 1 = (L q).toNat + 1) (hα : 2 * s ^ (m - (L q).toNat) < a2p q * ((L q).toNat + 1) * (s - r) ^ (m - (L q).toNat)), 2 * s ^ (m - (L q).toNat) * r ^ (L q).toNat < DFRnum q r s e := @key_PL1_big
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (hΔ : (L q).toNat + 1 ≤ m) (hα : 2 * s ^ (m - (L q).toNat) < a2p q * ((L q).toNat + 1) * (s - r) ^ (m - (L q).toNat)), 2 * ZR q wa w0 (m - (L q).toNat) * gP wa w0 m (L q).toNat 1 ≤ tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) (2 * s ^ m) ∧ ZD q r s wa w0 m * (((m - (L q).toNat) * wa) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa)) ≤ 2 * gP wa w0 m (L q).toNat 1 * (((L q).toNat + 1) * (wa + w0)) ^ 2 ∧ ZD q r s wa w0 m * ZR q wa w0 (m - (L q).toNat) * (((m - (L q).toNat) * wa) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa)) ≤ tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) (2 * s ^ m) * (((L q).toNat + 1) * (wa + w0)) ^ 2 := @T2c
+example : ∀ (wa w0 Δ a b : Nat) (hwa : 0 < wa) (ha : 0 < a), ∃ L0 : Nat, ∀ (q : Int) (r s m V : Nat), Std q r s m → m = (L q).toNat + Δ → L0 ≤ (L q).toNat → b * tvN (MD q r s wa w0 m) (RW q r s wa w0 (m - (L q).toNat)) (ZD q r s wa w0 m) (ZR q wa w0 (m - (L q).toNat)) V ≤ a * (2 * ZD q r s wa w0 m * ZR q wa w0 (m - (L q).toNat)) := @T2_tv_eventually
+-- Phase 30.27 CondMean (appended; all statements above unchanged)
+example : ∀ (r s wa w0 m : Nat) (P : Int → Bool), jmass r s (tern wa w0 wa) m P = sumK (keys (tern (r * wa) (V0w r s wa w0) (r * wa)) m) (fun k => if P k.sum then 1 else 0) := @J_thin
+example : ∀ (r s wa w0 m d : Nat) (hd : d ≤ m), Jpt r s wa w0 m d = rsum (d / 2 + 1) (trterm (r * wa) (V0w r s wa w0) m d) := @J_point
+example : ∀ (U V0 m d : Nat) (hd : d ≤ m), trterm U V0 m d 0 = binom m d * U ^ (m - d) * V0 ^ d := @trterm_zero
+example : ∀ (r s wa w0 m Lq : Nat) (hLm : Lq ≤ m), sumK (keys (tern (r * wa) (V0w r s wa w0) (r * wa)) m) (fun k => if (Lq : Int) < k.sum then 1 else 0) = rsum (m - Lq) (fun d => Jpt r s wa w0 m d) := @J_gt
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hrs : r ≤ s), EN q r s wa w0 m = rsum (2 * s ^ m + 1) (fun v => v * MD q r s wa w0 m v) := @EN_pushforward
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hq : 4 ≤ q) (hmh : (m : Int) ≤ h q) (hLm : L q ≤ (m : Int)), EN q r s wa w0 m = (a2p q + a2m q) * Jpt r s wa w0 m (m - (L q).toNat) + 4 * rsum (m - (L q).toNat) (fun d => Jpt r s wa w0 m d) := @T3_exact
+example : ∀ (U V0 m d D : Nat) (hdD : d ≤ D) (hDm : D ≤ m) (b : Nat), trterm U V0 m d (b + 1) * ((m - D + 1) * V0 ^ 2) ≤ trterm U V0 m d b * (D ^ 2 * U ^ 2) := @trterm_ratio
+example : ∀ (r s wa w0 m d D : Nat) (hdD : d ≤ D) (hDm : D ≤ m), tau r s wa w0 m d ≤ Jpt r s wa w0 m d ∧ Jpt r s wa w0 m d * ((m - D + 1) * V0w r s wa w0 ^ 2) ≤ tau r s wa w0 m d * ((m - D + 1) * V0w r s wa w0 ^ 2) + Jpt r s wa w0 m d * (D ^ 2 * (r * wa) ^ 2) := @finite_a
+example : ∀ (r s wa w0 m d : Nat) (hd : d + 1 ≤ m), tau r s wa w0 m d * ((m - d) * V0w r s wa w0) = tau r s wa w0 m (d + 1) * ((d + 1) * (r * wa)) := @tau_step
+example : ∀ (r s wa w0 m Δ : Nat) (hΔ : Δ ≤ m), rsum Δ (fun d => tau r s wa w0 m d) * ((m - Δ + 1) * V0w r s wa w0) ≤ (tau r s wa w0 m Δ + rsum Δ (fun d => tau r s wa w0 m d)) * (Δ * (r * wa)) := @tau_tail
+example : ∀ (r s wa w0 m Lq : Nat) (hLm : Lq ≤ m), tau r s wa w0 m (m - Lq) * (wa + w0) ^ (m - Lq) = (binom m Lq * wa ^ Lq * (wa + w0) ^ (m - Lq)) * r ^ Lq * V0w r s wa w0 ^ (m - Lq) := @tau_kappa
+example : ∀ (q : Int) (r s wa w0 Δ V : Nat) (hrs : r ≤ s) (hV : 2 * s ^ Δ * r ^ (L q).toNat ≤ V), rsum (V + 1) (fun v => v * RW q r s wa w0 Δ v) = (a2p q + a2m q) * r ^ (L q).toNat * (wa * (s - r) + w0 * s) ^ Δ := @EW_closed
+example : ∀ (r s wa w0 : Nat) (hrs : r ≤ s), V0w r s wa w0 = (wa * (s - r) + w0 * s) + wa * (s - r) := @V0_split
+example : ∀ (r s wa w0 : Nat) (hwa : 0 < wa) (hrs : r < s), wa * (s - r) + w0 * s < V0w r s wa w0 := @R_gt_one
+example : ∀ (r s wa w0 Δ : Nat) (hwa : 0 < wa) (hrs : r < s), ((wa * (s - r) + w0 * s) ^ Δ < V0w r s wa w0 ^ Δ ↔ 1 ≤ Δ) := @ratio_pow
+example : V0w 1 2 1 2 = 2 * (1 + 2) ∧ 1 * (2 - 1) + 2 * 2 = 5 := cbd1_half
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m), gP wa w0 m (L q).toNat 0 ≤ sumK (KT wa w0 m) (fun k => if (L q).toNat ≤ k.count 1 then 1 else 0) ∧ sumK (KT wa w0 m) (fun k => if (L q).toNat ≤ k.count 1 then 1 else 0) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ gP wa w0 m (L q).toNat 0 * (((L q).toNat + 1) * (wa + w0)) ∧ sig q * gP wa w0 m (L q).toNat 0 ≤ ZD q r s wa w0 m ∧ ZD q r s wa w0 m * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ sig q * gP wa w0 m (L q).toNat 0 * (((L q).toNat + 1) * (wa + w0) + (m - (L q).toNat) * wa) := @finite_b
+example : ∀ (q : Int) (r s wa w0 m : Nat) (hs : Std q r s m) (hε' : (m - (L q).toNat) * (r * wa) ≤ ((L q).toNat + 1) * V0w r s wa w0), r ^ (L q).toNat * ZD q r s wa w0 m * (a2p q + a2m q) * V0w r s wa w0 ^ (m - (L q).toNat) * (((L q).toNat + 1) * (wa + w0) - (m - (L q).toNat) * wa) ≤ EN q r s wa w0 m * sig q * (wa + w0) ^ (m - (L q).toNat) * (((L q).toNat + 1) * (wa + w0) + (m - (L q).toNat) * wa) ∧ EN q r s wa w0 m * sig q * (wa + w0) ^ (m - (L q).toNat) * (((L q).toNat + 1) * V0w r s wa w0 - (m - (L q).toNat) * (r * wa)) * (((L q).toNat + 1) * V0w r s wa w0 ^ 2 - (m - (L q).toNat) ^ 2 * (r * wa) ^ 2) ≤ r ^ (L q).toNat * ZD q r s wa w0 m * (a2p q + a2m q) * V0w r s wa w0 ^ (m - (L q).toNat) * (((L q).toNat + 1) * V0w r s wa w0 + 3 * ((m - (L q).toNat) * (r * wa))) * (((L q).toNat + 1) * V0w r s wa w0 ^ 2) := @finite_c
+
 #print axioms Phase30.cor7_P0
 #print axioms Phase30.P0_eq_rect
 #print axioms Phase30.T1M

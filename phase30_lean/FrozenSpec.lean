@@ -148,6 +148,62 @@ example : ∀ e : List Int, Tern e = ∀ x ∈ e, x = -1 ∨ x = 0 ∨ x = 1 := 
 -- prop:bits thresholds for each residue class (q = 8, 9, 10, 11)
 example : (Lp0 8, Lm0 8, Lp1 8, Lm1 8) = (2, 2, 3, 3) ∧ (Lp0 9, Lm0 9, Lp1 9, Lm1 9) = (2, 3, 3, 3)
     ∧ (Lp0 10, Lm0 10, Lp1 10, Lm1 10) = (3, 3, 3, 3) ∧ (Lp0 11, Lm0 11, Lp1 11, Lm1 11) = (3, 3, 4, 3) := by decide
+-- Phase 30.27 count law, conditional law, TV and mean objects (new definitions; earlier definitions unchanged)
+example : ∀ (m A B : Nat), tri m A B = binom m A * binom (m - A) B := fun _ _ _ => rfl
+example : ∀ (wn w0 wp m A B : Nat), cmass wn w0 wp m A B
+    = sumK (keys (tern wn w0 wp) m) (fun k => if k.count 1 = A ∧ k.count (-1) = B then 1 else 0) := fun _ _ _ _ _ _ => rfl
+example : ∀ (r s : Nat) (d : List (Nat × Int)), thin r s d = d.map (fun p => (r * p.1, p.2)) ++ [((s - r) * total d, 0)] :=
+  fun _ _ _ => rfl
+example : ∀ (r s : Nat) (k : List Int) (G : Int → Nat),
+    selSum r s k G = ((allMasks k.length).map (fun msk => weight r s msk * G (maskSum k msk))).sum := fun _ _ _ _ => rfl
+example : ∀ (d d' : List (Nat × Int)), LawEq d d'
+    = ∀ F : Int → Nat, (d.map (fun p => p.1 * F p.2)).sum = (d'.map (fun p => p.1 * F p.2)).sum := fun _ _ => rfl
+example : ∀ (q : Int) (k : List Int), inG q k = (k.count 1 = (L q).toNat ∨ (k.count (-1) = (L q).toNat ∧ 0 < a2m q)) :=
+  fun _ _ => rfl
+example : ∀ (wa w0 m : Nat), KT wa w0 m = keys (tern wa w0 wa) m := fun _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m v : Nat), MD q r s wa w0 m v
+    = sumK (KT wa w0 m) (fun k => if 0 < DFRnum q r s k ∧ DFRnum q r s k = v then 1 else 0) := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m v : Nat), MG q r s wa w0 m v
+    = sumK (KT wa w0 m) (fun k => if inG q k ∧ DFRnum q r s k = v then 1 else 0) := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m v : Nat), MC q r s wa w0 m v
+    = sumK (KT wa w0 m) (fun k => if 0 < DFRnum q r s k ∧ ¬ inG q k ∧ DFRnum q r s k = v then 1 else 0) :=
+  fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m : Nat), ZD q r s wa w0 m = sumK (KT wa w0 m) (fun k => if 0 < DFRnum q r s k then 1 else 0) :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (wa w0 m : Nat), ZG q wa w0 m = sumK (KT wa w0 m) (fun k => if inG q k then 1 else 0) := fun _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m : Nat), ZC q r s wa w0 m
+    = sumK (KT wa w0 m) (fun k => if 0 < DFRnum q r s k ∧ ¬ inG q k then 1 else 0) := fun _ _ _ _ _ _ => rfl
+example : ∀ q : Int, sig q = (if 0 < a2m q then 2 else 1) := fun _ => rfl
+example : ∀ q : Int, cq q = (if 0 < a2m q then 1 else 2) := fun _ => rfl
+example : ∀ (q : Int) (r s Δ a2 n : Nat), refVal q r s Δ a2 n = a2 * ((s - r) ^ n * s ^ (Δ - n) * r ^ (L q).toNat) :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 Δ v : Nat), RW q r s wa w0 Δ v
+    = rsum (Δ + 1) (fun n => binom Δ n * wa ^ n * w0 ^ (Δ - n) *
+      ((if refVal q r s Δ (a2p q) n = v then 1 else 0) + (if 0 < a2m q ∧ refVal q r s Δ (a2m q) n = v then 1 else 0))) :=
+  fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (wa w0 Δ : Nat), ZR q wa w0 Δ = sig q * (wa + w0) ^ Δ := fun _ _ _ _ => rfl
+example : ∀ (x y : Nat), absd x y = (x - y) + (y - x) := fun _ _ => rfl
+example : ∀ (μ ν : Nat → Nat) (Zμ Zν V : Nat), tvN μ ν Zμ Zν V = rsum (V + 1) (fun v => absd (μ v * Zν) (ν v * Zμ)) :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (wa w0 m Lq i : Nat), gP wa w0 m Lq i = sumK (KT wa w0 m) (fun k => if k.count 1 = Lq + i then 1 else 0) :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (wa w0 m Lq : Nat), Rt wa w0 m Lq = sumK (KT wa w0 m) (fun k => if Lq + 1 ≤ k.count 1 then 1 else 0) :=
+  fun _ _ _ _ => rfl
+example : ∀ (q : Int) (r s m : Nat), Std q r s m ↔
+    (4 ≤ q ∧ 0 < r ∧ r < s ∧ (m : Int) ≤ h q ∧ (m : Int) < L q + Lm q ∧ L q ≤ (m : Int)) :=
+  fun _ _ _ _ => ⟨fun h => ⟨h.hq, h.hr, h.hrs, h.hmh, h.hmL, h.hLm⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩⟩
+example : ∀ (r s wa w0 : Nat), V0w r s wa w0 = r * w0 + (s - r) * (wa + w0 + wa) := fun _ _ _ _ => rfl
+example : ∀ (r s wa w0 m d : Nat), Jpt r s wa w0 m d
+    = sumK (keys (tern (r * wa) (V0w r s wa w0) (r * wa)) m) (fun k => if k.sum = (m : Int) - (d : Int) then 1 else 0) :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (U V0 m d b : Nat), trterm U V0 m d b = tri m (m - d + b) b * U ^ (m - d + b) * U ^ b * V0 ^ (d - 2 * b) :=
+  fun _ _ _ _ _ => rfl
+example : ∀ (r s wa w0 m d : Nat), tau r s wa w0 m d = binom m d * (r * wa) ^ (m - d) * V0w r s wa w0 ^ d :=
+  fun _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (r s wa w0 m : Nat), EN q r s wa w0 m = sumK (KT wa w0 m) (fun k => DFRnum q r s k) :=
+  fun _ _ _ _ _ _ => rfl
+-- sanity values (kernel decide): q = 8, Δ = 1 joint masses and thinned weights for CBD(1), ρ = 1/2
+example : tri 3 2 1 = 3 ∧ tri 3 1 1 = 6 ∧ V0w 1 2 1 2 = 6 ∧ sig 8 = 2 ∧ sig 9 = 1 ∧ cq 9 = 2 := by decide
 -- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
 example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
 example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide

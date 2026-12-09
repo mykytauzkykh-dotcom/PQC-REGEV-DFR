@@ -11,3 +11,6 @@ import Phase30Formal.Cor7
 import Phase30Formal.SemanticBridge
 import Phase30Formal.PerKey
 import Phase30Formal.PropH
+import Phase30Formal.CountLaw
+import Phase30Formal.CondLaw
+import Phase30Formal.CondMean

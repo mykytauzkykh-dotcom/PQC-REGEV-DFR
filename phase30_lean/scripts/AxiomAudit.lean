@@ -29,7 +29,7 @@ def libraryModules : List Name :=
   [`Phase30Formal, `Phase30Formal.Defs, `Phase30Formal.Step, `Phase30Formal.Masks, `Phase30Formal.T1M,
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
    `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge,
-   `Phase30Formal.PerKey, `Phase30Formal.PropH]
+   `Phase30Formal.PerKey, `Phase30Formal.PropH, `Phase30Formal.CountLaw, `Phase30Formal.CondLaw, `Phase30Formal.CondMean]
 def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
 def localModules : List Name := libraryModules ++ checkFileModules
 /-- `.lean` files that are not modules of the audited environment. -/
@@ -57,7 +57,20 @@ def mainTheorems : List Name :=
    `Phase30.perkey_fixed, `Phase30.perkey_uncond, `Phase30.perkey_uncond_sym, `Phase30.keys_sym, `Phase30.exchangeable,
    `Phase30.pmass_tern, `Phase30.nonzero_ternary, `Phase30.overlap_counterexample_q8, `Phase30.Hco_N_succ,
    `Phase30.cnt_dist, `Phase30.maskSum_tern, `Phase30.propH_pos, `Phase30.propH_neg, `Phase30.propH_zero, `Phase30.Hco_half,
-   `Phase30.propH_half_q2_pos, `Phase30.propH_half_q2_neg, `Phase30.propH_counterexample_q8, `Phase30.delta_minus_J]
+   `Phase30.propH_half_q2_pos, `Phase30.propH_half_q2_neg, `Phase30.propH_counterexample_q8, `Phase30.delta_minus_J,
+   -- Phase 30.27 T2/T3 finite
+   `Phase30.binom_succ_mul, `Phase30.binom_succ_left_mul, `Phase30.binom_symm, `Phase30.tri_succ, `Phase30.tri_ratio, `Phase30.cmass_closed,
+   `Phase30.sumK_counts, `Phase30.count1_mass, `Phase30.cmass_symm, `Phase30.countm1_mass, `Phase30.binom_thm, `Phase30.thin_sum,
+   `Phase30.law_equiv_sum, `Phase30.thin_tern, `Phase30.sum_tern, `Phase30.geom_tail, `Phase30.Hco_zero, `Phase30.Hco_one_lb,
+   `Phase30.key_D, `Phase30.key_on_PL, `Phase30.key_on_NL, `Phase30.key_on_PL1, `Phase30.tv_mixture_le, `Phase30.tv_lower,
+   `Phase30.value_sum_eq, `Phase30.joint_PL, `Phase30.joint_NL, `Phase30.tDelta_pos, `Phase30.MG_eq, `Phase30.ZG_eq,
+   `Phase30.T2a, `Phase30.ZR_pos, `Phase30.ZG_pos, `Phase30.ZC_eq, `Phase30.ZD_eq, `Phase30.ZD_split,
+   `Phase30.MD_split, `Phase30.gP_closed, `Phase30.gP_ratio, `Phase30.gP_first, `Phase30.Rt_geom, `Phase30.RW_sum,
+   `Phase30.T2b_tv_le, `Phase30.T2b_GC_add, `Phase30.T2b, `Phase30.T2_Delta0, `Phase30.refVal_le, `Phase30.RW_zero_above,
+   `Phase30.MD_sum, `Phase30.key_PL1_big, `Phase30.T2c, `Phase30.T2_tv_eventually, `Phase30.J_thin, `Phase30.J_point, `Phase30.trterm_zero,
+   `Phase30.J_gt, `Phase30.EN_pushforward, `Phase30.T3_exact, `Phase30.trterm_ratio, `Phase30.finite_a, `Phase30.tau_step,
+   `Phase30.tau_tail, `Phase30.tau_kappa, `Phase30.EW_closed, `Phase30.V0_split, `Phase30.R_gt_one, `Phase30.ratio_pow,
+   `Phase30.cbd1_half, `Phase30.finite_b, `Phase30.finite_c]
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"

@@ -1,0 +1,98 @@
+script sha256 8fbe7ced746b7df3ec96f4feab1940b967e4d6062806c18cd6c2f2b5acfdf35b; python 3.13.18
+$ python3 -I -B t2t3_enumeration.py out30_27/T2T3_ENUMERATION.json
+{
+ "status": "TEST ONLY",
+ "cases": 3540,
+ "regimes": {
+  "q mod 4 = 0": 900,
+  "Delta=0": 660,
+  "eps<1": 3540,
+  "p=1": 885,
+  "q mod 4 = 1": 880,
+  "Delta=1": 640,
+  "eps2_ge_1": 68,
+  "lam_ge_1": 292,
+  "q mod 4 = 2": 880,
+  "T2c_hyp": 1116,
+  "q mod 4 = 3": 880,
+  "Delta>=2": 2240
+ },
+ "note_eps": "eps >= 1 cannot occur under the standing hypotheses (Delta < L- <= L+1, theta <= 1); eps2 and lambda >= 1 do occur",
+ "checks": {
+  "T2a": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "T2b_mix": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "T2b_eps": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "geom_tail": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "ratio_exact": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "Delta0": {
+   "applicable": 660,
+   "passed": 660
+  },
+  "trinomial": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "T3_exact": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "kappa": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "EW": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "R_gt_1": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "finite_a": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "finite_b": {
+   "applicable": 3540,
+   "passed": 3540
+  },
+  "finite_c": {
+   "applicable": 3248,
+   "passed": 3248
+  },
+  "T2c": {
+   "applicable": 1116,
+   "passed": 1116
+  }
+ },
+ "failures": [],
+ "n_failures": 0,
+ "mutations_detected_in_cases": {
+  "missing_negative_branch": 880,
+  "endpoint_weight_one": 2660,
+  "mean_endpoint_misplaced": 2659,
+  "wrong_geometric": 2720,
+  "wrong_cq": 470,
+  "delta0_shift": 3540,
+  "wrong_kappa": 2880,
+  "trinomial_range": 3540
+ },
+ "all_mutations_detected": true
+}
+EXIT CODE: 0
+seconds 244.2

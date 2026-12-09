@@ -94,6 +94,11 @@ their own trees). New modules `Phase30Formal/PerKey.lean` (prop:bits, lem:perkey
 TEST ONLY enumeration: `gate_d/p2p3_enumeration.py` (results in `gate_d/out30_26/`). Real ρ, the sampler and the
 modular Regev correspondence remain OPEN.
 
+## Phase 30.27: T2/T3 finite (conditional law, TV, mean, finite bounds)
+New modules `Phase30Formal/CountLaw.lean`, `CondLaw.lean`, `CondMean.lean`; anchor `2941c0cc2d2da15e99f52836a451c9ae4040324f56cffcab4941c746a5ea4b1c` (50 files). Matrix:
+`PHASE30_27_OBLIGATIONS.md`; ordinary asymptotic proofs and Mathlib assessment: `PHASE30_27_ASYMPTOTICS.md`.
+TEST ONLY: `gate_d/t2t3_enumeration.py`, supplied `gate_d/third_party_30_26/phase26_independent_oracle.py`.
+
 ## Not formalised (OPEN)
 L2 (size formula), P2 (fixed bit) and P3 [30.26: now CHECKED for rational ρ, see above], T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`

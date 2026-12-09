@@ -3,7 +3,10 @@ phase30_lean/lakefile.toml: OK
 phase30_lean/lake-manifest.json: OK
 phase30_lean/Phase30Formal.lean: OK
 phase30_lean/Phase30Formal/Bridge.lean: OK
+phase30_lean/Phase30Formal/CondLaw.lean: OK
+phase30_lean/Phase30Formal/CondMean.lean: OK
 phase30_lean/Phase30Formal/Cor7.lean: OK
+phase30_lean/Phase30Formal/CountLaw.lean: OK
 phase30_lean/Phase30Formal/Defs.lean: OK
 phase30_lean/Phase30Formal/ExactP0.lean: OK
 phase30_lean/Phase30Formal/InclusionExclusion.lean: OK
@@ -36,6 +39,9 @@ phase30_lean/gate_d/third_party_30_24/PHASE30_24_NEW_ORACLE.py: OK
 phase30_lean/gate_d/third_party_30_25/semantic_bridge_oracle.py: OK
 phase30_lean/gate_d/third_party_30_25/PHASE30_25_ACCEPTANCE_AUDIT.md: OK
 phase30_lean/gate_d/p2p3_enumeration.py: OK
+phase30_lean/gate_d/t2t3_enumeration.py: OK
+phase30_lean/gate_d/third_party_30_26/phase26_independent_oracle.py: OK
+phase30_lean/gate_d/third_party_30_26/PHASE30_26_ACCEPTANCE_AUDIT.md: OK
 phase30_lean/gate_d/out/GATE_D_SUMMARY.json: OK
 phase30_lean/gate_d/out/P0_EXACT_56_PHASE30_22.csv: OK
 expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv: OK
