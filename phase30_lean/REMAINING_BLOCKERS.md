@@ -1,4 +1,4 @@
-# REMAINING_BLOCKERS — after Phase 30.24 (branch research/phase30-24-acceptance, 2026-12-08)
+# REMAINING_BLOCKERS — after Phase 30.25 (branch research/phase30-25-bridge, 2026-12-09)
 
 Changes against 7b430c1 are marked **[Lean gate]** (commit 46ce23d), **[30.22]** (3add1e6), **[30.23]** (a3ec161) and **[30.24]** (this branch).
 
@@ -40,5 +40,10 @@ Toy one-bit Regev model; correctness only; no statement about LWE hardness, IND-
 - A24-01 closed for the demonstrated vector (extra lean_lib); provenance is now decided by .olean location; check files are audited. Residual: the auditor itself, check.sh and the manifest are trusted code; their integrity rests on the out-of-band manifest hash.
 - A24-02 closed: Gate D inputs pinned by the external manifest; the 30.23 runner's coordinated-edit and environment-switch gaps are documented as demonstrated.
 - A24-03 PARTIAL: AI comparison of Lean vs revision 3 (SPEC_COMPARISON_REV3.md) with 5 residual differences (rational rho/chi only; finite-expectation modelling step and noise identity outside Lean; L = ceil(h/2) and the |s|>h example not Lean lemmas; m = 0 extension). Human review pending.
-- Original PHASE30_22_INDEPENDENT_TESTS.py and PHASE30_ENV_AXIOM_AUDIT.lean remain missing (BLOCKED); the 30.24 ChatGPT oracle is a different, new file.
+- [30.25 update] The original PHASE30_22_INDEPENDENT_TESTS.py and PHASE30_ENV_AXIOM_AUDIT.lean were recovered and integrated byte-for-byte; no longer BLOCKED.
 - Not started (by instruction): T2–T5, Phase 30.25.
+
+## [30.25]
+- A24-R1 closed: Gate D executes only verified bytes; stale-cache control added. Trust root: interpreter + stdlib + numpy + launch_gate_d.py (hash published with the anchor); clean checkout recommended, but a planted .pyc can no longer be executed by the acceptance path. The ChatGPT oracles (TEST ONLY) still import via importlib and must be run on a checkout without __pycache__ (verified: 0 .pyc before the runs).
+- Semantic bridge (SEMANTIC_BRIDGE_OBLIGATIONS.md): SB4, SB5, SB6 CHECKED; SB1, SB2, SB3 PARTIAL (real rho, sampler modelling and the match of the integer Regev model with the manuscript scheme OPEN). F03 OPEN -> PARTIAL.
+- Unchanged: T2–T5, P2, P3, L2, F04c, F07, F08–F09 OPEN; C03 BLOCKED; human review (H0–H5, C08) pending; no submission.

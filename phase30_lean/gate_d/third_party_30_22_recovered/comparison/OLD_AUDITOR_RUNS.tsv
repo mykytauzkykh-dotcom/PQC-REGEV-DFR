@@ -1,0 +1,5 @@
+case	old_auditor_exit	old_auditor_summary
+base	0	PROJECT_DECLS 548; THEOREMS 224; BAD 0
+extra_lib	0	PROJECT_DECLS 548; THEOREMS 224; BAD 0
+private_in_lib	1	PROJECT_DECLS 552; THEOREMS 225; BAD 1
+def_in_lib	0	PROJECT_DECLS 552; THEOREMS 224; BAD 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 30.24 negative controls for the Lean acceptance pipeline (A24-01, A24-02, A24-03 and the 30.23 controls).
+# Phase 30.24/30.25 negative controls for the Lean acceptance pipeline (A24-01, A24-02, A24-03 and the 30.23 controls).
 # Usage: scripts/negative_controls.sh <published manifest sha256> <clean tree of a3ec161> <check.sh of 3add1e6>
 # Writes logs/negative_controls_30_24/NEGATIVE_CONTROLS.tsv. Every control runs in a disposable copy.
 # Kinds:  OLD      = the a3ec161 (or 3add1e6) pipeline on its own tree, to reproduce a finding;
@@ -91,6 +91,7 @@ newcopy C6_module_unregistered; printf 'namespace Phase30\ntheorem extra_ok : (1
 newcopy C7_wrong_toolchain; mkdir -p "$WORK/C7_wrong_toolchain/fakebin"; printf '#!/bin/sh\necho "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 0000000000aa, Release)"\n' > "$WORK/C7_wrong_toolchain/fakebin/lean"; chmod +x "$WORK/C7_wrong_toolchain/fakebin/lean"; iso C7_wrong_toolchain nonzero "$WORK/C7_wrong_toolchain/fakebin"
 newcopy C8_build_failure; printf '\ntheorem broken : (1 : Nat) = := rfl\n' >> "$WORK/C8_build_failure/phase30_lean/Phase30Formal/Cor7.lean"; iso C8_build_failure nonzero
 newcopy C9_main_renamed; sed -i 's/^theorem cor7_P0 /theorem cor7_P0_renamed /' "$WORK/C9_main_renamed/phase30_lean/Phase30Formal/Cor7.lean"; iso C9_main_renamed nonzero
+newcopy C11_def_with_native; printf '\nnamespace Phase30\ndef probeD : Bool := true\ndef usesNative : probeD = true := Lean.ofReduceBool probeD true rfl\nend Phase30\n' >> "$WORK/C11_def_with_native/phase30_lean/Phase30Formal/Cor7.lean"; iso C11_def_with_native nonzero
 newcopy C10_test_mismatch; printf '\n#eval "MISMATCH (planted)"\n' >> "$WORK/C10_test_mismatch/phase30_lean/RegressionTestsP0.lean"; iso C10_test_mismatch nonzero
 # A24-01
 newcopy N1_extra_lean_lib; (cd "$WORK/N1_extra_lean_lib/phase30_lean" && mkdir -p Extra && printf '%s\n' "$BAD" > Extra/Bad.lean && printf '\n[[lean_lib]]\nname = "Extra"\n' >> lakefile.toml && echo "import Extra.Bad" >> Phase30Formal.lean); iso N1_extra_lean_lib nonzero

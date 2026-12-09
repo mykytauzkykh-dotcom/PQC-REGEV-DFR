@@ -9,6 +9,7 @@ phase30_lean/Phase30Formal/ExactP0.lean: OK
 phase30_lean/Phase30Formal/InclusionExclusion.lean: OK
 phase30_lean/Phase30Formal/Masks.lean: OK
 phase30_lean/Phase30Formal/Rational.lean: OK
+phase30_lean/Phase30Formal/SemanticBridge.lean: OK
 phase30_lean/Phase30Formal/Step.lean: OK
 phase30_lean/Phase30Formal/T1M.lean: OK
 phase30_lean/Phase30Formal/Threshold.lean: OK
@@ -24,6 +25,10 @@ phase30_lean/gate_d/p0_gate_d.py: OK
 phase30_lean/gate_d/p0_gate_d_strict.py: OK
 phase30_lean/gate_d/p0_gate_d_accept.py: OK
 phase30_lean/gate_d/negative_controls_gate_d.py: OK
+phase30_lean/gate_d/launch_gate_d.py: OK
+phase30_lean/gate_d/cache_control.py: OK
+phase30_lean/gate_d/third_party_30_22_recovered/PHASE30_22_INDEPENDENT_TESTS.py: OK
+phase30_lean/gate_d/third_party_30_22_recovered/PHASE30_ENV_AXIOM_AUDIT.lean: OK
 phase30_lean/gate_d/third_party/PHASE30_LEAN_INDEPENDENT_TESTS.py: OK
 phase30_lean/gate_d/third_party_30_24/PHASE30_24_NEW_ORACLE.py: OK
 phase30_lean/gate_d/out/GATE_D_SUMMARY.json: OK

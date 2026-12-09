@@ -1,0 +1,4 @@
+manifest 1d9394dbb866b445f061ceed39109f0eae64317869055d81487b4b3f45ad184b: 39 files OK
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)
+TEST ONLY: PASS (regression files: exit 0, no mismatch, audited)
+ALL CHECKS PASS

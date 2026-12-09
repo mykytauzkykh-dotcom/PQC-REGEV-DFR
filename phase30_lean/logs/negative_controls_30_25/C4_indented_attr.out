@@ -1,0 +1,2 @@
+manifest 1bf21bc6e00ff71c69feaf30eb7553368d27e2d7d58bf3b26e5425e96b1a4f5f: 39 files OK
+CHECK FAILED: axiom audit, proof stage (see logs/LEAN_AXIOM_AUDIT.txt)

@@ -96,6 +96,24 @@ example : ∀ (q : Int) (d : List (Nat × Int)) (j k : Nat),
 example : ∀ (q : Int) (d : List (Nat × Int)) (m A B : Nat), cor7rhs q d m A B =
     rsum (m + 1) (fun i => rsum (m - i + 1) (fun j =>
       binom m i * binom (m - i) j * rsum A (pA q d i) * rsum B (pC q d j) * w0 q d ^ (m - i - j))) := fun _ _ _ _ _ => rfl
+-- Phase 30.25 semantic-bridge objects (new definitions; baseline definitions above unchanged)
+example : ∀ (q s : Int), stepRHS q s =
+    if -L q < s ∧ s < L q then 0 else if s = L q then a2p q else if s = -L q then a2m q else 2 := fun _ _ => rfl
+example : ∀ (x y : Int) (xs ys : List Int), dot (x :: xs) (y :: ys) = x * y + dot xs ys := fun _ _ _ _ => rfl
+example : ∀ ys : List Int, dot [] ys = 0 := fun _ => rfl
+example : ∀ xs : List Int, dot xs [] = 0 := fun xs => by cases xs <;> rfl
+example : ∀ (n : Nat) (a : List Int) (as : List (List Int)) (ms : List Bool),
+    selVec n (a :: as) (true :: ms) = List.zipWith (· + ·) a (selVec n as ms) := fun _ _ _ _ => rfl
+example : ∀ (n : Nat) (a : List Int) (as : List (List Int)) (ms : List Bool),
+    selVec n (a :: as) (false :: ms) = selVec n as ms := fun _ _ _ _ => rfl
+example : ∀ (n : Nat) (ms : List Bool), selVec n [] ms = List.replicate n 0 := fun _ ms => by cases ms <;> rfl
+example : ∀ (n : Nat) (as : List (List Int)), selVec n as [] = List.replicate n 0 := fun _ as => by cases as <;> rfl
+example : ∀ (n : Nat) (rows : List (List Int × Int)) (r : List Bool), regevU n rows r = selVec n (rows.map Prod.fst) r :=
+  fun _ _ _ => rfl
+example : ∀ (q : Int) (s : List Int) (rows : List (List Int × Int)) (r : List Bool) (μ : Int),
+    regevV q s rows r μ = maskSum (rows.map (fun p => dot p.1 s + p.2)) r + μ * h q := fun _ _ _ _ _ => rfl
+example : ∀ (q : Int) (n : Nat) (s : List Int) (rows : List (List Int × Int)) (r : List Bool) (μ : Int),
+    regevD q n s rows r μ = regevV q s rows r μ - dot (regevU n rows r) s := fun _ _ _ _ _ _ => rfl
 -- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
 example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
 example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide

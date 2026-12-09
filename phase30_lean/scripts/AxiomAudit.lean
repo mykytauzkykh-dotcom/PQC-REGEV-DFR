@@ -28,11 +28,14 @@ def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 def libraryModules : List Name :=
   [`Phase30Formal, `Phase30Formal.Defs, `Phase30Formal.Step, `Phase30Formal.Masks, `Phase30Formal.T1M,
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
-   `Phase30Formal.Rational, `Phase30Formal.Cor7]
+   `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge]
 def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
 def localModules : List Name := libraryModules ++ checkFileModules
 /-- `.lean` files that are not modules of the audited environment. -/
-def registeredScripts : List String := ["scripts/AxiomAudit.lean"]
+def registeredScripts : List String :=
+  ["scripts/AxiomAudit.lean",
+   -- historical ChatGPT auditor (Phase 30.22), kept byte-for-byte for comparison; not part of the audited environment
+   "gate_d/third_party_30_22_recovered/PHASE30_ENV_AXIOM_AUDIT.lean"]
 
 def mainTheorems : List Name :=
   [`Phase30.step_form, `Phase30.T1M_core, `Phase30.T1M, `Phase30.T1M_small_entries, `Phase30.T1M_small,
@@ -42,7 +45,11 @@ def mainTheorems : List Name :=
    `Phase30.NNQ.mk_eq_iff, `Phase30.P0_eq_rect, `Phase30.P0_le_one, `Phase30.P0_nonneg, `Phase30.PrD_add_P0,
    `Phase30.P0_selector_indep, `Phase30.DFR_le_one, `Phase30.dfr_den_pos, `Phase30.denom_pow_pos,
    `Phase30.G_split, `Phase30.coef_eq_T, `Phase30.cor7_printed, `Phase30.cor7_P0, `Phase30.A_coef_reduced,
-   `Phase30.C_coef_reduced, `Phase30.tcoef_outside, `Phase30.thresholds_pos]
+   `Phase30.C_coef_reduced, `Phase30.tcoef_outside, `Phase30.thresholds_pos,
+   -- Phase 30.25 semantic bridge
+   `Phase30.T1M_any_positive_weights, `Phase30.weight_eq_pow, `Phase30.weight_append, `Phase30.marginal_true,
+   `Phase30.marginal_false, `Phase30.regev_noise_identity, `Phase30.f2_eq_regev_failures, `Phase30.dec_congr,
+   `Phase30.L_eq_ceil_half_h, `Phase30.step_form_fails_beyond_h, `Phase30.T1M_m0]
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"

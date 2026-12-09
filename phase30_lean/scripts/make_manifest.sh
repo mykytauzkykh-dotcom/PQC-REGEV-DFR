@@ -10,6 +10,8 @@ FILES=(
   $P/Acceptance.lean $P/FrozenSpec.lean $P/RegressionTests.lean $P/RegressionTestsP0.lean
   $P/scripts/check.sh $P/scripts/AxiomAudit.lean $P/scripts/negative_controls.sh $P/scripts/make_manifest.sh
   $P/gate_d/p0_gate_d.py $P/gate_d/p0_gate_d_strict.py $P/gate_d/p0_gate_d_accept.py $P/gate_d/negative_controls_gate_d.py
+  $P/gate_d/launch_gate_d.py $P/gate_d/cache_control.py
+  $P/gate_d/third_party_30_22_recovered/PHASE30_22_INDEPENDENT_TESTS.py $P/gate_d/third_party_30_22_recovered/PHASE30_ENV_AXIOM_AUDIT.lean
   $P/gate_d/third_party/PHASE30_LEAN_INDEPENDENT_TESTS.py $P/gate_d/third_party_30_24/PHASE30_24_NEW_ORACLE.py
   $P/gate_d/out/GATE_D_SUMMARY.json $P/gate_d/out/P0_EXACT_56_PHASE30_22.csv
   expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv phase30_closure/P0_EXACT_56_CLAUDE.csv

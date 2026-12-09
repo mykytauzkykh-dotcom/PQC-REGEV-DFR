@@ -1,0 +1,3 @@
+/home/claude/p30lean/repo/phase30_lean/gate_d/third_party_30_22_recovered/PHASE30_ENV_AXIOM_AUDIT.lean:7:0: error: NONSTANDARD _private.Phase30Formal.ExactP0.0.Phase30.auditHidden: [Lean.ofReduceBool, Lean.trustCompiler]
+PROJECT_DECLS 552; THEOREMS 225; BAD 1
+/home/claude/p30lean/repo/phase30_lean/gate_d/third_party_30_22_recovered/PHASE30_ENV_AXIOM_AUDIT.lean:7:0: error: Environment axiom audit rejected

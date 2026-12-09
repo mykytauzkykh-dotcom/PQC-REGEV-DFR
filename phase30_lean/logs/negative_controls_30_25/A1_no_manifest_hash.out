@@ -1,0 +1,1 @@
+CHECK FAILED: usage: scripts/check.sh <expected manifest sha256> (no argument given)

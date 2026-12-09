@@ -1,0 +1,7 @@
+original PHASE30_22_INDEPENDENT_TESTS.py sha256 488da15dd6ff53689d7e6620376d154f64839f50a6a16451929f50bf994c2200 (expected 488da15dd6ff53689d7e6620376d154f64839f50a6a16451929f50bf994c2200)
+target p0_gate_d.py sha256 c5a4a05fbaf0830ad876f4f66a54d67dc2caf35f069c934701a354445d484f4b in clean clone of 1983309; .pyc files in clone before run: 0
+python 3.13.18
+$ python3 -I -B PHASE30_22_INDEPENDENT_TESTS.py /tmp/clean25
+Independent reachable-residue oracle: 1000 seeded random cases, zero mismatches
+EXIT CODE: 0
+seconds 0.3

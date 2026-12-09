@@ -79,6 +79,14 @@ unsafe one. `FrozenSpec.lean` freezes every definition body by `rfl`. `SPEC_COMP
 (AI comparison; human review pending). Controls: `scripts/negative_controls.sh` (33) and `gate_d/negative_controls_gate_d.py` (20 runs).
 The `check.sh` description above (Phase 30.23) is superseded by the header of `scripts/check.sh`.
 
+## Phase 30.25: A24-R1 and the scoped semantic bridge
+New anchor (SHA-256 of `acceptance/ACCEPTANCE_MANIFEST.sha256`, 39 files):
+`ce7e4f2764b62746a13ac8c94d4f4ddee8684bcbde7208030d2641eb22997391` (the 30.24 anchor `0e9d4c78…9162` belongs to the
+30.24 tree and stays valid for it). Gate D acceptance: `python3 -I gate_d/launch_gate_d.py --root <repo> --out <dir>
+--manifest-sha256 <anchor>`; the launcher and the runner execute only verified bytes (no `.pyc`). Semantic bridge:
+`Phase30Formal/SemanticBridge.lean`, `SEMANTIC_BRIDGE_OBLIGATIONS.md`. Recovered 30.22 files:
+`gate_d/third_party_30_22_recovered/` (with `AUDITOR_COMPARISON.md`).
+
 ## Not formalised (OPEN)
 L2 (size formula), P2 (fixed bit), P3, T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`

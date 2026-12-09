@@ -84,6 +84,28 @@ example : ∀ (q : Int) (d : List (Nat × Int)) (A B m u v : Nat), ¬ (u < A ∧
   @tcoef_outside
 example : ∀ (q : Int), 4 ≤ q → 0 < (L q).toNat ∧ 0 < (Lm q).toNat := @thresholds_pos
 
+-- Phase 30.25 semantic bridge (appended; the statements above are unchanged)
+example : ∀ (q : Int), 4 ≤ q → ∀ (wt : List Bool → Nat) (e : List Int), (∀ msk, msk.length = e.length → 0 < wt msk) →
+    (0 < ((allMasks e.length).map (fun msk => wt msk * f2 q (maskSum e msk))).sum ↔ (L q ≤ U q e ∨ Lm q ≤ V q e)) :=
+  @T1M_any_positive_weights
+example : ∀ (a b : Nat) (msk : List Bool), weight a b msk = a ^ (msk.count true) * (b - a) ^ (msk.count false) :=
+  @weight_eq_pow
+example : ∀ (a b : Nat) (m1 m2 : List Bool), weight a b (m1 ++ m2) = weight a b m1 * weight a b m2 := @weight_append
+example : ∀ (a b : Nat), a ≤ b → ∀ n, ((allMasks n).map (fun m => weight a b (true :: m))).sum = a * b ^ n := @marginal_true
+example : ∀ (a b : Nat), a ≤ b → ∀ n, ((allMasks n).map (fun m => weight a b (false :: m))).sum = (b - a) * b ^ n :=
+  @marginal_false
+example : ∀ (q : Int) (n : Nat) (s : List Int) (rows : List (List Int × Int)) (r : List Bool) (μ : Int),
+    (∀ p ∈ rows, p.1.length = n) → regevD q n s rows r μ = μ * h q + maskSum (rows.map Prod.snd) r := @regev_noise_identity
+example : ∀ (q : Int) (n : Nat) (s : List Int) (rows : List (List Int × Int)) (r : List Bool), (∀ p ∈ rows, p.1.length = n) →
+    f2 q (maskSum (rows.map Prod.snd) r)
+      = (if dec q (regevD q n s rows r 0 % q) ≠ 0 then 1 else 0) + (if dec q (regevD q n s rows r 1 % q) ≠ 1 then 1 else 0) :=
+  @f2_eq_regev_failures
+example : ∀ (q x y : Int), x % q = y % q → dec q x = dec q y := @dec_congr
+example : ∀ (q : Int), L q = (h q + 1) / 2 := @L_eq_ceil_half_h
+example : h 4 < 3 ∧ f2 4 3 = 1 ∧ stepRHS 4 3 = 2 ∧ f2 4 3 ≠ stepRHS 4 3 := step_form_fails_beyond_h
+example : ∀ (q : Int), 4 ≤ q → ∀ (a b : Nat),
+    DFRnum q a b [] = 0 ∧ U q [] = 0 ∧ V q [] = 0 ∧ U q [] < L q ∧ V q [] < Lm q := @T1M_m0
+
 #print axioms Phase30.cor7_P0
 #print axioms Phase30.P0_eq_rect
 #print axioms Phase30.T1M
