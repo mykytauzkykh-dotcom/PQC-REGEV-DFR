@@ -1,0 +1,9 @@
+old 30.24 runner, acceptance, python -I	0	True	0	True	OK | src==manifest: True
+old 30.24 runner, acceptance, python -I -B	0	True	0	True	OK | src==manifest: True
+new runner, acceptance, python -I	0	False	0	False	OK | src==manifest: True
+new runner via verified launcher, python -I	0	False	0	False	OK | src==manifest: True
+new runner, negative-control mode	3	False	3	False	OK | src==manifest: True
+verified launcher without -I (refused)	1	False	1	False	OK | src==manifest: True
+CACHE CONTROL: all as expected
+
+exit=0

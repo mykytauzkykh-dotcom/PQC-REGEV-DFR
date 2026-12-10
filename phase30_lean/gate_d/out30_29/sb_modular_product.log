@@ -1,0 +1,11 @@
+baseline failures: 0
+MUTATION drop noise from b: DETECTED (221 failing checks; first: decMod_eq)
+MUTATION v + <u,s> instead of minus: DETECTED (557 failing checks; first: decMod_eq)
+MUTATION wrong h = ceil(q/2): DETECTED (84 failing checks; first: decMod_eq)
+MUTATION selector weight b instead of b-a: DETECTED (177 failing checks; first: DFRnum_modular)
+MUTATION biased message bit: DETECTED (97 failing checks; first: EXP_one)
+MUTATION F04c coefficient 1 instead of 1/2: DETECTED (6 failing checks; first: F04c_bound)
+MUTATION Markov with T+1: DETECTED (29 failing checks; first: markov)
+MUTATION level from (q-1)/4: DETECTED (932 failing checks; first: T5_residues)
+RESULT PASS
+exit=0 seconds=104

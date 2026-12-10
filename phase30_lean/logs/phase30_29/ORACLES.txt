@@ -1,0 +1,19 @@
+== python3 -I -B phase30_lean/gate_d/third_party_30_22_recovered/PHASE30_22_INDEPENDENT_TESTS.py /tmp/o29
+Independent reachable-residue oracle: 1000 seeded random cases, zero mismatches
+exit=0
+== python3 -I -B phase30_lean/gate_d/third_party_30_24/PHASE30_24_NEW_ORACLE.py /tmp/o29
+TEST ONLY: 1000/1000; seed 3024; zero mismatches
+exit=0
+== python3 -I -B phase30_lean/gate_d/third_party_30_25/semantic_bridge_oracle.py
+TEST ONLY: 10000 modular-Regev cases, 2000 arbitrary-positive-weight cases, 1000 Bernoulli cases, 9997 threshold/empty-key cases; all PASS
+exit=0
+== python3 -I -B phase30_lean/gate_d/third_party_30_26/phase26_independent_oracle.py
+P2/P3 TEST ONLY: 62986 literal bit checks; 5000 bounded fixed-key groups; 5000 independent H coefficient groups; no mismatches
+T2/T3 finite preparations: 400 exact conditional-law, TV and mean groups; no mismatches
+exit=0
+== python3 -I -B phase30_lean/gate_d/third_party_30_27/phase27_independent_oracle.py
+TEST ONLY PASS: 575 exact T2/T3 domains; T2c active 143; epsilon-prime >=1: 64; lambda>=1: 119; 186 T4 finite-difference polynomial checks
+exit=0
+== python3 -I -B phase30_lean/gate_d/third_party_30_28/phase28_independent_oracle.py
+TEST ONLY PASS: 2640 direct pattern/branch identities; 277875 exponent checks; 132 leading-factor checks
+exit=0

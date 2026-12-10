@@ -1,0 +1,3 @@
+manifest c2cc56c2b568ddae2b182303e6ee7abffd695d76bdbe9aab8209ad33b6fc03d5: 60 files OK
+PROOF: PASS (manifest, toolchain, scan, build, verbatim statements, frozen definitions, environment audit)
+CHECK FAILED: axiom audit, test stage
