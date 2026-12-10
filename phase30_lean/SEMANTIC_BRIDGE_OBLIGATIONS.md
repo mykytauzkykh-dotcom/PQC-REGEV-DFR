@@ -37,3 +37,10 @@ Status: P26-R1 remains OPEN in Lean. An isolated, pinned Mathlib prototype (sepa
 formalise (1)–(2); it is proposed only and was NOT added.
 
 The modular Regev correspondence on well-formed dimensions (SB3(i)) and the sampler modelling (SB2) remain separate OPEN obligations.
+
+## [30.29] Update (history above unchanged)
+* **SB2**: finite idealised product space proved in `Reconcile.lean` (`EXP_one`, `EXP_factor`, `EXP_fail`, `EXP_fail_modular`, `EXP_pub_modular`, `weight_half`). Correspondence with an actual RNG/sampler/runtime remains a modelling assumption (OPEN).
+* **SB3(i)**: explicit modular scheme with enforced dimensions in `ModRegev.lean` (`WF`, `modRes_eq`, `decMod_eq`, `failMod_bits`, `failMod_f2`, `DFRnum_modular`). The identification with the manuscript's scheme was compared by the AI (manuscript l. 62–104); human comparison pending.
+* **SB1**: unchanged (real rho ORDINARY; see also PHASE30_29_ERRATA_AND_REAL_BRIDGE.md §3).
+* Details and the F01–F07 mapping: PHASE30_29_SCHEME_BRIDGE.md.
+

@@ -236,6 +236,20 @@ example : ∀ (d : List (Nat × Int)) (v : Int), wAt d v = (d.map (fun p => if p
 example : ∀ (d : List (Nat × Int)) (v : Int), lawNot d v = d.filter (fun p => p.2 != v) := fun _ _ => rfl
 -- sanity values (kernel decide): factorials, A2 counterexample pattern, exponents for B = 2, Δ = 5
 example : fct 5 = 120 ∧ rising 3 2 = 20 ∧ expo 2 5 2 1 1 = 5 ∧ expo 2 5 3 1 1 = 7 ∧ expo 2 5 1 5 5 = 5 := by decide
+-- Phase 30.29 definitions (appended)
+example : ∀ (q : Int) (x : List Int), modv q x = x.map (fun t => t % q) := fun _ _ => rfl
+example : ∀ (q : Int) (A : List (List Int)) (s e : List Int), pkB q A s e = List.zipWith (fun a ei => (dot a s + ei) % q) A e :=
+  fun _ _ _ _ => rfl
+example : ∀ (q : Int) (n : Nat) (A : List (List Int)) (r : List Bool), ctU q n A r = modv q (selVec n A r) := fun _ _ _ _ => rfl
+example : ∀ (q : Int) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int),
+    ctV q A s e r μ = (maskSum (pkB q A s e) r + μ * h q) % q := fun _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (n : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int),
+    decMod q n A s e r μ = dec q ((ctV q A s e r μ - dot (ctU q n A r) s) % q) := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (q : Int) (n : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int),
+    failMod q n A s e r μ = if decMod q n A s e r μ ≠ μ then 1 else 0 := fun _ _ _ _ _ _ _ => rfl
+example : ∀ (d : List (Nat × Int)) (a b m : Nat) (F : List Int → List Bool → Int → Nat),
+    EXP d a b m F = sumK (keys d m) (fun k => ((allMasks m).map (fun r => weight a b r * (F k r 0 + F k r 1))).sum) :=
+  fun _ _ _ _ _ => rfl
 -- sanity values pinned by evaluation (kernel `decide`): thresholds for each residue class mod 4
 example : L 4 = 1 ∧ Lm 4 = 1 ∧ L 5 = 1 ∧ Lm 5 = 2 ∧ L 6 = 2 ∧ Lm 6 = 2 ∧ L 7 = 2 ∧ Lm 7 = 2 := by decide
 example : cent 6 3 = 3 ∧ cent 6 (-3) = 3 ∧ cent 7 3 = 3 ∧ cent 7 4 = -3 ∧ cent 4 4 = 0 := by decide

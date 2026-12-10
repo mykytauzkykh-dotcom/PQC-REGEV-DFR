@@ -294,6 +294,40 @@ example : ∀ (d : List (Nat × Int)) (B : Int) (m : Nat), ∀ (t : Nat) (g : Li
 example : ∀ (d : List (Nat × Int)) (v : Int) (t : Nat), sumK (keys d t) (fun k => if k.all (fun x => x == v) then 1 else 0) = wAt d v ^ t := @Phase30.all_value_mass
 example : ∀ (B Δ : Int) (hB : 2 ≤ B) (π : List Int) (hπ : ∀ x ∈ π, x = B - 1) (w r s k : Nat) (hΔ : Δ = (π.length : Int) + B * (k : Int)), gk B Δ π w r s k = w * r ^ π.length := @Phase30.gk_allBm1
 example : ∀ (d : List (Nat × Int)) (B : Int) (m Δ : Nat), sumK (keys d m) (fun k => if (nonB B k).length = Δ then (if (nonB B k).all (fun x => x == B - 1) then 1 else 0) else 0) = binom m Δ * wAt d B ^ (m - Δ) * wAt (lawNot d B) (B - 1) ^ Δ := @Phase30.dominant_mass
+-- Phase 30.29 ModRegev (appended; all statements above unchanged)
+example : ∀ (q : Int) (x s : List Int), dot (modv q x) s % q = dot x s % q := @Phase30.dot_emod
+example : ∀ (q : Int) (x : List Int) (r : List Bool), maskSum (modv q x) r % q = maskSum x r % q := @Phase30.maskSum_emod
+example : ∀ (q : Int) (A : List (List Int)) (s e : List Int) (hl : A.length = e.length), pkB q A s e = modv q ((List.zip A e).map (fun p => dot p.1 s + p.2)) := @Phase30.pkB_eq
+example : ∀ (q : Int) (n m : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int) (wf : WF n m A s e r), (ctV q A s e r μ - dot (ctU q n A r) s) % q = (μ * h q + maskSum e r) % q := @Phase30.modRes_eq
+example : ∀ (q : Int) (n m : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int) (wf : WF n m A s e r), decMod q n A s e r μ = dec q (μ * h q + maskSum e r) := @Phase30.decMod_eq
+example : ∀ (q : Int) (n m : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (wf : WF n m A s e r), failMod q n A s e r 0 = fbit q 0 (maskSum e r) ∧ failMod q n A s e r 1 = fbit q 1 (maskSum e r) := @Phase30.failMod_bits
+example : ∀ (q : Int) (n m : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (wf : WF n m A s e r), failMod q n A s e r 0 + failMod q n A s e r 1 = f2 q (maskSum e r) := @Phase30.failMod_f2
+example : ∀ (q : Int) (n m : Nat) (A : List (List Int)) (s e : List Int) (a b : Nat) (hrows : ∀ x ∈ A, x.length = n) (hs : s.length = n) (hA : A.length = m) (he : e.length = m), DFRnum q a b e = ((allMasks m).map (fun r => weight a b r * (failMod q n A s e r 0 + failMod q n A s e r 1))).sum := @Phase30.DFRnum_modular
+example : ∀ (q : Int) (n : Nat) (A : List (List Int)) (s e : List Int) (r : List Bool) (μ : Int), decMod q n A s e r μ = 0 ∨ decMod q n A s e r μ = 1 := @Phase30.decMod_bit
+example : ∀ (q : Int) (hq : 0 < q) (n : Nat) (A : List (List Int)) (r : List Bool), ∀ x ∈ ctU q n A r, 0 ≤ x ∧ x < q := @Phase30.ctU_range
+example : decMod 8 2 [[1, 2], [3, 5], [7, 0]] [2, 3] [1, 0, -1] [true, false, true] 0 = 0 ∧ decMod 8 2 [[1, 2], [3, 5], [7, 0]] [2, 3] [1, 0, -1] [true, false, true] 1 = 1 ∧ failMod 8 2 [[1, 2], [3, 5], [7, 0]] [2, 3] [1, 1, 1] [true, true, true] 0 + failMod 8 2 [[1, 2], [3, 5], [7, 0]] [2, 3] [1, 1, 1] [true, true, true] 1 = f2 8 3 := Phase30.modRegev_example
+example : dot [1, 1] [5] = 5 := Phase30.dot_truncates
+-- Phase 30.29 Reconcile (appended; all statements above unchanged)
+example : ∀ (a b : Nat) (hab : a ≤ b) (e : List Int) (P : Int → Bool), wmass a b e P + wmass a b e (fun s => !P s) = b ^ e.length := @Phase30.wmass_add_compl
+example : ∀ (a b : Nat) (hab : a ≤ b) (d : List (Nat × Int)) (m : Nat) (P : Int → Bool), jmass a b d m P + jmass a b d m (fun s => !P s) = b ^ m * total d ^ m := @Phase30.jmass_add_compl
+example : ∀ (b m : Nat) (d : List (Nat × Int)) (hb : 0 < b) (hW : 0 < total d), 0 < 2 * b ^ m ∧ 0 < 2 * b ^ m * total d ^ m := @Phase30.L2_denoms_pos
+example : ∀ (r s n P : Nat), RemN r s n P 0 = 0 := @Phase30.RemN_zero
+example : ∀ (d : List (Nat × Int)) (w : Nat) (x : Int) (hx : (w, x) ∈ d) (m : Nat), (w ^ m, List.replicate m x) ∈ keys d m := @Phase30.mem_keys_replicate
+example : ∀ (t k : Nat), maskSum (List.replicate (t + k) 1) (List.replicate t true ++ List.replicate k false) = t := @Phase30.maskSum_ones
+example : ∀ (a b : Nat) (ha : 0 < a) (hab : a < b) (t m : Nat) (ht : t ≤ m), 0 < wmass a b (List.replicate m 1) (fun s => decide (s = (t : Int))) := @Phase30.wmass_ones_pos
+example : ∀ (q B : Int) (hq : 4 ≤ q) (a b : Nat) (d : List (Nat × Int)) (m : Nat) (hd : ∀ p ∈ d, -B ≤ p.2 ∧ p.2 ≤ B) (hm : (m : Int) * B ≤ h q), jmass a b d m (fun s => decide (s = L q)) ≤ sumK (keys d m) (fun k => DFRnum q a b k) := @Phase30.F04c_bound
+example : ∀ (q : Int) (hq : 4 ≤ q) (a b : Nat) (ha : 0 < a) (hab : a < b) (d : List (Nat × Int)) (w : Nat) (hw : 0 < w) (h1 : (w, (1 : Int)) ∈ d) (m : Nat) (hLm : L q ≤ m), 0 < jmass a b d m (fun s => decide (s = L q)) := @Phase30.F04c_pos
+example : ∀ (K : List (Nat × List Int)) (g : List Int → Nat) (T : Nat), T * sumK K (fun k => if T ≤ g k then 1 else 0) ≤ sumK K g := @Phase30.markov_keys
+example : ∀ (q : Int) (a b : Nat) (d : List (Nat × Int)) (m T : Nat), T * sumK (keys d m) (fun k => if T ≤ DFRnum q a b k then 1 else 0) ≤ sumK (keys d m) (fun k => DFRnum q a b k) := @Phase30.markov_DFR
+example : ∀ (d : List (Nat × Int)) (a b m : Nat) (hab : a ≤ b), EXP d a b m (fun _ _ _ => 1) = 2 * b ^ m * total d ^ m := @Phase30.EXP_one
+example : ∀ (d : List (Nat × Int)) (a b m : Nat) (G : List Int → Nat) (H : List Bool → Nat) (M : Int → Nat), EXP d a b m (fun k r μ => G k * H r * M μ) = sumK (keys d m) G * ((allMasks m).map (fun r => weight a b r * H r)).sum * (M 0 + M 1) := @Phase30.EXP_factor
+example : ∀ (q : Int) (d : List (Nat × Int)) (a b m : Nat), EXP d a b m (fun k r μ => fbit q μ (maskSum k r)) = sumK (keys d m) (fun k => DFRnum q a b k) := @Phase30.EXP_fail
+example : ∀ (q : Int) (n : Nat) (d : List (Nat × Int)) (a b m : Nat) (A : List (List Int)) (s : List Int) (hrows : ∀ x ∈ A, x.length = n) (hs : s.length = n) (hA : A.length = m), EXP d a b m (fun k r μ => failMod q n A s k r μ) = sumK (keys d m) (fun k => DFRnum q a b k) := @Phase30.EXP_fail_modular
+example : ∀ (q : Int) (n : Nat) (d : List (Nat × Int)) (a b m : Nat) (pub : List (Nat × (List (List Int) × List Int))) (hwf : ∀ p ∈ pub, (∀ x ∈ p.2.1, x.length = n) ∧ p.2.2.length = n ∧ p.2.1.length = m), (pub.map (fun p => p.1 * EXP d a b m (fun k r μ => failMod q n p.2.1 p.2.2 k r μ))).sum = (pub.map Prod.fst).sum * sumK (keys d m) (fun k => DFRnum q a b k) := @Phase30.EXP_pub_modular
+example : ∀ (r : List Bool), weight 1 2 r = 1 := @Phase30.weight_half
+example : ∀ (Lv q Δ mB : Int) (hq : q = 4 * Lv - 2 ∨ q = 4 * Lv - 1 ∨ q = 4 * Lv ∨ q = 4 * Lv + 1) (hmB : mB = Lv + Δ), L q = Lv ∧ 2 * Lv - 1 ≤ h q ∧ Lv ≤ Lm q ∧ mB - 2 * Δ - 1 ≤ h q - mB ∧ (Δ ≤ Lv - 1 → mB ≤ h q) ∧ (Δ < Lv → mB < Lv + Lm q) := @Phase30.T5_setting
+example : ∀ (Lv q : Int) (hL : L q = Lv), q = 4 * Lv - 2 ∨ q = 4 * Lv - 1 ∨ q = 4 * Lv ∨ q = 4 * Lv + 1 := @Phase30.T5_residues
+
 
 #print axioms Phase30.cor7_P0
 #print axioms Phase30.P0_eq_rect

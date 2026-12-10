@@ -1,0 +1,8 @@
+{
+ "rows": 180,
+ "exact_ok": 100,
+ "interval_ok": 80,
+ "hex_matches_archive": 180,
+ "failures": []
+}
+exit=0

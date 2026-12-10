@@ -1,20 +1,20 @@
 $ lake build
-⚠ [2/21] Built Phase30Formal.Defs
+⚠ [2/23] Built Phase30Formal.Defs
 warning: ././././Phase30Formal/Defs.lean:48:4: unused variable `x`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [3/21] Built Phase30Formal.Step
+⚠ [3/23] Built Phase30Formal.Step
 warning: ././././Phase30Formal/Step.lean:9:32: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: ././././Phase30Formal/Step.lean:49:33: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: ././././Phase30Formal/Step.lean:50:34: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [4/21] Built Phase30Formal.Masks
+⚠ [4/23] Built Phase30Formal.Masks
 warning: ././././Phase30Formal/Masks.lean:77:31: unused variable `hq`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-✔ [5/21] Built Phase30Formal.T1M
-✔ [6/21] Built Phase30Formal.Bridge
-⚠ [7/21] Built Phase30Formal.InclusionExclusion
+✔ [5/23] Built Phase30Formal.T1M
+✔ [6/23] Built Phase30Formal.Bridge
+⚠ [7/23] Built Phase30Formal.InclusionExclusion
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
@@ -23,18 +23,20 @@ warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has b
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:8: `decide_True` has been deprecated: use `decide_true` instead
 warning: ././././Phase30Formal/InclusionExclusion.lean:30:21: `decide_False` has been deprecated: use `decide_false` instead
-✔ [8/21] Built Phase30Formal.Threshold
-✔ [9/21] Built Phase30Formal.ExactP0
-✔ [10/21] Built Phase30Formal.Rational
-✔ [11/21] Built Phase30Formal.Cor7
-✔ [12/21] Built Phase30Formal.SemanticBridge
-✔ [13/21] Built Phase30Formal.PerKey
-✔ [14/21] Built Phase30Formal.PropH
-✔ [15/21] Built Phase30Formal.CountLaw
-✔ [16/21] Built Phase30Formal.CondLaw
-✔ [17/21] Built Phase30Formal.CondMean
-✔ [18/21] Built Phase30Formal.Moments
-✔ [19/21] Built Phase30Formal.GeneralB
-✔ [20/21] Built Phase30Formal
+✔ [8/23] Built Phase30Formal.Threshold
+✔ [9/23] Built Phase30Formal.ExactP0
+✔ [10/23] Built Phase30Formal.Rational
+✔ [11/23] Built Phase30Formal.Cor7
+✔ [12/23] Built Phase30Formal.SemanticBridge
+✔ [13/23] Built Phase30Formal.PerKey
+✔ [14/23] Built Phase30Formal.ModRegev
+✔ [15/23] Built Phase30Formal.PropH
+✔ [16/23] Built Phase30Formal.CountLaw
+✔ [17/23] Built Phase30Formal.CondLaw
+✔ [18/23] Built Phase30Formal.CondMean
+✔ [19/23] Built Phase30Formal.Moments
+✔ [20/23] Built Phase30Formal.GeneralB
+✔ [21/23] Built Phase30Formal.Reconcile
+✔ [22/23] Built Phase30Formal
 Build completed successfully.
 EXIT CODE: 0

@@ -17,6 +17,7 @@ FILES=(
   $P/gate_d/p2p3_enumeration.py
   $P/gate_d/t2t3_enumeration.py $P/gate_d/third_party_30_26/phase26_independent_oracle.py $P/gate_d/third_party_30_26/PHASE30_26_ACCEPTANCE_AUDIT.md
   $P/gate_d/t4t5_enumeration.py $P/gate_d/third_party_30_27/phase27_independent_oracle.py $P/gate_d/third_party_30_27/PHASE30_27_ACCEPTANCE_AUDIT.md
+  $P/gate_d/sb_modular_product.py $P/gate_d/third_party_30_28/phase28_independent_oracle.py $P/gate_d/third_party_30_28/PHASE30_28_ACCEPTANCE_AUDIT.md
   $P/gate_d/out/GATE_D_SUMMARY.json $P/gate_d/out/P0_EXACT_56_PHASE30_22.csv
   expert_review_phase29_1/data/PERKEY_P0_CERTIFIED.csv phase30_closure/P0_EXACT_56_CLAUDE.csv
   phase30_closure/third_party/P0_EXACT_56.csv phase30_closure/proofs_body_revised.tex

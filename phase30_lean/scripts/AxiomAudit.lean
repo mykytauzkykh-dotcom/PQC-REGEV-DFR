@@ -30,7 +30,7 @@ def libraryModules : List Name :=
    `Phase30Formal.Bridge, `Phase30Formal.InclusionExclusion, `Phase30Formal.Threshold, `Phase30Formal.ExactP0,
    `Phase30Formal.Rational, `Phase30Formal.Cor7, `Phase30Formal.SemanticBridge,
    `Phase30Formal.PerKey, `Phase30Formal.PropH, `Phase30Formal.CountLaw, `Phase30Formal.CondLaw, `Phase30Formal.CondMean,
-   `Phase30Formal.Moments, `Phase30Formal.GeneralB]
+   `Phase30Formal.Moments, `Phase30Formal.GeneralB, `Phase30Formal.ModRegev, `Phase30Formal.Reconcile]
 def checkFileModules : List Name := [`Acceptance, `FrozenSpec, `RegressionTests, `RegressionTestsP0]
 def localModules : List Name := libraryModules ++ checkFileModules
 /-- `.lean` files that are not modules of the audited environment. -/
@@ -81,7 +81,9 @@ def mainTheorems : List Name :=
    `Phase30.expo_crit_max_iff, `Phase30.expo_super_max_iff, `Phase30.expo_mirror_lt, `Phase30.pascal_sum, `Phase30.selSum_block, `Phase30.f2_split,
    `Phase30.DFRnum_split, `Phase30.DFRneg_zero, `Phase30.nonB_len, `Phase30.DFRpos_decomp, `Phase30.defi_nonB, `Phase30.gk_vanish,
    `Phase30.gk_vanish0, `Phase30.gk_top_pos, `Phase30.gk_top_pos0, `Phase30.dominant_exact, `Phase30.pattern_mass, `Phase30.all_value_mass,
-   `Phase30.gk_allBm1, `Phase30.dominant_mass]
+   `Phase30.gk_allBm1, `Phase30.dominant_mass,
+   -- Phase 30.29
+   `Phase30.dot_emod, `Phase30.maskSum_emod, `Phase30.pkB_eq, `Phase30.modRes_eq, `Phase30.decMod_eq, `Phase30.failMod_bits, `Phase30.failMod_f2, `Phase30.DFRnum_modular, `Phase30.decMod_bit, `Phase30.ctU_range, `Phase30.modRegev_example, `Phase30.dot_truncates, `Phase30.wmass_add_compl, `Phase30.jmass_add_compl, `Phase30.L2_denoms_pos, `Phase30.RemN_zero, `Phase30.mem_keys_replicate, `Phase30.maskSum_ones, `Phase30.wmass_ones_pos, `Phase30.F04c_bound, `Phase30.F04c_pos, `Phase30.markov_keys, `Phase30.markov_DFR, `Phase30.EXP_one, `Phase30.EXP_factor, `Phase30.EXP_fail, `Phase30.EXP_fail_modular, `Phase30.EXP_pub_modular, `Phase30.weight_half, `Phase30.T5_setting, `Phase30.T5_residues]
 
 def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "OPAQUE"

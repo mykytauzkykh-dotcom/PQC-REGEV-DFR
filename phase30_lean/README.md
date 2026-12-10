@@ -104,7 +104,14 @@ New modules `Phase30Formal/Moments.lean` (T4) and `Phase30Formal/GeneralB.lean` 
 Matrix: `PHASE30_28_OBLIGATIONS.md`; ordinary proofs of the real-exponent/limit parts: `PHASE30_28_ORDINARY_PROOFS.md`.
 TEST ONLY: `gate_d/t4t5_enumeration.py`, supplied `gate_d/third_party_30_27/phase27_independent_oracle.py`.
 
-## Not formalised (OPEN)
+## Phase 30.29: final scoped reconciliation (current status)
+New modules `Phase30Formal/ModRegev.lean` (SB3(i)) and `Phase30Formal/Reconcile.lean` (L2 normalisation, SB2 product space,
+F04c, Markov, T5 setting). **Current status of every statement: `CURRENT_STATUS_CROSSWALK.md`** (supersedes the paragraph
+below, kept as history). Also: `PHASE30_29_ERRATA_AND_REAL_BRIDGE.md`, `PHASE30_29_SCHEME_BRIDGE.md`,
+`PHASE30_29_CERTIFICATE_TRUST_BOUNDARY.md`, `RESEARCH_HANDOFF.md`, `AUTHOR_LEARNING_PACKET_UK.md`, `FINAL_SCOPED_STATUS.md`.
+TEST ONLY: `gate_d/sb_modular_product.py`, supplied `gate_d/third_party_30_28/phase28_independent_oracle.py`.
+
+## Not formalised (OPEN) — historical paragraph (30.22), superseded by CURRENT_STATUS_CROSSWALK.md
 L2 (size formula), P2 (fixed bit) and P3 [30.26: now CHECKED for rational ρ, see above], T2–T5, P5′, P6/C7, the noise
 identity F03, distributions/convolutions F05, F07, numerical bridge F08–F09. The old draft `phase30/formal/Phase30.lean`
 (contains `sorry`) is superseded and not part of this build.
