@@ -1,6 +1,6 @@
 # Boundary-Layer Asymptotics of Key-Dependent Decryption Failure Probabilities in Regev LWE
 
-**Mykyta Uzkykh** · [ORCID](https://orcid.org/0009-0001-7704-8083) · Preprint v1.0 (11 December 2026) · Not peer reviewed.
+**Mykyta Uzkykh** ·[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25099682.svg)](https://doi.org/10.5281/zenodo.25099682) [ORCID](https://orcid.org/0009-0001-7704-8083) · Preprint v1.0 (11 December 2026) · Not peer reviewed.
 
 This research concerns the distribution of full-key decryption failure probabilities in an idealized bounded-noise, one-bit Regev LWE model near the perfect-correctness boundary. The candidate mathematical contributions include an exact positivity criterion, an explicit conditional limit law, a mean mismatch factor, and a model-specific critical moment order equal to the noise bound, with explicit asymptotic constants. Neither worldwide priority nor deployed-scheme security is claimed.
 
