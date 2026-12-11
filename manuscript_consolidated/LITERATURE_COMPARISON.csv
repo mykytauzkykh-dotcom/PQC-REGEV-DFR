@@ -1,0 +1,22 @@
+﻿ID,manuscript_locus,result,closest_sources_loci,comparison,assessment
+L1,Lemma 1,Decoder steps and residue weights,Regev §5,Circular-distance decoder; exact endpoints are bookkeeping,STANDARD
+L2,Lemma 2,"Per-key four-term identity, symmetric average",Regev §5 Lemma 5.1; FWZ22 §3,Regev averages correctness; finite event summation standard; FWZ22 different scheme,STANDARD
+P2,Proposition 3,Fixed-bit thresholds,Regev §5,Exact ties in this model; standard case analysis,STANDARD
+T1,Theorem 4,Positivity and binomial branch probabilities,Regev §5; DB22 §5.1,Extreme subset sums and inclusion–exclusion; weak-key idea known,MODEL-SPECIFIC refinement
+T1-M,Theorem 6,Centred modular positivity for arbitrary m,Regev §5,Specific criterion and partial-sum argument; not asserted new,MODEL-SPECIFIC refinement
+P0,Corollary 7,Zero mass by reduced-law coefficient product,Analytic Combinatorics; T1-M,Standard generating-function method; formula specialised to this criterion,MODEL-SPECIFIC refinement
+P3,Proposition 8,Exact ternary H(z) law,Analytic Combinatorics,"Independent weighted Bernoulli generating functions, standard",STANDARD
+T2(a),Theorem 9(a),Exact conditional atom law on G,DB22 §5.1 Eq.(28); FWZ22 §4,Different conditioning (after observed failure vs DFR>0); KDE vs exact law,CANDIDATE
+"T2(b,c)","Theorem 9(b,c)",Finite TV bounds and sharp Θ(1/m),DB22 §5.1; FWZ22 §4,No equivalent rate identified in inspected passages; mixture bound standard,CANDIDATE
+T3,Theorem 10,Exact mean and limiting mismatch R^Δ,Billingsley Thm 25.12; HHM22 §6.1 Def.5; FWZ22 §4,Failure of UI and study of moments known; explicit factor for this conditional law not located,CANDIDATE
+finite,Proposition 12,Geometric finite-m squeeze,Regev §5 Lemma 5.1; standard binomial ratios,Model-specific estimates by standard tools,MODEL-SPECIFIC
+growing,Corollary 13,Δ²/m→0 and mean mismatch growth,Borovkov 1960 abstract; endpoint asymptotics literature,Different first-passage object; fuller literature needed,CANDIDATE
+T4,Theorem 14,Ternary moment rates and coefficient C_s,FWZ22 §4; HHM22 §6.1 Def.5,Higher moments expressly motivated in FWZ22; here distinct conditioned law and exponents,CANDIDATE
+"T5(a,b)","Theorem 15(a,b)",Dominant all-(B-1) patterns and TV,FWZ22 §4; Analytic Combinatorics,Standard pattern counting; specialised near-boundary law,MODEL-SPECIFIC
+T5(c),Theorem 15(c),"Critical order B, finite critical constant, supercritical divergence",FWZ22 §4; HHM22 §6.1 Def.5; Billingsley Thm 25.12,Closest inspected sources do not state this exact phase threshold; full priority review pending,CANDIDATE (strongest)
+P5′,Proposition 16,"Same limits with masses at B,B-1 positive",T5 proof; endpoint literature,"Support relaxation within same pattern method, human review pending",CANDIDATE
+SB3,§3.1,Explicit modular cancellation / dimensions,Regev §5,Standard scheme algebra,STANDARD
+SB2,§3.1,Product mass and normalisation,Regev §5; Barbosa et al. §2.1,Ideal model; actual sampling not verified,STANDARD
+F04c/F07,§3.2,Finite lower bound and Markov,Standard probability,Hypotheses and full-key conditioning important; no new security claim,STANDARD
+Verification,§5,Lean finite rational theorem scope,Barbosa et al. §§5–6; Stehlé §5,Established prior formal correctness verification; different models,STANDARD / engineering evidence
+F08/F09,§5,Certificate trust boundary,2024 accuracy paper; Cam 2026/2751,Supplied endpoint comparisons only,OPEN

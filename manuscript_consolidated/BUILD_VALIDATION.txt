@@ -1,0 +1,10 @@
+Preserved all source labels: 15 (includes setting label; 14 numbered principal statements)
+Citation resolution: 12 cited keys; 12 bibliography entries; TeX and BibTeX keys identical
+Literature matrix: 21 rows
+Frozen manifest hash: f105eefba419f8217005718b32f983e6d8a60ed926f389a7bfad4f0e31775b4d
+All tracked base files unchanged before adding new editorial directory.
+Editorial example direct mask enumeration: q=9 DFR=8/243; q=8 endpoint DFR=1/8; overlap example positive mass=1. TEST ONLY.
+Final pdflatex log: no overfull/underfull boxes, warnings or errors.
+PDF verified: 13 A4 pages. Rendered all pages and inspected contact sheets; no visible clipping/overlap.
+First standard latexmk attempt failed: environment had no pdflatex format and generated font map. Recovered with local format and AMS Type1 map; final two pdfTeX passes exit 0. No changes to system configuration or frozen tree.
+No new Lean build or gate asserted; archive and earlier independent audit remain the evidence. No human review or publication.
