@@ -1,0 +1,2 @@
+TEST ONLY PASS: 1100 modular full-key groups, 120 product law/Markov groups
+TEST ONLY PASS: 180 distinct certificate IDs and interval containments (100 exact, 80 interval); not verification of enclosure truth

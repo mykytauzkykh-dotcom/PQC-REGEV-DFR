@@ -1,0 +1,13 @@
+Resource type: Publication / Preprint
+Title: Boundary-Layer Asymptotics of Key-Dependent Decryption Failure Probabilities in Regev LWE
+Creator: Uzkykh, Mykyta
+ORCID: 0009-0001-7704-8083
+Affiliation: Kharkiv Private Lyceum "Kharkiv Collegium", Kharkiv, Ukraine
+Publication date: 2026-12-11 (use actual publication date if later)
+Version: 1.0
+Language: English
+Keywords: learning with errors; LWE; Regev encryption; decryption failure probability; conditional limit laws; moment asymptotics; formal verification; Lean 4
+Description: This AI-assisted preprint studies the distribution of full-key decryption failure probabilities in a bounded-noise one-bit Regev-type LWE model near the perfect-correctness boundary. It provides exact criteria, conditional limit laws, mean mismatch, and a model-specific critical moment order equal to the noise bound, with explicit asymptotic constants. Archived Lean 4 checks cover the finite rational model; real extensions, real powers, and limits are ordinary proofs only. No independent human peer review, established priority, verified implementation, or deployed-scheme security claim. Claude and ChatGPT substantially contributed to the derivations, proofs, code, formalization, audits, and writing; see the full declaration.
+Licenses: pending author confirmation; preserve existing source terms and do not select new licensing before agreement.
+GitHub release: v1.0.0; suggested separate repository PQC-REGEV-DFR (do not overwrite MATHCRYPT).
+Related identifiers: add actual verified GitHub URL after release; do not invent a DOI or link.
